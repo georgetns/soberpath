@@ -8,27 +8,27 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { AppState, ChatMessage, CravingLog, Lang, Post, Profile } from './types'
+import type { AppState, CravingLog, JournalEntry, Lang, Post, Profile } from './types'
 import { kvGet, kvSet, kvClear } from './db'
 import { getBackend, randomId } from './backend'
 import { SEED_FEED } from '../data/seedFeed'
-import { detectLang } from '../i18n'
 
 const STATE_KEY = 'app-state-v1'
 
-const EMPTY_STATE: AppState = { profile: null, posts: [], chat: [], cravings: [] }
+const EMPTY_STATE: AppState = { profile: null, posts: [], journal: [], cravings: [] }
 
 interface StoreValue {
   state: AppState
   ready: boolean
   backendKind: 'local' | 'remote'
-  createProfile: (p: { nickname: string; sobrietyStart: string | null; dailySpend: number; currency: Profile['currency']; lang: Lang }) => void
+  createProfile: (p: { nickname: string; sobrietyStart: string | null; lang: Lang }) => void
   updateProfile: (patch: Partial<Profile>) => void
   setLang: (l: Lang) => void
   relapse: (isoDate: string) => void
   addPost: (text: string) => void
   reactToPost: (id: string) => void
-  sendChat: (text: string) => void
+  addJournal: (mood: string, text: string) => void
+  deleteJournal: (id: string) => void
   logCraving: () => void
   exportData: () => void
   resetAll: () => Promise<void>
@@ -49,35 +49,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const saved = await kvGet<AppState>(STATE_KEY)
       if (!alive) return
       if (saved) {
-        setState(saved)
-      } else {
-        // first launch: seed demo feed & chat so the app never feels dead
-        const lang = detectLang()
         setState({
           ...EMPTY_STATE,
-          posts: SEED_FEED,
-          chat: [
-            {
-              id: 'seed-chat-1',
-              authorId: 'seed',
-              authorNickname: 'Grupul de duminică',
-              text:
-                lang === 'ro'
-                  ? 'Bun venit în Salon. Regula: aici nu se dă sfaturi medicale, se dă sprijin. Cum a fost ziua ta?'
-                  : 'Welcome to the Salon. Rule: no medical advice here, only support. How was your day?',
-              createdAt: Date.now() - 1000 * 60 * 90,
-              seed: true,
-            },
-            {
-              id: 'seed-chat-2',
-              authorId: 'seed',
-              authorNickname: 'Ana_Pitesti',
-              text: lang === 'ro' ? 'Ziua 12. Mai grea seara, dar am apăsat SOS și am trecut. 👏' : 'Day 12. Evening was rough, but I hit SOS and got through. 👏',
-              createdAt: Date.now() - 1000 * 60 * 45,
-              seed: true,
-            },
-          ],
-        })
+          ...saved,
+          // v0.1→v0.2 migration: the old "chat" state was removed, journal added
+          journal: saved.journal ?? [],
+          chat: undefined,
+        } as AppState)
+      } else {
+        // first launch: seed demo feed so the community never feels dead
+        setState({ ...EMPTY_STATE, posts: SEED_FEED })
       }
       setReady(true)
     })()
@@ -104,8 +85,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         lang: p.lang,
         sobrietyStart: p.sobrietyStart,
         bestStreakDays: 0,
-        dailySpend: p.dailySpend,
-        currency: p.currency,
         createdAt: Date.now(),
       },
     }))
@@ -152,18 +131,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  const sendChat = useCallback<StoreValue['sendChat']>((text) => {
+  const addJournal = useCallback<StoreValue['addJournal']>((mood, text) => {
     setState((s) => {
-      if (!s.profile || !text.trim()) return s
-      const msg: ChatMessage = {
+      if (!text.trim()) return s
+      const entry: JournalEntry = {
         id: randomId(),
-        authorId: s.profile.id,
-        authorNickname: s.profile.nickname,
+        date: new Date().toISOString().slice(0, 10),
+        mood,
         text: text.trim(),
         createdAt: Date.now(),
       }
-      return { ...s, chat: [...s.chat, msg] }
+      return { ...s, journal: [entry, ...s.journal] }
     })
+  }, [])
+
+  const deleteJournal = useCallback<StoreValue['deleteJournal']>((id) => {
+    setState((s) => ({ ...s, journal: s.journal.filter((e) => e.id !== id) }))
   }, [])
 
   const logCraving = useCallback<StoreValue['logCraving']>(() => {
@@ -183,7 +166,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const resetAll = useCallback<StoreValue['resetAll']>(async () => {
     await kvClear()
-    setState({ ...EMPTY_STATE, posts: SEED_FEED, chat: [] })
+    setState({ ...EMPTY_STATE, posts: SEED_FEED, journal: [] })
   }, [])
 
   const value = useMemo<StoreValue>(
@@ -197,7 +180,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       relapse,
       addPost,
       reactToPost,
-      sendChat,
+      addJournal,
+      deleteJournal,
       logCraving,
       exportData,
       resetAll,
@@ -212,7 +196,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       relapse,
       addPost,
       reactToPost,
-      sendChat,
+      addJournal,
+      deleteJournal,
       logCraving,
       exportData,
       resetAll,

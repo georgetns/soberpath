@@ -19,21 +19,35 @@ npm run preview  # serve the production build locally
 Install it on a phone: open the URL → "Add to Home Screen" (iOS) or the install prompt (Android/Chrome).
 It works **offline** after the first load.
 
-## What's inside (v0.1)
+## What's inside (v0.2)
 
 | Feature | Status |
 | --- | --- |
 | Sobriety day counter + best streak | ✅ works offline |
-| Money & drinks saved estimate (RON/EUR/custom) | ✅ |
 | Milestones & badges (1, 3, 7, 14, 30, 90, 180, 365 days…) | ✅ |
 | SOS cravings toolkit: 4-7-8 breathing, 5-4-3-2-1 grounding, reasons, helplines | ✅ |
 | Anonymous account (random nickname, no email, data on device) | ✅ |
+| **Real AA România meetings** — 64 groups, ~105 slots/week, incl. Zoom online meetings with links & passwords | ✅ synced from alcooliciianonimi.ro |
+| **Journaling** with mood + **Meditația zilei** (366 daily meditations, RO) | ✅ synced from alcooliciianonimi.ro |
 | Community feed (post + "solidarity" reactions) | ✅ device-local for now |
-| Support group chat ("Salonul") | ✅ device-local for now |
-| AA meetings in Romania (list + maps links) | ✅ seed data — verify before launch |
 | 12 Steps & resources, RO + EN | ✅ |
 | RO / EN language toggle (auto-detects device language) | ✅ |
 | PWA install + offline service worker | ✅ |
+
+### Refreshing the AA România data
+
+```bash
+node scripts/sync-aa-data.mjs
+```
+
+Pulls the current meeting list (from alcooliciianonimi.ro/intalniri) and the daily
+meditations (alcooliciianonimi.ro/meditations.json) into `src/data/*.json`, then rebuild.
+Re-run it before each release so the schedule stays current.
+
+**Attribution & permission:** the meetings and meditations belong to
+Alcoolicii Anonimi România (source is credited in the UI). Before any commercial or
+large-scale use, email **help@alcooliciianonimi.ro** and ask for their blessing —
+it's the AA way, and they may prefer to host a JSON feed for you.
 
 ## Privacy by design
 
@@ -60,8 +74,8 @@ Romanian identity and a `.com` for global reach.
 
 ## ⚠️ Before you promote this publicly
 
-- The AA meeting list in `src/data/meetings.ts` is **seed/placeholder data** — verify with
-  AA România (https://aa-romania.ro) or your local intergroup before launch.
+- The meeting list and meditations are synced **live from the official AA România site** —
+  keep them in sync with `node scripts/sync-aa-data.mjs` and link back to the source.
 - Helplines in `src/data/helplines.ts` should be verified (112 is correct for RO emergencies).
 - This app is a peer-support tool, **not medical care**. Add a disclaimer screen + medical
   warning for dangerous withdrawal (delirium tremens) — included in Resources; keep it prominent.

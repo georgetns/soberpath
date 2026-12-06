@@ -1,17 +1,5 @@
 export type Lang = 'ro' | 'en'
 
-export interface Meeting {
-  id: string
-  city: string
-  name: string
-  weekday: number // 0 = Sunday … 6 = Saturday
-  time: string // "18:00"
-  address: string
-  lang: string // meeting language
-  online?: boolean
-  info?: string
-}
-
 export interface Profile {
   id: string // random anonymous id — never an email
   nickname: string
@@ -19,8 +7,6 @@ export interface Profile {
   // ISO date string of sobriety start; null = "still deciding / not counting yet"
   sobrietyStart: string | null
   bestStreakDays: number
-  dailySpend: number // money per day previously spent on alcohol
-  currency: 'RON' | 'EUR' | 'USD'
   createdAt: number
   reasons?: string[] // personal motivation list, shown in SOS
 }
@@ -36,13 +22,12 @@ export interface Post {
   reacted?: boolean // did I react?
 }
 
-export interface ChatMessage {
+export interface JournalEntry {
   id: string
-  authorId: string
-  authorNickname: string
+  date: string // ISO date the entry is for
+  mood: string // emoji
   text: string
   createdAt: number
-  seed?: boolean
 }
 
 export interface CravingLog {
@@ -53,6 +38,18 @@ export interface CravingLog {
 export interface AppState {
   profile: Profile | null
   posts: Post[]
-  chat: ChatMessage[]
+  journal: JournalEntry[]
   cravings: CravingLog[]
+}
+
+export interface Meeting {
+  id: string
+  city: string
+  name: string
+  weekday: number // 0 = Sunday … 6 = Saturday
+  time: string // "18:00"
+  address: string
+  lang: string // meeting language
+  online?: boolean
+  info?: string
 }

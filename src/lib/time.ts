@@ -33,24 +33,3 @@ export function timeAgo(ts: number, lang: string): string {
   const d = Math.floor(h / 24)
   return lang === 'ro' ? `acum ${d}z` : `${d}d ago`
 }
-
-export function formatMoney(amount: number, currency: string, lang: string): string {
-  const rounded = Math.round(amount)
-  const locale = lang === 'ro' ? 'ro-RO' : 'en-GB'
-  try {
-    return new Intl.NumberFormat(locale, {
-      style: 'currency',
-      currency,
-      maximumFractionDigits: 0,
-    }).format(rounded)
-  } catch {
-    return `${rounded} ${currency}`
-  }
-}
-
-// Rough estimate: an average drink in RO costs about 15 RON / 3 EUR / 3.5 USD.
-const DRINK_PRICE: Record<string, number> = { RON: 15, EUR: 3, USD: 3.5 }
-
-export function drinksAvoided(money: number, currency: string): number {
-  return Math.floor(money / (DRINK_PRICE[currency] ?? 3))
-}

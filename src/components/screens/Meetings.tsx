@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
-import { getBackend } from '../../lib/backend'
-import { SEED_MEETINGS, mapsUrl, type Meeting } from '../../data/meetings'
+import { AA_SITE, allMeetings, meetingCities, mapsQuery, phonesOf, type Meeting } from '../../data/meetings'
 import { startOfToday } from '../../lib/time'
 
 const DAY_NAMES_RO = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă']
@@ -11,30 +10,28 @@ export default function Meetings() {
   const { t, lang } = useI18n()
   const [city, setCity] = useState('all')
   const [todayOnly, setTodayOnly] = useState(false)
+  const [onlineOnly, setOnlineOnly] = useState(false)
 
-  // v0.1: static seed data. When a remote backend is connected, this comes from
-  // getBackend().getMeetings() instead.
-  const all = useMemo<Meeting[]>(() => {
-    void getBackend
-    return SEED_MEETINGS
-  }, [])
-
-  const cities = useMemo(() => [...new Set(all.map((m) => m.city))].sort(), [all])
+  const meetings = useMemo(() => allMeetings(), [])
+  const cities = useMemo(() => meetingCities(), [])
 
   const filtered = useMemo(() => {
     const todayDow = new Date(startOfToday()).getDay()
-    return all
+    return meetings
       .filter((m) => (city === 'all' ? true : m.city === city))
-      .filter((m) => (todayOnly ? m.weekday === todayDow : true))
-      .sort((a, b) => a.weekday - b.weekday || a.time.localeCompare(b.time))
-  }, [all, city, todayOnly])
+      .filter((m) => (todayOnly ? m.slot.day === todayDow : true))
+      .filter((m) => (onlineOnly ? m.online : true))
+  }, [meetings, city, todayOnly, onlineOnly])
 
   const dayName = (wd: number) => (lang === 'ro' ? DAY_NAMES_RO : DAY_NAMES_EN)[wd]
+  const onlineCount = meetings.filter((m) => m.online).length
 
   return (
     <div className="screen">
       <h2 className="screen-title">{t('meet.title')}</h2>
-      <div className="notice">⚠️ {t('meet.verifyNote')}</div>
+      <div className="notice">
+        ⚠️ {t('meet.sourceNote')} · {meetings.length} {t('meet.countWeekly')} · {onlineCount} {t('meet.countOnline')}
+      </div>
 
       <div className="filter-row">
         <select className="input" value={city} onChange={(e) => setCity(e.target.value)}>
@@ -50,6 +47,9 @@ export default function Meetings() {
         <button className={`btn ghost ${todayOnly ? 'active' : ''}`} onClick={() => setTodayOnly((v) => !v)}>
           {t('meet.today')}
         </button>
+        <button className={`btn ghost ${onlineOnly ? 'active' : ''}`} onClick={() => setOnlineOnly((v) => !v)}>
+          💻 {t('meet.online')}
+        </button>
       </div>
 
       {filtered.length === 0 ? (
@@ -57,30 +57,60 @@ export default function Meetings() {
       ) : (
         <div className="meeting-list">
           {filtered.map((m) => (
-            <div key={m.id} className="meeting card">
-              <div className="meeting-when">
-                <div className="meeting-day">{dayName(m.weekday)}</div>
-                <div className="meeting-time">{m.time}</div>
-              </div>
-              <div className="meeting-info">
-                <div className="meeting-name">
-                  {m.name} {m.online && <span className="tag">{t('meet.online')}</span>}
-                </div>
-                <div className="dim">
-                  {m.city} · {m.address} · {m.lang.toUpperCase()}
-                </div>
-                <a className="link" href={mapsUrl(m)} target="_blank" rel="noreferrer">
-                  🗺️ {t('meet.openMaps')}
-                </a>
-              </div>
-            </div>
+            <MeetingCard key={`${m.id}-${m.slot.day}-${m.slot.time}`} m={m} dayName={dayName} />
           ))}
         </div>
       )}
 
-      <a className="btn ghost full" href="https://aa-romania.ro" target="_blank" rel="noreferrer">
+      <a className="btn ghost full" href={AA_SITE} target="_blank" rel="noreferrer">
         {t('meet.aaSite')} ↗
       </a>
+    </div>
+  )
+}
+
+function MeetingCard({ m, dayName }: { m: Meeting; dayName: (d: number) => string }) {
+  const { t, lang } = useI18n()
+  const phones = phonesOf(m)
+  return (
+    <div className="meeting card">
+      <div className="meeting-when">
+        <div className="meeting-day">{dayName(m.slot.day)}</div>
+        <div className="meeting-time">{m.slot.time}</div>
+      </div>
+      <div className="meeting-info">
+        <div className="meeting-name">
+          {m.name} {m.online && <span className="tag">{t('meet.online')}</span>}
+        </div>
+        {m.city !== 'Online' && (
+          <div className="dim">
+            {m.city} · {m.address}
+          </div>
+        )}
+        {m.note && <div className="dim small">ℹ️ {m.note}</div>}
+        {m.online && m.link && (
+          <div className="meeting-online">
+            <a className="link" href={m.link} target="_blank" rel="noreferrer">
+              🔗 {lang === 'ro' ? 'Intră în ședință (Zoom)' : 'Join the meeting (Zoom)'}
+            </a>
+            {m.password && <span className="tag">🔑 {lang === 'ro' ? 'parolă' : 'password'}: {m.password}</span>}
+          </div>
+        )}
+        {phones.length > 0 && (
+          <div className="meeting-phones">
+            {phones.map((p) => (
+              <a key={p} className="link" href={`tel:${p.replace(/\s/g, '')}`}>
+                📞 {p}
+              </a>
+            ))}
+          </div>
+        )}
+        {m.address && m.city !== 'Online' && (
+          <a className="link" href={mapsQuery(m)} target="_blank" rel="noreferrer">
+            🗺️ {t('meet.openMaps')}
+          </a>
+        )}
+      </div>
     </div>
   )
 }

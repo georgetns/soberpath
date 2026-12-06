@@ -3,7 +3,7 @@ import { useI18n } from '../i18n'
 import { useStore } from '../lib/store'
 import { todayIso } from '../lib/time'
 
-type Step = 'welcome' | 'name' | 'start' | 'spend'
+type Step = 'welcome' | 'name' | 'start'
 
 const ADJ = ['Curajos', 'Liniștit', 'Nou', 'Răsărit', 'Stea', 'Zorile', 'Vulcan', 'Must']
 const SUF = ['2026', '_TZ', '_01', '_MX', '_BV', '_CJ', '_IS', '_TM']
@@ -15,14 +15,11 @@ export default function Onboarding() {
   const [nickname, setNickname] = useState('')
   const [mode, setMode] = useState<'today' | 'earlier' | 'later'>('today')
   const [date, setDate] = useState(todayIso())
-  const [spend, setSpend] = useState(30)
 
   const finish = () => {
     createProfile({
       nickname: nickname.trim() || 'Anonim',
       sobrietyStart: mode === 'later' ? null : mode === 'today' ? todayIso() : date,
-      dailySpend: Math.max(0, Math.round(spend) || 0),
-      currency: 'RON',
       lang,
     })
   }
@@ -86,27 +83,6 @@ export default function Onboarding() {
               <input type="date" className="input" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />
             </label>
           )}
-          <button className="btn primary" onClick={() => (mode === 'later' ? finish() : setStep('spend'))}>
-            {mode === 'later' ? t('onb.cta.finish') : t('onb.cta.next')}
-          </button>
-        </>
-      )}
-
-      {step === 'spend' && (
-        <>
-          <h2>{t('onb.spend.title')}</h2>
-          <p className="ob-body">{t('onb.spend.body')}</p>
-          <label className="field">
-            <span>{t('onb.spend.label')}</span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              className="input"
-              value={spend}
-              onChange={(e) => setSpend(Number(e.target.value))}
-            />
-          </label>
           <button className="btn primary" onClick={finish}>
             {t('onb.cta.finish')}
           </button>
@@ -114,7 +90,7 @@ export default function Onboarding() {
       )}
 
       {step !== 'welcome' && (
-        <button className="ob-back" onClick={() => setStep(step === 'spend' ? 'start' : step === 'start' ? 'name' : 'welcome')}>
+        <button className="ob-back" onClick={() => setStep(step === 'start' ? 'name' : 'welcome')}>
           ←
         </button>
       )}

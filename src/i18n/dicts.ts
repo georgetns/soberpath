@@ -7,7 +7,6 @@ export const ro = {
   // Nav
   'nav.home': 'Acasă',
   'nav.community': 'Comunitate',
-  'nav.chat': 'Grup',
   'nav.meetings': 'Întâlniri',
   'nav.resources': 'Resurse',
   'nav.profile': 'Profil',
@@ -28,10 +27,8 @@ export const ro = {
   'onb.start.earlier': 'Cu ceva timp în urmă',
   'onb.start.later': 'Încă nu m-am hotărât — arătă-mi aplicația',
   'onb.start.dateLabel': 'Data de început',
-  'onb.spend.title': 'Cât îți lua pe zi?',
   'onb.spend.body':
     'Un estimat e suficient. Îți arătăm banii salvați — deseori e partea care cel mai mult surprinde.',
-  'onb.spend.label': 'Lei / zi (aproximativ)',
   'onb.cta.next': 'Continuă',
   'onb.cta.finish': 'Începe',
 
@@ -41,8 +38,6 @@ export const ro = {
   'home.notCounting': 'Încă nu numără — și e ok.',
   'home.notCountingBody': 'Aplicația e a ta. Uită-te prin ea, și când ești gata, apasă „începe contorul”.',
   'home.startCounter': 'Începe contorul',
-  'home.moneySaved': 'bani salvați',
-  'home.drinksAvoided': 'pahare evitate',
   'home.bestStreak': 'cel mai lung șir',
   'home.nextMilestone': 'Următoarea bornă',
   'home.daysToGo': 'încă {n} zile',
@@ -90,10 +85,6 @@ export const ro = {
   'com.sampleNote': 'Mesajele de mai jos sunt exemple demonstrative. Comunitatea reală se conectează în versiunea următoare.',
 
   // Chat
-  'chat.title': 'Salonul',
-  'chat.placeholder': 'Scrie în grup…',
-  'chat.send': 'Trimite',
-  'chat.sampleNote': 'Grupul e în mod demonstrativ (v0.1). Mesajele tale rămân pe telefon.',
 
   // Meetings
   'meet.title': 'Întâlniri',
@@ -102,9 +93,10 @@ export const ro = {
   'meet.today': 'Astăzi',
   'meet.openMaps': 'Hartă',
   'meet.online': 'Online',
-  'meet.verifyNote':
-    'Lista se construiește acum. Programul oficial e pe site-ul AA România — verifică înainte de a merge.',
   'meet.aaSite': 'Programul oficial AA România',
+  'meet.sourceNote': 'Sursa: programul oficial alcooliciianonimi.ro — verifică înainte de a merge',
+  'meet.countWeekly': 'întâlniri pe săptămână',
+  'meet.countOnline': 'online',
   'meet.none': 'Nicio întâlnire pentru filtrul curent.',
 
   // Resources
@@ -122,8 +114,6 @@ export const ro = {
   'prof.title': 'Profil',
   'prof.nickname': 'Pseudonim',
   'prof.sobrietyStart': 'Data de început a sobrietății',
-  'prof.dailySpend': 'Cheltuială zilnică estimată',
-  'prof.currency': 'Monedă',
   'prof.language': 'Limbă',
   'prof.bestStreak': 'Cel mai lung șir',
   'prof.export': 'Descarcă datele mele (JSON)',
@@ -157,6 +147,16 @@ export const ro = {
   'misc.close': 'Închide',
   'misc.cancel': 'Anulează',
   'misc.ok': 'Ok',
+  'nav.journal': 'Jurnal',
+  'journ.title': 'Jurnal',
+  'journ.meditation.title': 'Meditația zilei',
+  'journ.meditation.open': 'Programul oficial',
+  'journ.write': 'Scrie în jurnal',
+  'journ.placeholder': 'Cum a fost azi? Ce te-a ajutat? Ce a fost greu? Rămâne doar pe telefonul tău.',
+  'journ.save': 'Salvează',
+  'journ.empty': 'Jurnalul e al tău. O intrare pe zi e suficient.',
+  'journ.best': 'Cel mai lung șir',
+  'prof.resources': 'Resurse: cei 12 pași, ajutor, avertisment medical',
 }
 
 export type TranslationKey = keyof typeof ro
@@ -168,7 +168,6 @@ export const en: Record<TranslationKey, string> = {
 
   'nav.home': 'Home',
   'nav.community': 'Community',
-  'nav.chat': 'Group',
   'nav.meetings': 'Meetings',
   'nav.resources': 'Resources',
   'nav.profile': 'Profile',
@@ -188,10 +187,8 @@ export const en: Record<TranslationKey, string> = {
   'onb.start.earlier': 'Some time ago',
   'onb.start.later': 'Not decided yet — just show me the app',
   'onb.start.dateLabel': 'Start date',
-  'onb.spend.title': 'How much per day?',
   'onb.spend.body':
     'A rough estimate is fine. We show you the money saved — often the most surprising part.',
-  'onb.spend.label': 'Money / day (approx.)',
   'onb.cta.next': 'Continue',
   'onb.cta.finish': 'Begin',
 
@@ -200,8 +197,6 @@ export const en: Record<TranslationKey, string> = {
   'home.notCounting': 'Not counting yet — and that’s fine.',
   'home.notCountingBody': 'The app is yours. Look around, and when you’re ready, press “start the counter”.',
   'home.startCounter': 'Start the counter',
-  'home.moneySaved': 'money saved',
-  'home.drinksAvoided': 'drinks avoided',
   'home.bestStreak': 'longest streak',
   'home.nextMilestone': 'Next milestone',
   'home.daysToGo': '{n} days to go',
@@ -246,10 +241,6 @@ export const en: Record<TranslationKey, string> = {
   'com.empty': 'Nothing yet — break the ice. Everyone started here.',
   'com.sampleNote': 'The posts below are demo samples. The real community connects in the next version.',
 
-  'chat.title': 'The Salon',
-  'chat.placeholder': 'Write to the group…',
-  'chat.send': 'Send',
-  'chat.sampleNote': 'The group is in demo mode (v0.1). Your messages stay on your phone.',
 
   'meet.title': 'Meetings',
   'meet.city': 'City',
@@ -257,9 +248,10 @@ export const en: Record<TranslationKey, string> = {
   'meet.today': 'Today',
   'meet.openMaps': 'Map',
   'meet.online': 'Online',
-  'meet.verifyNote':
-    'This list is being built. The official schedule is on AA Romania’s site — verify before you go.',
   'meet.aaSite': 'Official AA Romania schedule',
+  'meet.sourceNote': 'Source: the official alcooliciianonimi.ro schedule — verify before you go',
+  'meet.countWeekly': 'meetings per week',
+  'meet.countOnline': 'online',
   'meet.none': 'No meetings for the current filter.',
 
   'res.title': 'Resources',
@@ -275,8 +267,6 @@ export const en: Record<TranslationKey, string> = {
   'prof.title': 'Profile',
   'prof.nickname': 'Nickname',
   'prof.sobrietyStart': 'Sobriety start date',
-  'prof.dailySpend': 'Estimated daily spend',
-  'prof.currency': 'Currency',
   'prof.language': 'Language',
   'prof.bestStreak': 'Longest streak',
   'prof.export': 'Download my data (JSON)',
@@ -307,4 +297,14 @@ export const en: Record<TranslationKey, string> = {
   'misc.close': 'Close',
   'misc.cancel': 'Cancel',
   'misc.ok': 'Ok',
+  'nav.journal': 'Journal',
+  'journ.title': 'Journal',
+  'journ.meditation.title': 'Daily meditation',
+  'journ.meditation.open': 'Official schedule',
+  'journ.write': 'Write in your journal',
+  'journ.placeholder': 'How was today? What helped? What was hard? Stays only on your phone.',
+  'journ.save': 'Save',
+  'journ.empty': 'The journal is yours. One entry a day is enough.',
+  'journ.best': 'Longest streak',
+  'prof.resources': 'Resources: the 12 steps, help, medical warning',
 }

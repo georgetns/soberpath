@@ -1,0 +1,1108 @@
+[
+ {
+  "region": "transilvania",
+  "city": "Baia Mare",
+  "name": "Sf. Varvara",
+  "phone": "0745 661 506",
+  "address": "B-dul Independenței nr. 20",
+  "schedule": [
+   {
+    "days": [
+     "S"
+    ],
+    "time": "10:00"
+   }
+  ],
+  "founded": "1997"
+ },
+ {
+  "region": "transilvania",
+  "city": "Baia Mare",
+  "name": "Zorile",
+  "phone": "0752 310 125",
+  "address": "Sediul ASSOC, Str. Lascăr Pană nr. 3",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "17:00"
+   }
+  ],
+  "founded": "2002"
+ },
+ {
+  "region": "transilvania",
+  "city": "Brașov",
+  "name": "Redivivus",
+  "address": "Str. Octavian Goga nr. 9, parter, Centrul de sănătate Aronia",
+  "phone": "0720 006 666",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "founded": "2004"
+ },
+ {
+  "region": "transilvania",
+  "city": "Râșnov",
+  "name": "AA Râșnov",
+  "address": "Str. Caragiale nr. 12",
+  "phone": "0722 272 947",
+  "schedule": [
+   {
+    "days": [
+     "L"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Bistrița",
+  "name": "24 de Ore",
+  "address": "Sala Polivalentă, Str. Vasile Conta nr. 1",
+  "phone": "0749 211 755",
+  "schedule": [
+   {
+    "days": [
+     "Ma"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "founded": "2002"
+ },
+ {
+  "region": "transilvania",
+  "city": "Beclean",
+  "name": "Sens Unic",
+  "address": "Str. Liviu Rebreanu nr. 5",
+  "phone": "0745 609 078",
+  "schedule": [
+   {
+    "days": [
+     "Mi"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "founded": "2007"
+ },
+ {
+  "region": "transilvania",
+  "city": "Cugir",
+  "name": "Doar Azi",
+  "address": "Str. Trandafirilor nr. 2",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0740 602 863",
+  "founded": "2013"
+ },
+ {
+  "region": "transilvania",
+  "city": "Cluj-Napoca",
+  "name": "Speranța",
+  "address": "Str. Ion Meșter nr. 10",
+  "schedule": [
+   {
+    "days": [
+     "V"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0748 046 470"
+ },
+ {
+  "region": "transilvania",
+  "city": "Cluj-Napoca",
+  "name": "Carpe Diem",
+  "address": "Str. Salcâmului nr. 20",
+  "phone": "0756 071 790",
+  "schedule": [
+   {
+    "days": [
+     "D"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "online": true,
+  "link": "https://us02web.zoom.us/j/282770024",
+  "password": "1234"
+ },
+ {
+  "region": "transilvania",
+  "city": "Online",
+  "name": "Carpe Diem (Cluj-Napoca)",
+  "phone": "0756 071 790",
+  "schedule": [
+   {
+    "days": [
+     "S"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "online": true,
+  "link": "https://us02web.zoom.us/j/282770024",
+  "password": "1234"
+ },
+ {
+  "region": "transilvania",
+  "city": "Cluj-Napoca",
+  "name": "Cer Senin",
+  "phone": "0748 846 352",
+  "address": "Str. Salcâmului nr. 20",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Ma",
+     "Mi",
+     "J"
+    ],
+    "time": "12:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Cluj-Napoca",
+  "name": "Recunoștința",
+  "address": "Str. Salcâmului nr. 20",
+  "phone": "0748 846 352",
+  "schedule": [
+   {
+    "days": [
+     "Mi"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Cluj-Napoca",
+  "name": "Libertate",
+  "address": "Str. Salcâmului nr. 20",
+  "phone": "0756 071 790",
+  "schedule": [
+   {
+    "days": [
+     "V"
+    ],
+    "time": "19:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Cluj-Napoca",
+  "name": "Identitatea",
+  "address": "Str. Horea nr. 78, etaj 2, cam. 53",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "J"
+    ],
+    "time": "19:00"
+   }
+  ],
+  "phone": "0748 046 470"
+ },
+ {
+  "region": "transilvania",
+  "city": "Dej",
+  "name": "Unison",
+  "address": "Str. Crișan nr. 9, Protopopiatul Ortodox",
+  "phone": "0766 886 738",
+  "schedule": [
+   {
+    "days": [
+     "D"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "founded": "2011"
+ },
+ {
+  "region": "transilvania",
+  "city": "Gherla",
+  "name": "Pas cu Pas",
+  "address": "Centrul Caritas, Piața Libertății nr. 10",
+  "phone": "0748 702 292",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "17:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Timișoara",
+  "name": "Grupa „Una”",
+  "phone": "0729 670 015",
+  "address": "Str. János Bolyai nr. 4",
+  "schedule": [
+   {
+    "days": [
+     "S"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "founded": "1991"
+ },
+ {
+  "region": "transilvania",
+  "city": "Timișoara",
+  "name": "Phoenix",
+  "phone": [
+   "0740 627 133",
+   "0729 670 015"
+  ],
+  "address": "Str. 1 Decembrie 1918 nr. 1",
+  "schedule": [
+   {
+    "days": [
+     "Ma",
+     "J"
+    ],
+    "time": "18:00"
+   },
+   {
+    "days": [
+     "S"
+    ],
+    "time": "16:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Timișoara",
+  "name": "Seninătatea",
+  "phone": [
+   "0744 296 492",
+   "0724 679 347"
+  ],
+  "address": "Str. Doctor Nicolae Paulescu nr. 3",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Oradea",
+  "name": "Vita Nova",
+  "address": "Str. Simion Bărnuțiu nr. 15",
+  "phone": "0743 132 914",
+  "schedule": [
+   {
+    "days": [
+     "Ma",
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Deva",
+  "name": "Renașterea",
+  "address": "B-dul Decebal, bloc R1",
+  "phone": "0729 111 029",
+  "schedule": [
+   {
+    "days": [
+     "L"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "founded": "2017"
+ },
+ {
+  "region": "transilvania",
+  "city": "Florești (Cluj)",
+  "name": "Unitate",
+  "phone": "0753 739 181",
+  "address": "Str. Cardinal Iuliu Hossu nr. 3",
+  "schedule": [
+   {
+    "days": [
+     "L"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Gheorgheni",
+  "name": "AA Gheorgheni",
+  "phone": "0728 524 611",
+  "address": "Sediul DAS Gheorgheni (Poliția Locală), Str. Carpați nr. 5",
+  "schedule": [
+   {
+    "days": [
+     "Ma"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Târgu Mureș",
+  "name": "Bastion",
+  "phone": "0745 303 078",
+  "address": "Str. Parângului nr. 4A",
+  "schedule": [
+   {
+    "days": [
+     "Mi"
+    ],
+    "time": "16:45"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Târgu Mureș",
+  "name": "AA Târgu-Mureș",
+  "phone": "0770 845 277",
+  "address": "Str. Parângului nr. 4A, Biserica Baptistă „Harul”, et. 1, sala E3",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Sebeș",
+  "name": "AA Sebeș",
+  "phone": "0744 700 931",
+  "address": "Str. Primăriei nr. 3",
+  "schedule": [
+   {
+    "days": [
+     "Ma"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Arad",
+  "name": "Alcoolicii Anonimi Arad",
+  "phone": "0757 053 023",
+  "address": "Str. Andrényi Károly nr. 2-4, în incinta CSM",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "founded": "1992"
+ },
+ {
+  "region": "transilvania",
+  "city": "Reșița",
+  "name": "Restart",
+  "phone": "0740 965 518",
+  "address": "Str. Căminelor nr. 18, et. 1, camera Platforma 1771 (Blocul fetelor)",
+  "schedule": [
+   {
+    "days": [
+     "Mi"
+    ],
+    "time": "18:00"
+   }
+  ]
+ },
+ {
+  "region": "transilvania",
+  "city": "Alba Iulia",
+  "name": "Unirea",
+  "phone": "0761 016 106",
+  "address": "Centrul Arnsberg, Str. Mihai Viteazul nr. 2",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "19:00"
+   }
+  ],
+  "founded": "2021"
+ },
+ {
+  "region": "moldova",
+  "city": "Iași",
+  "name": "Unirea Iași",
+  "address": "Str. Vasile Lupu nr. 38",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V"
+    ],
+    "time": "17:00"
+   }
+  ],
+  "phone": [
+   "0752 955 730",
+   "0732 760 601"
+  ]
+ },
+ {
+  "region": "moldova",
+  "city": "Târgu Frumos",
+  "name": "AA Trezirea",
+  "address": "Capela Bisericii Boureni",
+  "schedule": [
+   {
+    "days": [
+     "L"
+    ],
+    "time": "17:00 (iarna) / 18:00 (vara)"
+   }
+  ],
+  "phone": [
+   "0740 135 395",
+   "0753 612 471"
+  ]
+ },
+ {
+  "region": "moldova",
+  "city": "Vaslui",
+  "name": "Pacea Sufletului",
+  "address": "Biserica „Sf. Petru și Pavel”",
+  "schedule": [
+   {
+    "days": [
+     "D"
+    ],
+    "time": "14:00"
+   }
+  ],
+  "phone": "0740 208 955"
+ },
+ {
+  "region": "moldova",
+  "city": "Botoșani",
+  "name": "Șansa Vieții",
+  "address": "Str. Prieteniei nr. 2",
+  "schedule": [
+   {
+    "days": [
+     "Ma",
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0743 143 029"
+ },
+ {
+  "region": "moldova",
+  "city": "Todireni (Botoșani)",
+  "name": "Respect",
+  "address": "Str. La Curte nr. 9",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0751 335 126"
+ },
+ {
+  "region": "moldova",
+  "city": "Piatra Neamț",
+  "name": "Grup 3 Lumina",
+  "address": "Biserica Catolică Dărmănești, Str. Valea Albă nr. 2",
+  "schedule": [
+   {
+    "days": [
+     "Ma",
+     "J"
+    ],
+    "time": "18:30"
+   }
+  ],
+  "phone": [
+   "0755 307 196",
+   "0744 765 315"
+  ]
+ },
+ {
+  "region": "moldova",
+  "city": "Piatra Neamț",
+  "name": "Renașterea",
+  "address": "Aleea Tiparului nr. 14 (clădirea fostului ziar Ceahlău)",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V"
+    ],
+    "time": "19:00"
+   },
+   {
+    "days": [
+     "D"
+    ],
+    "time": "12:00"
+   }
+  ],
+  "phone": [
+   "0749 171 617",
+   "0730 731 578"
+  ]
+ },
+ {
+  "region": "moldova",
+  "city": "Roman",
+  "name": "Renașterea",
+  "address": "Str. Roman Mușat nr. 47",
+  "schedule": [
+   {
+    "days": [
+     "Ma",
+     "J"
+    ],
+    "time": "17:30"
+   }
+  ],
+  "phone": "0761 790 989"
+ },
+ {
+  "region": "moldova",
+  "city": "Suceava",
+  "name": "Speranța",
+  "address": "Str. Ecaterina Teodoroiu, Spitalul de Neuropsihiatrie Suceava",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0746 280 657",
+  "online": true,
+  "link": "https://us02web.zoom.us/j/8235021724",
+  "password": "163256"
+ },
+ {
+  "region": "moldova",
+  "city": "Suceava",
+  "name": "Izvorul Tămăduirii",
+  "address": "Așezământul social-cultural al Parohiei „Sf. Înviere”, Str. Ioan Vodă Viteazul nr. 9",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0741 110 215"
+ },
+ {
+  "region": "moldova",
+  "city": "Bacău",
+  "name": "AA1 Bacău",
+  "address": "Catedrala Catolică „Sf. Apostoli Petru și Pavel”, Piața Revoluției",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "J"
+    ],
+    "time": "17:00"
+   }
+  ],
+  "phone": [
+   "0741 400 217",
+   "0757 288 822"
+  ]
+ },
+ {
+  "region": "moldova",
+  "city": "Comănești",
+  "name": "Încredere și Speranță",
+  "address": "Biserica „Sfântul Arhidiacon Ștefan”, Strada Pieței",
+  "schedule": [
+   {
+    "days": [
+     "Ma"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0723 139 993"
+ },
+ {
+  "region": "moldova",
+  "city": "Focșani",
+  "name": "Azi Nu Beau",
+  "address": "Str. Bârsei nr. 4, bl. H, sc. 4, ap. 63",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0745 771 314",
+   "0727 851 187"
+  ]
+ },
+ {
+  "region": "moldova",
+  "city": "Galați",
+  "name": "Flori de Tei",
+  "address": "Biserica „Sf. Sofia și Sf. Varlaam”",
+  "schedule": [
+   {
+    "days": [
+     "L"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0768 615 682",
+   "0753 756 139"
+  ]
+ },
+ {
+  "region": "moldova",
+  "city": "Online",
+  "name": "Grupul Șansa",
+  "meetingId": "823 502 1724",
+  "password": "163256",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V"
+    ],
+    "time": "20:30"
+   },
+   {
+    "days": [
+     "Ma",
+     "J"
+    ],
+    "time": "21:00"
+   }
+  ],
+  "online": true
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Unu”",
+  "address": "Spitalul „Alexandru Obregia”, Secția 17, Șos. Berceni nr. 8, sector 4 (metrou Piața Sudului)",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0762 201 918"
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Radu Vodă”",
+  "address": "Lângă Biserica „Sf. Nicolae Broșteni”, Str. Cuza Vodă nr. 77, sector 4 (metrou Tineretului)",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "V"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0722 502 091"
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Pioneer”",
+  "address": "Str. Pescărușului nr. 124, sector 2, Capela școlară a Școlii „Petre Ghelmez”",
+  "schedule": [
+   {
+    "days": [
+     "Ma",
+     "V"
+    ],
+    "time": "18:00"
+   },
+   {
+    "days": [
+     "S"
+    ],
+    "time": "15:00"
+   }
+  ],
+  "phone": [
+   "0732 494 931",
+   "0733 462 723"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Cristiana”",
+  "address": "Bd. Basarabia nr. 96, sector 2 (vizavi de Stadionul Național)",
+  "schedule": [
+   {
+    "days": [
+     "S"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0722 705 248",
+   "0722 752 163"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Titan”",
+  "address": "Bd. Basarabia nr. 96, sector 2 (vizavi de Stadionul Național)",
+  "schedule": [
+   {
+    "days": [
+     "D"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0744 383 035",
+   "0763 619 737"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Gloria”",
+  "address": "Centrul de zi „Clubul Înțelepților”, Bd. Basarabia nr. 96, sector 2 (vizavi de Stadionul Național)",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0723 835 530",
+   "0749 218 885"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „De Vest”",
+  "address": "Centrul social din curtea Bisericii Pogorârii Sfântului Duh, Aleea Politehnicii nr. 7, sector 6, Militari (în spate la Gema Fitness)",
+  "schedule": [
+   {
+    "days": [
+     "Ma"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0770 757 008",
+   "0723 268 700"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Seninătatea”",
+  "address": "Centrul „Sfântul Stelian”, Str. Ing. Cristian Pascal nr. 25-27, sector 6, Crângași (metrou Crângași)",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0769 652 226"
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „În Recuperare”",
+  "address": "Str. Cuza Vodă nr. 77, Biserica „Sf. Nicolae Broșteni”, clădirea socială",
+  "schedule": [
+   {
+    "days": [
+     "D"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0760 595 752"
+ },
+ {
+  "region": "muntenia",
+  "city": "București",
+  "name": "Grupul AA „Femei în Recuperare”",
+  "address": "Str. Pescărușului nr. 124, sector 2",
+  "schedule": [
+   {
+    "days": [
+     "S"
+    ],
+    "time": "15:00"
+   }
+  ],
+  "phone": "0766 819 454",
+  "note": "Grup pentru femei."
+ },
+ {
+  "region": "muntenia",
+  "city": "Online",
+  "name": "Grupul AA „La Feminin”",
+  "note": "Grup online pentru femei. Scrie la lafeminin@aaromania.ro",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "Mi",
+     "V",
+     "D"
+    ],
+    "time": "sunați persoana de contact"
+   }
+  ],
+  "online": true
+ },
+ {
+  "region": "muntenia",
+  "city": "Brăila",
+  "name": "Grupul „Samariteanul Milostiv”",
+  "address": "Biblioteca Județeană „Panait Istrati”, Piața Poligon nr. 4",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "17:00"
+   }
+  ],
+  "phone": [
+   "0773 990 050",
+   "0728 010 154"
+  ],
+  "note": "Grup închis (doar pentru cei care au sau cred că au o problemă cu alcoolul)."
+ },
+ {
+  "region": "muntenia",
+  "city": "Constanța",
+  "name": "Grupul AA „Phoenix”",
+  "address": "Str. Calafatului nr. 31",
+  "schedule": [
+   {
+    "days": [
+     "L"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0774 612 748",
+   "0726 304 675"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "Constanța",
+  "name": "Grupul AA „Liftul Defect”",
+  "address": "Str. Calafatului nr. 31",
+  "schedule": [
+   {
+    "days": [
+     "V"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0774 612 748",
+   "0726 304 675"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "Constanța",
+  "name": "Grupul AA Constanța",
+  "address": "Str. Calafatului nr. 31",
+  "schedule": [
+   {
+    "days": [
+     "Mi"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0774 612 748",
+   "0726 304 675"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "Craiova",
+  "name": "Grupul AA „Phoenix Craiova”",
+  "address": "Asociația Vasiliada, Str. Nicolăescu Plopșor nr. 3A, corp C, etaj (în spatele Bisericii Sf. Ilie)",
+  "schedule": [
+   {
+    "days": [
+     "Ma",
+     "J"
+    ],
+    "time": "17:00"
+   }
+  ],
+  "phone": [
+   "0770 300 108",
+   "0770 189 017"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "Pitești",
+  "name": "Grupul AA „Echilibru”",
+  "address": "Biserica „Adormirea Maicii Domnului” Mavrodolu, centrul orașului",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": [
+   "0745 349 647",
+   "0762 452 880"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "Ploiești",
+  "name": "Grupul AA „Primăvara”",
+  "address": "Biserica „Sfântul Vasile”, Str. Nicolae Titulescu",
+  "schedule": [
+   {
+    "days": [
+     "S"
+    ],
+    "time": "10:30"
+   }
+  ],
+  "phone": [
+   "0722 594 406",
+   "0742 221 053"
+  ]
+ },
+ {
+  "region": "muntenia",
+  "city": "Târgoviște",
+  "name": "Grupul AA Târgoviște",
+  "address": "Str. Bărăției nr. 21, fosta casă parohială a Bisericii Catolice „Sf. Francisc de Assisi”",
+  "schedule": [
+   {
+    "days": [
+     "J"
+    ],
+    "time": "18:00"
+   }
+  ],
+  "phone": "0755 675 687"
+ },
+ {
+  "region": "muntenia",
+  "city": "Giurgiu",
+  "name": "Grupul AA „Renașterea”",
+  "address": "Str. Petre Ghelmez nr. 11 (în incinta clinicii Dr. Iacobiță)",
+  "schedule": [
+   {
+    "days": [
+     "L",
+     "V"
+    ],
+    "time": "17:00"
+   }
+  ],
+  "phone": "0764 525 025"
+ }
+]

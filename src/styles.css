@@ -421,6 +421,10 @@ button {
   gap: 10px;
 }
 
+.stats-grid.single {
+  grid-template-columns: 1fr;
+}
+
 .stat {
   background: var(--card);
   border: 1px solid var(--line);
@@ -876,6 +880,85 @@ button {
   border-radius: 999px;
   padding: 2px 8px;
   font-weight: 700;
+}
+
+.meeting-online,
+.meeting-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---------- Journal & meditation ---------- */
+
+.meditation {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, var(--card)), var(--card));
+}
+
+.med-title {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+.med-quote {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text);
+}
+
+.med-text {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--dim);
+  white-space: pre-wrap;
+}
+
+.mood-row {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 10px;
+  flex-wrap: wrap;
+}
+
+.mood {
+  font-size: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+
+.mood.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.mood-display {
+  font-size: 18px;
+}
+
+.row-gap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-entry .post-text {
+  margin: 8px 0 0;
 }
 
 /* ---------- Resources ---------- */

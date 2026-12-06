@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { MILESTONES, milestoneFor, nextMilestone } from '../../data/milestones'
-import { daysSince, drinksAvoided, formatMoney, todayIso } from '../../lib/time'
+import { daysSince, todayIso } from '../../lib/time'
 
 const QUOTES = ['quote.1', 'quote.2', 'quote.3', 'quote.4', 'quote.5', 'quote.6'] as const
 
@@ -20,8 +20,6 @@ export default function Home({ onSos }: { onSos: () => void }) {
 
   const counting = profile.sobrietyStart !== null
   const days = counting ? daysSince(profile.sobrietyStart!) : 0
-  const money = days * profile.dailySpend
-  const drinks = drinksAvoided(money, profile.currency)
   const best = Math.max(profile.bestStreakDays, days)
   const next = nextMilestone(days)
   const current = milestoneFor(days)
@@ -63,20 +61,12 @@ export default function Home({ onSos }: { onSos: () => void }) {
 
       {counting && (
         <>
-          <div className="stats-grid">
-            <div className="stat">
-              <div className="stat-value">{formatMoney(money, profile.currency, lang)}</div>
-              <div className="stat-label">{t('home.moneySaved')}</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value">{drinks}</div>
-              <div className="stat-label">{t('home.drinksAvoided')}</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value">{best}</div>
-              <div className="stat-label">{t('home.bestStreak')}</div>
-            </div>
-          </div>
+          <div className="stats-grid single">
+        <div className="stat">
+          <div className="stat-value">{best}</div>
+          <div className="stat-label">{t('home.bestStreak')}</div>
+        </div>
+      </div>
 
           <div className="milestone-progress card">
             <div className="row-between">

@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { isoToHuman } from '../../lib/time'
+import type { ScreenId } from '../BottomNav'
 
-export default function Profile() {
+export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => void }) {
   const { t, lang, setLang } = useI18n()
   const { state, updateProfile, exportData, resetAll, backendKind } = useStore()
   const profile = state.profile
@@ -53,28 +54,6 @@ export default function Profile() {
           />
         </label>
 
-        <div className="field-row">
-          <label className="field grow">
-            <span>{t('prof.dailySpend')}</span>
-            <input
-              type="number"
-              min={0}
-              className="input"
-              value={profile.dailySpend}
-              onChange={(e) => updateProfile({ dailySpend: Math.max(0, Number(e.target.value) || 0) })}
-              onBlur={flash}
-            />
-          </label>
-          <label className="field">
-            <span>{t('prof.currency')}</span>
-            <select className="input" value={profile.currency} onChange={(e) => updateProfile({ currency: e.target.value as 'RON' })}>
-              <option value="RON">RON</option>
-              <option value="EUR">EUR</option>
-              <option value="USD">USD</option>
-            </select>
-          </label>
-        </div>
-
         <div className="field">
           <span>{t('prof.language')}</span>
           <div className="choice-list horizontal">
@@ -89,6 +68,10 @@ export default function Profile() {
 
         {saved && <div className="dim small">✅ {t('prof.saved')}</div>}
       </div>
+
+      <button className="btn ghost full" onClick={() => onNavigate('resources')}>
+        📚 {t('prof.resources')}
+      </button>
 
       <div className="card">
         <div className="card-title">{t('prof.cravings')}</div>

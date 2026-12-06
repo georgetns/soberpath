@@ -1,55 +1,80 @@
-// ⚠️ SEED DATA — verify with AA România (https://aa-romania.ro) before public launch.
-// This is placeholder content showing the intended format. Replace with verified
-// meetings (ideally fetched from a Backend once community sync is connected).
+// Real AA România meeting data, synced from the official site:
+//   node scripts/sync-aa-data.mjs
+// Source: alcooliciianonimi.ro/intalniri — verify before attending; groups may move.
+import groupsJson from './aa-meetings.json'
 
-export interface Meeting {
+export type Region = 'transilvania' | 'moldova' | 'muntenia'
+
+export interface MeetingSlot {
+  day: number // 0 = Sunday … 6 = Saturday
+  time: string // "18:00" or a note like "sunați persoana de contact"
+}
+
+export interface MeetingGroup {
   id: string
+  region: Region
+  city: string // "Online" for online-only groups
+  name: string
+  phone?: string | string[]
+  address?: string
+  slots: MeetingSlot[]
+  online?: boolean
+  link?: string // Zoom / meeting URL
+  password?: string
+  meetingId?: string
+  note?: string
+  founded?: string
+}
+
+// day codes used by the source: L Ma Mi J V S D → Mon..Sun (D = Sunday = 0)
+const DAY_CODE_TO_DOW: Record<string, number> = { L: 1, Ma: 2, Mi: 3, J: 4, V: 5, S: 6, D: 0 }
+
+interface RawGroup {
+  region: string
   city: string
   name: string
-  weekday: number // 0 = Sunday … 6 = Saturday
-  time: string // "18:00"
-  address: string
-  lang: string // meeting language
+  phone?: string | string[]
+  address?: string
+  schedule?: { days: string[]; time: string }[]
   online?: boolean
-  info?: string
+  link?: string
+  password?: string
+  meetingId?: string
+  note?: string
+  founded?: string
 }
 
-export const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6] // display order starts Monday in UI
+export const AA_GROUPS: MeetingGroup[] = (groupsJson as unknown as RawGroup[]).map((g, gi) => ({
+  ...g,
+  region: g.region as Region,
+  id: `${g.city}-${g.name}-${gi}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  slots: (g.schedule ?? [])
+    .flatMap((s) => s.days.map((d) => ({ day: DAY_CODE_TO_DOW[d] ?? 0, time: s.time })))
+    .sort((a, b) => a.day - b.day || a.time.localeCompare(b.time)),
+}))
 
-export const SEED_MEETINGS: Meeting[] = [
-  {
-    id: 'bh-sfanta-ierarhi',
-    city: 'Timișoara',
-    name: 'Grupul Sf. Alionuț',
-    weekday: 3,
-    time: '18:00',
-    address: 'str. Martin Luther 5',
-    lang: 'ro',
-  },
-  {
-    id: 'bh-sfanta-ierarhi2',
-    city: 'Timișoara',
-    name: 'Grupul Sf. Alionuț',
-    weekday: 3,
-    time: '19:00',
-    address: 'str. Martin Luther 6',
-    lang: 'ro',
-  },
-  {
-    id: 'bh-sfanta-ierarhi3',
-    city: 'Timișoara',
-    name: 'Grupul Sf. Alionuț',
-    weekday: 3,
-    time: '19:30',
-    address: 'str. Martin Luther 7',
-    lang: 'ro',
-  },
-]
+// UI-facing flattened view: one entry per (group, slot)
+export interface Meeting extends MeetingGroup {
+  slot: MeetingSlot
+}
 
-export const MEETING_CITIES = [...new Set(SEED_MEETINGS.map((m) => m.city))].sort()
+export function allMeetings(): Meeting[] {
+  return AA_GROUPS
+    .flatMap((g) => g.slots.map((slot) => ({ ...g, slot })))
+    .sort((a, b) => a.slot.day - b.slot.day || a.slot.time.localeCompare(b.slot.time))
+}
 
-export function mapsUrl(m: Meeting): string {
+export function meetingCities(groups: MeetingGroup[] = AA_GROUPS): string[] {
+  return [...new Set(groups.map((g) => g.city))].sort((a, b) => a.localeCompare(b, 'ro'))
+}
+
+export function mapsQuery(g: MeetingGroup): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${m.address}, ${m.city}, România`,
+    `${g.address}, ${g.city}, România`,
   )}`
 }
+
+export const phonesOf = (g: MeetingGroup): string[] =>
+  Array.isArray(g.phone) ? g.phone : g.phone ? [g.phone] : []
+
+export const AA_SITE = 'https://alcooliciianonimi.ro/intalniri'

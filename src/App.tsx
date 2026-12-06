@@ -5,8 +5,8 @@ import { detectLang } from './i18n'
 import Onboarding from './components/Onboarding'
 import BottomNav, { type ScreenId } from './components/BottomNav'
 import Home from './components/screens/Home'
+import Journal from './components/screens/Journal'
 import Community from './components/screens/Community'
-import Chat from './components/screens/Chat'
 import Meetings from './components/screens/Meetings'
 import Resources from './components/screens/Resources'
 import Profile from './components/screens/Profile'
@@ -53,11 +53,11 @@ function Shell() {
 
       <main className="app-main">
         {screen === 'home' && <Home onSos={() => setSosOpen(true)} />}
+        {screen === 'journal' && <Journal />}
         {screen === 'community' && <Community />}
-        {screen === 'chat' && <Chat />}
         {screen === 'meetings' && <Meetings />}
         {screen === 'resources' && <Resources />}
-        {screen === 'profile' && <Profile />}
+        {screen === 'profile' && <Profile onNavigate={setScreen} />}
       </main>
 
       <button className="fab-sos" onClick={() => setSosOpen(true)} aria-label="SOS">
