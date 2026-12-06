@@ -1,0 +1,91 @@
+import { useEffect, useState } from 'react'
+import { I18nProvider } from './i18n'
+import { StoreProvider, useStore } from './lib/store'
+import { detectLang } from './i18n'
+import Onboarding from './components/Onboarding'
+import BottomNav, { type ScreenId } from './components/BottomNav'
+import Home from './components/screens/Home'
+import Community from './components/screens/Community'
+import Chat from './components/screens/Chat'
+import Meetings from './components/screens/Meetings'
+import Resources from './components/screens/Resources'
+import Profile from './components/screens/Profile'
+import Sos from './components/screens/Sos'
+import { daysSince } from './lib/time'
+
+function Shell() {
+  const { state, ready, setLang, updateProfile } = useStore()
+  const [screen, setScreen] = useState<ScreenId>('home')
+  const [sosOpen, setSosOpen] = useState(false)
+
+  const lang = state.profile?.lang ?? detectLang()
+
+  // keep the best-streak record up to date
+  useEffect(() => {
+    if (!state.profile?.sobrietyStart) return
+    const days = daysSince(state.profile.sobrietyStart)
+    if (days > state.profile.bestStreakDays) {
+      updateProfile({ bestStreakDays: days })
+    }
+  }, [state.profile, updateProfile])
+
+  if (!ready) {
+    return <div className="boot">🌙</div>
+  }
+
+  if (!state.profile) {
+    return <Onboarding />
+  }
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <span className="header-logo">🌙</span>
+        <span className="header-title">{state.profile.nickname}</span>
+        <button
+          className="header-lang"
+          onClick={() => setLang(lang === 'ro' ? 'en' : 'ro')}
+          title="RO / EN"
+        >
+          {lang === 'ro' ? 'EN' : 'RO'}
+        </button>
+      </header>
+
+      <main className="app-main">
+        {screen === 'home' && <Home onSos={() => setSosOpen(true)} />}
+        {screen === 'community' && <Community />}
+        {screen === 'chat' && <Chat />}
+        {screen === 'meetings' && <Meetings />}
+        {screen === 'resources' && <Resources />}
+        {screen === 'profile' && <Profile />}
+      </main>
+
+      <button className="fab-sos" onClick={() => setSosOpen(true)} aria-label="SOS">
+        SOS
+      </button>
+
+      <BottomNav screen={screen} onNavigate={setScreen} />
+
+      {sosOpen && <Sos onClose={() => setSosOpen(false)} />}
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <StoreProvider>
+      <I18nBridge />
+    </StoreProvider>
+  )
+}
+
+// I18nProvider needs the persisted language, which lives in the store — bridge it.
+function I18nBridge() {
+  const { state, ready, setLang } = useStore()
+  if (!ready) return <div className="boot">🌙</div>
+  return (
+    <I18nProvider lang={state.profile?.lang ?? detectLang()} setLang={setLang}>
+      <Shell />
+    </I18nProvider>
+  )
+}

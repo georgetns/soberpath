@@ -1,0 +1,72 @@
+# Alcoholycs Anonymous 🌙
+
+**Comunitatea sobrietății — mobile-first. România mai întâi, apoi toată lumea.**
+**The sobriety community — mobile-first. Romania first, then the whole world.**
+
+A free, privacy-first Progressive Web App (PWA) for people quitting or cutting back on alcohol:
+sobriety counter, money saved, milestones & badges, a cravings SOS toolkit, AA-style meeting
+finder for Romania, a community feed and support chat — bilingual **Română / English** from day one.
+
+## Quick start
+
+```bash
+npm install
+npm run dev      # http://localhost:5173 — open on your phone via the LAN URL it prints
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
+```
+
+Install it on a phone: open the URL → "Add to Home Screen" (iOS) or the install prompt (Android/Chrome).
+It works **offline** after the first load.
+
+## What's inside (v0.1)
+
+| Feature | Status |
+| --- | --- |
+| Sobriety day counter + best streak | ✅ works offline |
+| Money & drinks saved estimate (RON/EUR/custom) | ✅ |
+| Milestones & badges (1, 3, 7, 14, 30, 90, 180, 365 days…) | ✅ |
+| SOS cravings toolkit: 4-7-8 breathing, 5-4-3-2-1 grounding, reasons, helplines | ✅ |
+| Anonymous account (random nickname, no email, data on device) | ✅ |
+| Community feed (post + "solidarity" reactions) | ✅ device-local for now |
+| Support group chat ("Salonul") | ✅ device-local for now |
+| AA meetings in Romania (list + maps links) | ✅ seed data — verify before launch |
+| 12 Steps & resources, RO + EN | ✅ |
+| RO / EN language toggle (auto-detects device language) | ✅ |
+| PWA install + offline service worker | ✅ |
+
+## Privacy by design
+
+- No account, no email, no analytics. Everything lives in **IndexedDB on the device**.
+- Export your data as JSON anytime (Profile → Export).
+- The community feed and chat are **device-local in v0.1** — seeded with sample content.
+- Sharing/community sync is intentionally behind a clean interface (see `src/lib/backend.ts`).
+
+## Connecting a real backend (next step)
+
+`src/lib/backend.ts` defines a small `Backend` interface (`getFeed`, `postToFeed`, `getChat`,
+`sendChat`, `getMeetings`). To go from device-local to a real shared community:
+
+1. Create a free [Supabase](https://supabase.com) project (tables: `profiles`, `posts`, `chat_messages`, `meetings`).
+2. Implement `SupabaseBackend` in `src/lib/backend.ts` following the `LocalBackend` shape.
+3. Drop in `SUPABASE_URL` / `SUPABASE_ANON_KEY` (public keys are safe to ship in a PWA).
+4. Anonymous auth: `supabase.auth.signInAnonymously()` — matches our no-email model.
+
+## Deploying to the world
+
+`npm run build` produces a static `dist/` folder — host it anywhere:
+Vercel / Netlify / Cloudflare Pages / GitHub Pages (free tiers). Add a `.ro` domain for the
+Romanian identity and a `.com` for global reach.
+
+## ⚠️ Before you promote this publicly
+
+- The AA meeting list in `src/data/meetings.ts` is **seed/placeholder data** — verify with
+  AA România (https://aa-romania.ro) or your local intergroup before launch.
+- Helplines in `src/data/helplines.ts` should be verified (112 is correct for RO emergencies).
+- This app is a peer-support tool, **not medical care**. Add a disclaimer screen + medical
+  warning for dangerous withdrawal (delirium tremens) — included in Resources; keep it prominent.
+
+## Legal
+
+Not affiliated with Alcoholics Anonymous World Services. If you grow into a real organization,
+respect the AA traditions on anonymity and non-affiliation in how you name and market it.
