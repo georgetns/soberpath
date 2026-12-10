@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
-import { meditationFor } from '../../data/meditations'
-import { AA_SITE } from '../../data/meetings'
+import { MEDITATION_SOURCES, meditationFor, meditationSource } from '../../data/meditations'
 
 const MOODS = ['🙂', '😊', '😐', '😔', '😠', '😢', '🤯', '🌙']
 
@@ -17,7 +16,9 @@ function DateKey(iso: string, lang: string): string {
 export default function Journal() {
   const { t, lang } = useI18n()
   const { state, addJournal, deleteJournal } = useStore()
-  const med = useMemo(() => meditationFor(new Date()), [])
+  const [sourceId, setSourceId] = useState(MEDITATION_SOURCES[0].id)
+  const src = meditationSource(sourceId)
+  const med = useMemo(() => meditationFor(sourceId, new Date()), [sourceId])
 
   const [mood, setMood] = useState('🙂')
   const [text, setText] = useState('')
@@ -37,19 +38,46 @@ export default function Journal() {
     <div className="screen">
       <h2 className="screen-title">{t('journ.title')}</h2>
 
-      <div className="card meditation">
-        <div className="dim small">{t('journ.meditation.title')} · {med.source}</div>
-        <div className="med-title">{med.title}</div>
-        <blockquote className="med-quote">„{med.quote}”</blockquote>
-        {showReflection && <p className="med-text">{med.text}</p>}
-        <div className="row-between">
-          <button className="link" onClick={() => setShowReflection((v) => !v)}>
-            {showReflection ? '— cugetarea' : '+ cugetarea'}
-          </button>
-          <a className="link" href={AA_SITE} target="_blank" rel="noreferrer">
-            {t('journ.meditation.open')} ↗
-          </a>
+      {MEDITATION_SOURCES.filter((s) => s.items.length > 0).length > 1 && (
+        <div className="choice-list horizontal">
+          {MEDITATION_SOURCES.map((s) => (
+            <button
+              key={s.id}
+              className={`choice ${sourceId === s.id ? 'active' : ''}`}
+              onClick={() => {
+                setSourceId(s.id)
+                setShowReflection(false)
+              }}
+            >
+              {s.label}
+            </button>
+          ))}
         </div>
+      )}
+
+      <div className="card meditation">
+        {med ? (
+          <>
+            <div className="dim small">{t('journ.meditation.title')} · {med.source}</div>
+            <div className="med-title">{med.title}</div>
+            <blockquote className="med-quote">„{med.quote}”</blockquote>
+            {showReflection && <p className="med-text">{med.text}</p>}
+            {med.text && (
+              <button className="link" onClick={() => setShowReflection((v) => !v)}>
+                {showReflection ? '— cugetarea' : '+ cugetarea'}
+              </button>
+            )}
+            <div className="row-between">
+              <a className="link" href={src.link} target="_blank" rel="noreferrer">
+                {t('journ.meditation.open')} ↗
+              </a>
+            </div>
+          </>
+        ) : (
+          <div className="dim small">
+            {t('journ.meditation.unavailable')} (<a className="link" href={src.link} target="_blank" rel="noreferrer">{src.link.replace('https://', '')}</a>)
+          </div>
+        )}
       </div>
 
       <div className="card">
@@ -102,6 +130,8 @@ export default function Journal() {
           ))}
         </div>
       )}
+
+      <p className="dim small disclaimer">{t('journ.sourceNote')} AA România: alcooliciianonimi.ro · Sf. Dimitrie: sfdimitrie.ro</p>
     </div>
   )
 }
