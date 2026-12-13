@@ -1,10 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { MILESTONES, milestoneFor, nextMilestone } from '../../data/milestones'
+import { MEDITATION_SOURCES, meditationFor, meditationSource } from '../../data/meditations'
 import { daysSince, todayIso } from '../../lib/time'
-
-const QUOTES = ['quote.1', 'quote.2', 'quote.3', 'quote.4', 'quote.5', 'quote.6'] as const
 
 export default function Home({ onSos }: { onSos: () => void }) {
   const { t, lang } = useI18n()
@@ -13,8 +12,11 @@ export default function Home({ onSos }: { onSos: () => void }) {
   const [relapseOpen, setRelapseOpen] = useState(false)
   const [relapseDate, setRelapseDate] = useState(todayIso())
   const [toast, setToast] = useState<string | null>(null)
+  const [sourceId, setSourceId] = useState(MEDITATION_SOURCES[0].id)
+  const [showReflection, setShowReflection] = useState(false)
 
-  const quote = QUOTES[new Date().getDate() % QUOTES.length]
+  const src = meditationSource(sourceId)
+  const med = useMemo(() => meditationFor(sourceId, new Date()), [sourceId])
 
   if (!profile) return null
 
@@ -37,6 +39,8 @@ export default function Home({ onSos }: { onSos: () => void }) {
     setToast(t('sos.logDone'))
     window.setTimeout(() => setToast(null), 2500)
   }
+
+  const multiSource = MEDITATION_SOURCES.filter((s) => s.items.length > 0).length > 1
 
   return (
     <div className="screen home">
@@ -62,11 +66,11 @@ export default function Home({ onSos }: { onSos: () => void }) {
       {counting && (
         <>
           <div className="stats-grid single">
-        <div className="stat">
-          <div className="stat-value">{best}</div>
-          <div className="stat-label">{t('home.bestStreak')}</div>
-        </div>
-      </div>
+            <div className="stat">
+              <div className="stat-value">{best}</div>
+              <div className="stat-label">{t('home.bestStreak')}</div>
+            </div>
+          </div>
 
           <div className="milestone-progress card">
             <div className="row-between">
@@ -81,12 +85,46 @@ export default function Home({ onSos }: { onSos: () => void }) {
               <div className="progress-fill" style={{ width: `${progress}%` }} />
             </div>
           </div>
-
-          <div className="quote card">
-            <div className="dim small">{t('home.quoteTitle')}</div>
-            <div className="quote-text">„{t(quote)}”</div>
-          </div>
         </>
+      )}
+
+      {med && (
+        <div className="card meditation">
+          <div className="row-between">
+            <span className="dim small">{t('journ.meditation.title')} · {med.source}</span>
+            <a className="link" href={src.link} target="_blank" rel="noreferrer">
+              ↗
+            </a>
+          </div>
+          <div className="med-title">{med.title}</div>
+          <blockquote className="med-quote">„{med.quote}”</blockquote>
+          {showReflection && <p className="med-text">{med.text}</p>}
+          <div className="row-between">
+            {med.text ? (
+              <button className="link" onClick={() => setShowReflection((v) => !v)}>
+                {showReflection ? '— cugetarea' : '+ cugetarea'}
+              </button>
+            ) : (
+              <span />
+            )}
+          </div>
+          {multiSource && (
+            <div className="choice-list horizontal">
+              {MEDITATION_SOURCES.filter((s) => s.items.length > 0).map((s) => (
+                <button
+                  key={s.id}
+                  className={`choice ${sourceId === s.id ? 'active' : ''}`}
+                  onClick={() => {
+                    setSourceId(s.id)
+                    setShowReflection(false)
+                  }}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       )}
 
       <div className="action-row">

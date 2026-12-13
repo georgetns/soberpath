@@ -26,9 +26,12 @@ export interface JournalEntry {
   id: string
   date: string // ISO date the entry is for
   mood: string // emoji
+  type: JournalType
   text: string
   createdAt: number
 }
+
+export type JournalType = 'gratitude' | 'intent' | 'evening' | 'free'
 
 export interface CravingLog {
   id: string

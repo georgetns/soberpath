@@ -1,9 +1,16 @@
 import { useMemo, useState } from 'react'
-import { useI18n } from '../../i18n'
+import { useI18n, type TranslationKey } from '../../i18n'
 import { useStore } from '../../lib/store'
-import { MEDITATION_SOURCES, meditationFor, meditationSource } from '../../data/meditations'
+import type { JournalType } from '../../lib/types'
 
 const MOODS = ['🙂', '😊', '😐', '😔', '😠', '😢', '🤯', '🌙']
+
+const TYPES: { id: JournalType; icon: string; labelKey: TranslationKey; promptKey: TranslationKey }[] = [
+  { id: 'free', icon: '✍️', labelKey: 'journ.type.free', promptKey: 'journ.placeholder' },
+  { id: 'gratitude', icon: '🙏', labelKey: 'journ.type.gratitude', promptKey: 'journ.prompt.gratitude' },
+  { id: 'intent', icon: '🎯', labelKey: 'journ.type.intent', promptKey: 'journ.prompt.intent' },
+  { id: 'evening', icon: '🌆', labelKey: 'journ.type.evening', promptKey: 'journ.prompt.evening' },
+]
 
 function DateKey(iso: string, lang: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString(lang === 'ro' ? 'ro-RO' : 'en-GB', {
@@ -16,72 +23,43 @@ function DateKey(iso: string, lang: string): string {
 export default function Journal() {
   const { t, lang } = useI18n()
   const { state, addJournal, deleteJournal } = useStore()
-  const [sourceId, setSourceId] = useState(MEDITATION_SOURCES[0].id)
-  const src = meditationSource(sourceId)
-  const med = useMemo(() => meditationFor(sourceId, new Date()), [sourceId])
 
+  const [type, setType] = useState<JournalType>('free')
   const [mood, setMood] = useState('🙂')
   const [text, setText] = useState('')
-  const [showReflection, setShowReflection] = useState(false)
+  const [filter, setFilter] = useState<'all' | JournalType>('all')
+
+  const activeType = TYPES.find((x) => x.id === type)!
 
   const save = () => {
-    addJournal(mood, text)
+    addJournal(mood, text, type)
     setText('')
   }
 
   const entries = useMemo(
-    () => [...state.journal].sort((a, b) => b.createdAt - a.createdAt),
-    [state.journal],
+    () =>
+      [...state.journal]
+        .filter((e) => (filter === 'all' ? true : e.type === filter))
+        .sort((a, b) => b.createdAt - a.createdAt),
+    [state.journal, filter],
   )
 
   return (
     <div className="screen">
       <h2 className="screen-title">{t('journ.title')}</h2>
 
-      {MEDITATION_SOURCES.filter((s) => s.items.length > 0).length > 1 && (
-        <div className="choice-list horizontal">
-          {MEDITATION_SOURCES.map((s) => (
+      <div className="card">
+        <div className="choice-list horizontal wrap">
+          {TYPES.map((ty) => (
             <button
-              key={s.id}
-              className={`choice ${sourceId === s.id ? 'active' : ''}`}
-              onClick={() => {
-                setSourceId(s.id)
-                setShowReflection(false)
-              }}
+              key={ty.id}
+              className={`choice ${type === ty.id ? 'active' : ''}`}
+              onClick={() => setType(ty.id)}
             >
-              {s.label}
+              {ty.icon} {t(ty.labelKey)}
             </button>
           ))}
         </div>
-      )}
-
-      <div className="card meditation">
-        {med ? (
-          <>
-            <div className="dim small">{t('journ.meditation.title')} · {med.source}</div>
-            <div className="med-title">{med.title}</div>
-            <blockquote className="med-quote">„{med.quote}”</blockquote>
-            {showReflection && <p className="med-text">{med.text}</p>}
-            {med.text && (
-              <button className="link" onClick={() => setShowReflection((v) => !v)}>
-                {showReflection ? '— cugetarea' : '+ cugetarea'}
-              </button>
-            )}
-            <div className="row-between">
-              <a className="link" href={src.link} target="_blank" rel="noreferrer">
-                {t('journ.meditation.open')} ↗
-              </a>
-            </div>
-          </>
-        ) : (
-          <div className="dim small">
-            {t('journ.meditation.unavailable')} (<a className="link" href={src.link} target="_blank" rel="noreferrer">{src.link.replace('https://', '')}</a>)
-          </div>
-        )}
-      </div>
-
-      <div className="card">
-        <div className="card-title">{t('journ.write')}</div>
         <div className="mood-row">
           {MOODS.map((m) => (
             <button
@@ -98,7 +76,7 @@ export default function Journal() {
           className="composer-input"
           rows={4}
           maxLength={2000}
-          placeholder={t('journ.placeholder')}
+          placeholder={t(activeType.promptKey)}
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
@@ -110,28 +88,47 @@ export default function Journal() {
         </div>
       </div>
 
+      <div className="choice-list horizontal wrap">
+        <button className={`choice ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>
+          {t('journ.filter.all')}
+        </button>
+        {TYPES.map((ty) => (
+          <button
+            key={ty.id}
+            className={`choice ${filter === ty.id ? 'active' : ''}`}
+            onClick={() => setFilter(ty.id)}
+          >
+            {ty.icon} {t(ty.labelKey)}
+          </button>
+        ))}
+      </div>
+
       {entries.length === 0 ? (
-        <div className="empty">{t('journ.empty')}</div>
+        <div className="empty">{state.journal.length === 0 ? t('journ.empty') : t('journ.filterEmpty')}</div>
       ) : (
         <div className="journal-list">
-          {entries.map((e) => (
-            <div key={e.id} className="card journal-entry">
-              <div className="row-between">
-                <span className="dim small">{DateKey(e.date, lang)}</span>
-                <div className="row-gap">
-                  <span className="mood-display">{e.mood}</span>
-                  <button className="link danger" onClick={() => deleteJournal(e.id)}>
-                    ✕
-                  </button>
+          {entries.map((e) => {
+            const ty = TYPES.find((x) => x.id === e.type) ?? TYPES[0]
+            return (
+              <div key={e.id} className="card journal-entry">
+                <div className="row-between">
+                  <span className="dim small">{DateKey(e.date, lang)}</span>
+                  <div className="row-gap">
+                    <span className={`journal-type-tag ${e.type !== 'free' ? 'accent' : ''}`}>
+                      {ty.icon} {t(ty.labelKey)}
+                    </span>
+                    <span className="mood-display">{e.mood}</span>
+                    <button className="link danger" onClick={() => deleteJournal(e.id)}>
+                      ✕
+                    </button>
+                  </div>
                 </div>
+                <p className="post-text">{e.text}</p>
               </div>
-              <p className="post-text">{e.text}</p>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
-
-      <p className="dim small disclaimer">{t('journ.sourceNote')} AA România: alcooliciianonimi.ro · Sf. Dimitrie: sfdimitrie.ro</p>
     </div>
   )
 }

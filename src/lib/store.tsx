@@ -27,7 +27,7 @@ interface StoreValue {
   relapse: (isoDate: string) => void
   addPost: (text: string) => void
   reactToPost: (id: string) => void
-  addJournal: (mood: string, text: string) => void
+  addJournal: (mood: string, text: string, type: JournalEntry['type']) => void
   deleteJournal: (id: string) => void
   logCraving: () => void
   exportData: () => void
@@ -52,8 +52,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setState({
           ...EMPTY_STATE,
           ...saved,
-          // v0.1→v0.2 migration: the old "chat" state was removed, journal added
-          journal: saved.journal ?? [],
+          // migration: entries saved before the journal-type system default to 'free'
+          journal: (saved.journal ?? []).map((e) => ({ ...e, type: e.type ?? 'free' })),
           chat: undefined,
         } as AppState)
       } else {
@@ -131,13 +131,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  const addJournal = useCallback<StoreValue['addJournal']>((mood, text) => {
+  const addJournal = useCallback<StoreValue['addJournal']>((mood, text, type) => {
     setState((s) => {
       if (!text.trim()) return s
       const entry: JournalEntry = {
         id: randomId(),
         date: new Date().toISOString().slice(0, 10),
         mood,
+        type,
         text: text.trim(),
         createdAt: Date.now(),
       }

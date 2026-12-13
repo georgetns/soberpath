@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { I18nProvider } from './i18n'
 import { StoreProvider, useStore } from './lib/store'
 import { detectLang } from './i18n'
+import { AuthProvider } from './lib/auth'
 import Onboarding from './components/Onboarding'
 import BottomNav, { type ScreenId } from './components/BottomNav'
 import Home from './components/screens/Home'
@@ -84,8 +85,10 @@ function I18nBridge() {
   const { state, ready, setLang } = useStore()
   if (!ready) return <div className="boot">🌙</div>
   return (
-    <I18nProvider lang={state.profile?.lang ?? detectLang()} setLang={setLang}>
-      <Shell />
-    </I18nProvider>
+    <AuthProvider localNickname={state.profile?.nickname}>
+      <I18nProvider lang={state.profile?.lang ?? detectLang()} setLang={setLang}>
+        <Shell />
+      </I18nProvider>
+    </AuthProvider>
   )
 }

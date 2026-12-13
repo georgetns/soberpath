@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { isoToHuman } from '../../lib/time'
+import AccountCard from '../AccountCard'
 import type { ScreenId } from '../BottomNav'
 
 export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => void }) {
@@ -26,6 +27,8 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
   return (
     <div className="screen">
       <h2 className="screen-title">{t('prof.title')}</h2>
+
+      <AccountCard />
 
       <div className="card">
         <div className="dim small">
