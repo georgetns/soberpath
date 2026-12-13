@@ -1,19 +1,38 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { MILESTONES, milestoneFor, nextMilestone } from '../../data/milestones'
 import { MEDITATION_SOURCES, meditationFor, meditationSource } from '../../data/meditations'
 import { daysSince, todayIso } from '../../lib/time'
+import Celebration from './Celebration'
+
+const CHECKIN_MOODS = ['😀', '🙂', '😐', '😔', '😢']
+
+/** consecutive check-in days, counting today (or yesterday if today isn't done yet) */
+function checkInStreak(checkins: { date: string }[]): number {
+  const set = new Set(checkins.map((c) => c.date))
+  const d = new Date()
+  if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1) // grace: streak alive if yesterday done
+  let n = 0
+  for (;;) {
+    const iso = d.toISOString().slice(0, 10)
+    if (!set.has(iso)) break
+    n++
+    d.setDate(d.getDate() - 1)
+  }
+  return n
+}
 
 export default function Home({ onSos }: { onSos: () => void }) {
   const { t, lang } = useI18n()
-  const { state, relapse, logCraving } = useStore()
+  const { state, relapse, logCraving, addCheckIn, markCelebrated } = useStore()
   const profile = state.profile
   const [relapseOpen, setRelapseOpen] = useState(false)
   const [relapseDate, setRelapseDate] = useState(todayIso())
   const [toast, setToast] = useState<string | null>(null)
   const [sourceId, setSourceId] = useState(MEDITATION_SOURCES[0].id)
   const [showReflection, setShowReflection] = useState(false)
+  const [celebDays, setCelebDays] = useState<number | null>(null)
 
   const src = meditationSource(sourceId)
   const med = useMemo(() => meditationFor(sourceId, new Date()), [sourceId])
@@ -26,6 +45,20 @@ export default function Home({ onSos }: { onSos: () => void }) {
   const next = nextMilestone(days)
   const current = milestoneFor(days)
   const progress = counting ? Math.min(100, Math.round((days / next.days) * 100)) : 0
+
+  const today = todayIso()
+  const todayCheck = state.checkins.find((c) => c.date === today)
+  const streak = checkInStreak(state.checkins)
+
+  // celebrate an exact milestone day once
+  useEffect(() => {
+    if (!counting) return
+    if (!MILESTONES.some((m) => m.days === days)) return
+    if ((profile.celebrated ?? []).includes(days)) return
+    markCelebrated(days)
+    setCelebDays(days)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [days])
 
   const doRelapse = () => {
     relapse(relapseDate)
@@ -84,6 +117,38 @@ export default function Home({ onSos }: { onSos: () => void }) {
             <div className="progress">
               <div className="progress-fill" style={{ width: `${progress}%` }} />
             </div>
+          </div>
+
+          <div className="card checkin">
+            <div className="card-title">{t('home.checkin.title')}</div>
+            {todayCheck ? (
+              <>
+                <div className="checkin-done">
+                  {t('home.checkin.done')} · {todayCheck.mood}
+                  {streak >= 2 && <span className="checkin-streak"> 🔥 {streak} {t('home.checkin.streak')}</span>}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="dim small">{t('home.checkin.body')}</p>
+                <div className="mood-row">
+                  {CHECKIN_MOODS.map((m) => (
+                    <button
+                      key={m}
+                      className="mood"
+                      onClick={() => {
+                        addCheckIn(m)
+                        setToast(t('home.checkin.thanks'))
+                        window.setTimeout(() => setToast(null), 2500)
+                      }}
+                      aria-label={m}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </>
       )}
@@ -160,6 +225,14 @@ export default function Home({ onSos }: { onSos: () => void }) {
       </div>
 
       {toast && <div className="toast">{toast}</div>}
+
+      {celebDays !== null && (
+        <Celebration
+          days={celebDays}
+          emoji={MILESTONES.find((m) => m.days === celebDays)?.emoji ?? '🏆'}
+          onClose={() => setCelebDays(null)}
+        />
+      )}
 
       {relapseOpen && (
         <div className="modal-overlay" onClick={() => setRelapseOpen(false)}>

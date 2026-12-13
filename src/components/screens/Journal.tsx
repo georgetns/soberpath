@@ -28,12 +28,17 @@ export default function Journal() {
   const [mood, setMood] = useState('🙂')
   const [text, setText] = useState('')
   const [filter, setFilter] = useState<'all' | JournalType>('all')
+  const [wave, setWave] = useState(false)
 
   const activeType = TYPES.find((x) => x.id === type)!
 
   const save = () => {
     addJournal(mood, text, type)
     setText('')
+    if (type === 'gratitude') {
+      setWave(true)
+      window.setTimeout(() => setWave(false), 2600)
+    }
   }
 
   const entries = useMemo(
@@ -102,6 +107,19 @@ export default function Journal() {
           </button>
         ))}
       </div>
+
+      {wave && (
+        <div className="wave-overlay" aria-hidden>
+          <div className="wave-items">
+            {['🙏', '✨', '💛', '🌙', '🙏', '✨'].map((e, i) => (
+              <span key={i} style={{ left: `${12 + i * 14}%`, animationDelay: `${i * 0.18}s` }}>
+                {e}
+              </span>
+            ))}
+          </div>
+          <div className="wave-text">{t('journ.wave')}</div>
+        </div>
+      )}
 
       {entries.length === 0 ? (
         <div className="empty">{state.journal.length === 0 ? t('journ.empty') : t('journ.filterEmpty')}</div>

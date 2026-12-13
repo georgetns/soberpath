@@ -9,6 +9,14 @@ export interface Profile {
   bestStreakDays: number
   createdAt: number
   reasons?: string[] // personal motivation list, shown in SOS
+  celebrated?: number[] // milestone days already celebrated
+  notifEnabled?: boolean // gentle evening journal reminder
+  notifTime?: string // "21:00"
+}
+
+export interface CheckIn {
+  date: string // ISO date
+  mood: string // emoji
 }
 
 export interface JournalEntry {
@@ -30,6 +38,7 @@ export interface CravingLog {
 export interface AppState {
   profile: Profile | null
   journal: JournalEntry[]
+  checkins: CheckIn[]
   cravings: CravingLog[]
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { isoToHuman } from '../../lib/time'
+import { ensurePermission, notificationsSupported } from '../../lib/notify'
 import AccountCard from '../AccountCard'
 import type { ScreenId } from '../BottomNav'
 
@@ -82,6 +83,47 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
         <div className="stat">
           <div className="stat-value">{state.cravings.length}</div>
         </div>
+      </div>
+
+      <div className="card">
+        <div className="card-title">🔔 {t('prof.notif')}</div>
+        <p className="dim small">{t('prof.notifBody')}</p>
+        {notificationsSupported() ? (
+          <>
+            <div className="choice-list horizontal">
+              <button
+                className={`choice ${profile.notifEnabled ? 'active' : ''}`}
+                onClick={async () => {
+                  if (!profile.notifEnabled) {
+                    const ok = await ensurePermission()
+                    if (!ok) {
+                      window.alert(t('prof.notifDenied'))
+                      return
+                    }
+                  }
+                  updateProfile({ notifEnabled: !profile.notifEnabled })
+                  flash()
+                }}
+              >
+                {profile.notifEnabled ? `🔔 ${t('misc.on')}` : `🔕 ${t('misc.off')}`}
+              </button>
+            </div>
+            {profile.notifEnabled && (
+              <label className="field">
+                <span>{t('prof.notifTime')}</span>
+                <input
+                  type="time"
+                  className="input"
+                  value={profile.notifTime ?? '21:00'}
+                  onChange={(e) => updateProfile({ notifTime: e.target.value })}
+                  onBlur={flash}
+                />
+              </label>
+            )}
+          </>
+        ) : (
+          <div className="dim small">{t('prof.notifDenied')}</div>
+        )}
       </div>
 
       <div className="action-row">

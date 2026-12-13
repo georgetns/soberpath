@@ -14,7 +14,7 @@ import { getBackend, randomId } from './backend'
 
 const STATE_KEY = 'app-state-v1'
 
-const EMPTY_STATE: AppState = { profile: null, journal: [], cravings: [] }
+const EMPTY_STATE: AppState = { profile: null, journal: [], checkins: [], cravings: [] }
 
 interface StoreValue {
   state: AppState
@@ -26,6 +26,8 @@ interface StoreValue {
   relapse: (isoDate: string) => void
   addJournal: (mood: string, text: string, type: JournalEntry['type']) => void
   deleteJournal: (id: string) => void
+  addCheckIn: (mood: string) => void
+  markCelebrated: (days: number) => void
   logCraving: () => void
   exportData: () => void
   resetAll: () => Promise<void>
@@ -51,6 +53,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           ...saved,
           // migration: entries saved before the journal-type system default to 'free'
           journal: (saved.journal ?? []).map((e) => ({ ...e, type: e.type ?? 'free' })),
+          checkins: saved.checkins ?? [],
           chat: undefined,
           posts: undefined,
         } as AppState)
@@ -121,6 +124,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, journal: s.journal.filter((e) => e.id !== id) }))
   }, [])
 
+  const addCheckIn = useCallback<StoreValue['addCheckIn']>((mood) => {
+    setState((s) => {
+      const today = new Date().toISOString().slice(0, 10)
+      const rest = s.checkins.filter((c) => c.date !== today)
+      return { ...s, checkins: [...rest, { date: today, mood }] }
+    })
+  }, [])
+
+  const markCelebrated = useCallback<StoreValue['markCelebrated']>((days) => {
+    setState((s) => {
+      if (!s.profile) return s
+      const done = s.profile.celebrated ?? []
+      if (done.includes(days)) return s
+      return { ...s, profile: { ...s.profile, celebrated: [...done, days] } }
+    })
+  }, [])
+
   const logCraving = useCallback<StoreValue['logCraving']>(() => {
     const entry: CravingLog = { id: randomId(), at: Date.now() }
     setState((s) => ({ ...s, cravings: [...s.cravings, entry] }))
@@ -152,6 +172,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       relapse,
       addJournal,
       deleteJournal,
+      addCheckIn,
+      markCelebrated,
       logCraving,
       exportData,
       resetAll,
@@ -166,6 +188,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       relapse,
       addJournal,
       deleteJournal,
+      addCheckIn,
+      markCelebrated,
       logCraving,
       exportData,
       resetAll,

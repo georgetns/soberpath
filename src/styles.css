@@ -1270,3 +1270,143 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Daily check-in ---------- */
+
+.checkin-done {
+  font-weight: 700;
+  padding: 6px 0;
+}
+
+.checkin-streak {
+  color: var(--accent);
+}
+
+/* ---------- Celebration ---------- */
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  animation: fade-in 0.2s ease;
+  overflow: hidden;
+}
+
+.celeb-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 32px 24px;
+  max-width: 420px;
+  width: calc(100% - 40px);
+  text-align: center;
+  animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+.celeb-card h1 {
+  margin: 10px 0 6px;
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.celeb-emoji {
+  font-size: 64px;
+}
+
+.celeb-card .action-row {
+  margin-top: 16px;
+}
+
+.celeb-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  color: var(--dim);
+  font-size: 16px;
+  padding: 6px;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}
+
+/* ---------- Gratitude wave ---------- */
+
+.wave-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: fade-in 0.2s ease;
+}
+
+.wave-items {
+  position: absolute;
+  inset: 0;
+}
+
+.wave-items span {
+  position: absolute;
+  bottom: 20%;
+  font-size: 34px;
+  animation: wave-float 2.2s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes wave-float {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-46vh) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.wave-text {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+  text-align: center;
+  padding: 0 30px;
+  animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

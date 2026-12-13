@@ -16,6 +16,7 @@ import Resources from './components/screens/Resources'
 import Profile from './components/screens/Profile'
 import Sos from './components/screens/Sos'
 import { daysSince } from './lib/time'
+import { scheduleEveningNotif, cancelEveningNotif } from './lib/notify'
 
 function Shell() {
   const { state, ready, setLang, updateProfile } = useStore()
@@ -41,6 +42,17 @@ function Shell() {
       updateProfile({ bestStreakDays: days })
     }
   }, [state.profile, updateProfile])
+
+  // evening journal reminder — rescheduled whenever settings or language change
+  useEffect(() => {
+    const p = state.profile
+    if (p?.notifEnabled && p.notifTime) {
+      scheduleEveningNotif(p.notifTime, p.lang)
+    } else {
+      cancelEveningNotif()
+    }
+    return cancelEveningNotif
+  }, [state.profile?.notifEnabled, state.profile?.notifTime, state.profile?.lang])
 
   if (!ready) {
     return <div className="boot">🌙</div>
