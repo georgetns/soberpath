@@ -28,6 +28,15 @@ export const ro = {
   'onb.start.dateLabel': 'Data de început',
   'onb.spend.body':
     'Un estimat e suficient. Îți arătăm banii salvați — deseori e partea care cel mai mult surprinde.',
+  'onb.feat1.title': 'Tot ce ai nevoie, într-un singur loc',
+  'onb.feat1.a': 'Contor de zile, check-in zilnic și borne',
+  'onb.feat1.b': 'Meditația zilei, în română, tot anul',
+  'onb.feat1.c': 'Jurnal: recunoștință, intenția zilei, inventarul de seară',
+  'onb.feat2.title': 'Când e greu, ajutorul e la un tap',
+  'onb.feat2.a': 'SOS: respirație 4-7-8, ancore și motivele tale',
+  'onb.feat2.b': 'Întâlniri AA în toată România, și online',
+  'onb.feat2.c': 'Cercuri private doar cu oamenii pe care îi cunoști',
+  'onb.feat.more': 'Mai mult',
   'onb.cta.next': 'Continuă',
   'onb.cta.finish': 'Începe',
 
@@ -265,6 +274,15 @@ export const en: Record<TranslationKey, string> = {
   'onb.start.dateLabel': 'Start date',
   'onb.spend.body':
     'A rough estimate is fine. We show you the money saved — often the most surprising part.',
+  'onb.feat1.title': 'Everything you need, in one place',
+  'onb.feat1.a': 'Sobriety counter, daily check-in and milestones',
+  'onb.feat1.b': 'Daily meditation in Romanian, all year round',
+  'onb.feat1.c': 'Journal: gratitude, daily intent, evening inventory',
+  'onb.feat2.title': 'When it’s hard, help is one tap away',
+  'onb.feat2.a': 'SOS: 4-7-8 breathing, grounding and your reasons',
+  'onb.feat2.b': 'AA meetings across Romania, plus online',
+  'onb.feat2.c': 'Private circles with just the people you know',
+  'onb.feat.more': 'More',
   'onb.cta.next': 'Continue',
   'onb.cta.finish': 'Begin',
 

@@ -3,7 +3,26 @@ import { useI18n } from '../i18n'
 import { useStore } from '../lib/store'
 import { todayIso } from '../lib/time'
 
-type Step = 'welcome' | 'name' | 'start'
+type Step = 'welcome' | 'features' | 'name' | 'start'
+
+const FEATURE_SLIDES = [
+  {
+    titleKey: 'onb.feat1.title',
+    items: [
+      { emoji: '🏠', key: 'onb.feat1.a' },
+      { emoji: '📖', key: 'onb.feat1.b' },
+      { emoji: '✍️', key: 'onb.feat1.c' },
+    ],
+  },
+  {
+    titleKey: 'onb.feat2.title',
+    items: [
+      { emoji: '🚨', key: 'onb.feat2.a' },
+      { emoji: '📍', key: 'onb.feat2.b' },
+      { emoji: '🔒', key: 'onb.feat2.c' },
+    ],
+  },
+] as const
 
 const ADJ = ['Curajos', 'Liniștit', 'Nou', 'Răsărit', 'Stea', 'Zorile', 'Vulcan', 'Must']
 const SUF = ['2026', '_TZ', '_01', '_MX', '_BV', '_CJ', '_IS', '_TM']
@@ -12,6 +31,7 @@ export default function Onboarding() {
   const { t, lang } = useI18n()
   const { createProfile } = useStore()
   const [step, setStep] = useState<Step>('welcome')
+  const [slide, setSlide] = useState(0)
   const [nickname, setNickname] = useState('')
   const [mode, setMode] = useState<'today' | 'earlier' | 'later'>('today')
   const [date, setDate] = useState(todayIso())
@@ -33,8 +53,33 @@ export default function Onboarding() {
           <p className="tagline">{t('app.tagline')}</p>
           <p className="ob-body">{t('onb.welcome.body')}</p>
           <div className="ob-disclaimer">{t('onb.welcome.disclaimer')}</div>
-          <button className="btn primary" onClick={() => setStep('name')}>
+          <button className="btn primary" onClick={() => setStep('features')}>
             {t('onb.cta.next')}
+          </button>
+        </>
+      )}
+
+      {step === 'features' && (
+        <>
+          <h2>{t(FEATURE_SLIDES[slide].titleKey)}</h2>
+          <div className="feat-list">
+            {FEATURE_SLIDES[slide].items.map((it) => (
+              <div key={it.key} className="feat-item">
+                <span className="feat-emoji">{it.emoji}</span>
+                <span>{t(it.key)}</span>
+              </div>
+            ))}
+          </div>
+          <div className="ob-dots">
+            {FEATURE_SLIDES.map((_, i) => (
+              <i key={i} className={i === slide ? 'on' : ''} />
+            ))}
+          </div>
+          <button
+            className="btn primary"
+            onClick={() => (slide < FEATURE_SLIDES.length - 1 ? setSlide(slide + 1) : setStep('name'))}
+          >
+            {slide < FEATURE_SLIDES.length - 1 ? t('onb.feat.more') : t('onb.cta.next')}
           </button>
         </>
       )}
@@ -90,7 +135,16 @@ export default function Onboarding() {
       )}
 
       {step !== 'welcome' && (
-        <button className="ob-back" onClick={() => setStep(step === 'start' ? 'name' : 'welcome')}>
+        <button
+          className="ob-back"
+          onClick={() => {
+            if (step === 'features' && slide > 0) {
+              setSlide(slide - 1)
+              return
+            }
+            setStep(step === 'start' ? 'name' : step === 'name' ? 'features' : 'welcome')
+          }}
+        >
           ←
         </button>
       )}
