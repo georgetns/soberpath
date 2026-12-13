@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react'
 import { I18nProvider } from './i18n'
 import { StoreProvider, useStore } from './lib/store'
 import { detectLang } from './i18n'
-import { AuthProvider } from './lib/auth'
+import { AuthProvider, useAuth } from './lib/auth'
+import { ThemeProvider } from './lib/theme'
 import Onboarding from './components/Onboarding'
+import AuthOnboarding from './components/AuthOnboarding'
+import ThemePicker from './components/ThemePicker'
 import BottomNav, { type ScreenId } from './components/BottomNav'
 import Home from './components/screens/Home'
 import Journal from './components/screens/Journal'
@@ -16,8 +19,17 @@ import { daysSince } from './lib/time'
 
 function Shell() {
   const { state, ready, setLang, updateProfile } = useStore()
+  const auth = useAuth()
   const [screen, setScreen] = useState<ScreenId>('home')
   const [sosOpen, setSosOpen] = useState(false)
+  const [themeOpen, setThemeOpen] = useState(false)
+  const [authOnboarded, setAuthOnboarded] = useState(() => {
+    try {
+      return localStorage.getItem('aa-auth-onboarded') === '1'
+    } catch {
+      return false
+    }
+  })
 
   const lang = state.profile?.lang ?? detectLang()
 
@@ -38,11 +50,34 @@ function Shell() {
     return <Onboarding />
   }
 
+  // one-time welcome after a successful sign-in
+  if (auth.enabled && auth.user && !authOnboarded) {
+    return (
+      <AuthOnboarding
+        onDone={() => {
+          try {
+            localStorage.setItem('aa-auth-onboarded', '1')
+          } catch {
+            /* ignore */
+          }
+          setAuthOnboarded(true)
+        }}
+      />
+    )
+  }
+
   return (
     <div className="app">
       <header className="app-header">
         <span className="header-logo">🌙</span>
         <span className="header-title">{state.profile.nickname}</span>
+        <button
+          className="header-icon"
+          onClick={() => setThemeOpen(true)}
+          aria-label="theme"
+        >
+          🎨
+        </button>
         <button
           className="header-lang"
           onClick={() => setLang(lang === 'ro' ? 'en' : 'ro')}
@@ -68,15 +103,19 @@ function Shell() {
       <BottomNav screen={screen} onNavigate={setScreen} />
 
       {sosOpen && <Sos onClose={() => setSosOpen(false)} />}
+
+      {themeOpen && <ThemePicker onClose={() => setThemeOpen(false)} />}
     </div>
   )
 }
 
 export default function App() {
   return (
-    <StoreProvider>
-      <I18nBridge />
-    </StoreProvider>
+    <ThemeProvider>
+      <StoreProvider>
+        <I18nBridge />
+      </StoreProvider>
+    </ThemeProvider>
   )
 }
 

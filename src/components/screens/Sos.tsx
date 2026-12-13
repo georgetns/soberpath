@@ -74,6 +74,22 @@ export default function Sos({ onClose }: { onClose: () => void }) {
     return () => window.clearInterval(el)
   }, [breathing])
 
+  // keep the screen awake while the breathing exercise runs
+  useEffect(() => {
+    if (!breathing) return
+    let sentinel: { release: () => Promise<void> } | null = null
+    ;(async () => {
+      try {
+        sentinel = await navigator.wakeLock?.request('screen')
+      } catch {
+        /* unsupported or denied — silently fine */
+      }
+    })()
+    return () => {
+      void sentinel?.release?.().catch(() => {})
+    }
+  }, [breathing])
+
   const phase = PHASES[phaseIdx]
   const currentReasons = profile?.reasons ?? reasons
 
