@@ -8,14 +8,13 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { AppState, CravingLog, JournalEntry, Lang, Post, Profile } from './types'
+import type { AppState, CravingLog, JournalEntry, Lang, Profile } from './types'
 import { kvGet, kvSet, kvClear } from './db'
 import { getBackend, randomId } from './backend'
-import { SEED_FEED } from '../data/seedFeed'
 
 const STATE_KEY = 'app-state-v1'
 
-const EMPTY_STATE: AppState = { profile: null, posts: [], journal: [], cravings: [] }
+const EMPTY_STATE: AppState = { profile: null, journal: [], cravings: [] }
 
 interface StoreValue {
   state: AppState
@@ -25,8 +24,6 @@ interface StoreValue {
   updateProfile: (patch: Partial<Profile>) => void
   setLang: (l: Lang) => void
   relapse: (isoDate: string) => void
-  addPost: (text: string) => void
-  reactToPost: (id: string) => void
   addJournal: (mood: string, text: string, type: JournalEntry['type']) => void
   deleteJournal: (id: string) => void
   logCraving: () => void
@@ -55,10 +52,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           // migration: entries saved before the journal-type system default to 'free'
           journal: (saved.journal ?? []).map((e) => ({ ...e, type: e.type ?? 'free' })),
           chat: undefined,
+          posts: undefined,
         } as AppState)
       } else {
-        // first launch: seed demo feed so the community never feels dead
-        setState({ ...EMPTY_STATE, posts: SEED_FEED })
+        setState({ ...EMPTY_STATE })
       }
       setReady(true)
     })()
@@ -105,32 +102,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const addPost = useCallback<StoreValue['addPost']>((text) => {
-    setState((s) => {
-      if (!s.profile || !text.trim()) return s
-      const post: Post = {
-        id: randomId(),
-        authorId: s.profile.id,
-        authorNickname: s.profile.nickname,
-        text: text.trim(),
-        createdAt: Date.now(),
-        reactions: 0,
-      }
-      return { ...s, posts: [post, ...s.posts] }
-    })
-  }, [])
-
-  const reactToPost = useCallback<StoreValue['reactToPost']>((id) => {
-    setState((s) => ({
-      ...s,
-      posts: s.posts.map((p) =>
-        p.id === id && !p.seed
-          ? { ...p, reacted: !p.reacted, reactions: p.reactions + (p.reacted ? -1 : 1) }
-          : p,
-      ),
-    }))
-  }, [])
-
   const addJournal = useCallback<StoreValue['addJournal']>((mood, text, type) => {
     setState((s) => {
       if (!text.trim()) return s
@@ -167,7 +138,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const resetAll = useCallback<StoreValue['resetAll']>(async () => {
     await kvClear()
-    setState({ ...EMPTY_STATE, posts: SEED_FEED, journal: [] })
+    setState({ ...EMPTY_STATE })
   }, [])
 
   const value = useMemo<StoreValue>(
@@ -179,8 +150,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateProfile,
       setLang,
       relapse,
-      addPost,
-      reactToPost,
       addJournal,
       deleteJournal,
       logCraving,
@@ -195,8 +164,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateProfile,
       setLang,
       relapse,
-      addPost,
-      reactToPost,
       addJournal,
       deleteJournal,
       logCraving,

@@ -1,12 +1,12 @@
 import { useI18n } from '../i18n'
 import type { TranslationKey } from '../i18n'
 
-export type ScreenId = 'home' | 'journal' | 'community' | 'meetings' | 'resources' | 'profile'
+export type ScreenId = 'home' | 'journal' | 'circles' | 'meetings' | 'resources' | 'profile'
 
 const TABS: { id: ScreenId; icon: string; key: TranslationKey }[] = [
   { id: 'home', icon: '🏠', key: 'nav.home' },
   { id: 'journal', icon: '📖', key: 'nav.journal' },
-  { id: 'community', icon: '🫂', key: 'nav.community' },
+  { id: 'circles', icon: '🔒', key: 'nav.circles' },
   { id: 'meetings', icon: '📍', key: 'nav.meetings' },
   { id: 'profile', icon: '⚙️', key: 'nav.profile' },
 ]

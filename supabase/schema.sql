@@ -15,6 +15,17 @@ alter table public.profiles enable row level security;
 create policy "own profile" on public.profiles
   for all using (auth.uid() = id) with check (auth.uid() = id);
 
+-- circle members may see each other's nickname
+create policy "circle members read nicknames" on public.profiles
+  for select using (
+    exists (
+      select 1
+      from public.circle_members mine
+      join public.circle_members theirs on theirs.circle_id = mine.circle_id
+      where mine.user_id = auth.uid() and theirs.user_id = profiles.id
+    )
+  );
+
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
@@ -52,6 +63,8 @@ create table if not exists public.circles (
   created_at timestamptz not null default now()
 );
 alter table public.circles enable row level security;
+create policy "owner creates circle" on public.circles
+  for insert with check (auth.uid() = owner_id);
 create policy "members read circle" on public.circles
   for select using (
     exists (select 1 from public.circle_members m

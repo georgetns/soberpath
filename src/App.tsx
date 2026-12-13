@@ -7,7 +7,7 @@ import Onboarding from './components/Onboarding'
 import BottomNav, { type ScreenId } from './components/BottomNav'
 import Home from './components/screens/Home'
 import Journal from './components/screens/Journal'
-import Community from './components/screens/Community'
+import Circles from './components/screens/Circles'
 import Meetings from './components/screens/Meetings'
 import Resources from './components/screens/Resources'
 import Profile from './components/screens/Profile'
@@ -55,7 +55,7 @@ function Shell() {
       <main className="app-main">
         {screen === 'home' && <Home onSos={() => setSosOpen(true)} />}
         {screen === 'journal' && <Journal />}
-        {screen === 'community' && <Community />}
+        {screen === 'circles' && <Circles onNavigate={setScreen} />}
         {screen === 'meetings' && <Meetings />}
         {screen === 'resources' && <Resources />}
         {screen === 'profile' && <Profile onNavigate={setScreen} />}

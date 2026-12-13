@@ -1,38 +1,17 @@
-import type { Meeting, Post } from './types'
+import type { Meeting } from './types'
 
 /**
- * Backend interface — the seam between the app and "the internet".
- *
- * v0.1 ships with `LocalBackend`: everything lives on the device (IndexedDB),
- * which is honest privacy-by-default and keeps the app 100% offline.
- *
- * When the community goes live, implement `SupabaseBackend` with the same shape:
- *
- *   export class SupabaseBackend implements Backend {
- *     async signInAnon() { return supabase.auth.signInAnonymously() }
- *     async getFeed()    { return (await supabase.from('posts').select('*').order('created_at', { ascending: false })).data }
- *     ...
- *   }
- *
- * No other part of the app needs to change.
+ * Meetings come from the synced static data (scripts/sync-aa-data.mjs).
+ * Accounts, journals and private circles talk to Supabase directly
+ * (src/lib/supabase.ts, src/lib/auth.tsx, src/lib/circles.ts).
  */
 export interface Backend {
   readonly kind: 'local' | 'remote'
-  getFeed(): Promise<Post[]>
-  postToFeed(post: Post): Promise<void>
-  reactToPost(postId: string): Promise<void>
   getMeetings(): Promise<Meeting[]>
 }
 
 export class LocalBackend implements Backend {
   readonly kind = 'local' as const
-
-  // Feed persistence is handled by the store via kv db; meetings come from synced data.
-  async getFeed(): Promise<Post[]> {
-    return []
-  }
-  async postToFeed(): Promise<void> {}
-  async reactToPost(): Promise<void> {}
   async getMeetings(): Promise<Meeting[]> {
     const { allMeetings } = await import('../data/meetings')
     return allMeetings() as unknown as Meeting[]
@@ -45,7 +24,7 @@ export function getBackend(): Backend {
   return backend
 }
 
-/** Swap in a remote backend (e.g. SupabaseBackend) at startup. */
+/** Swap in a remote backend at startup. */
 export function setBackend(b: Backend): void {
   backend = b
 }

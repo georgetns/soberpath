@@ -878,6 +878,33 @@ button {
   gap: 4px;
 }
 
+.circle-card {
+  width: 100%;
+  text-align: left;
+  align-items: center;
+}
+
+.member-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.member-chip {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.member-chip.owner {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+
 .meeting-name {
   font-weight: 700;
 }

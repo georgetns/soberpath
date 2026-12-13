@@ -11,17 +11,6 @@ export interface Profile {
   reasons?: string[] // personal motivation list, shown in SOS
 }
 
-export interface Post {
-  id: string
-  authorId: string
-  authorNickname: string
-  text: string
-  createdAt: number
-  reactions: number // "solidarity" 👏 reactions
-  seed?: boolean // sample content, shown until a real backend is connected
-  reacted?: boolean // did I react?
-}
-
 export interface JournalEntry {
   id: string
   date: string // ISO date the entry is for
@@ -40,7 +29,6 @@ export interface CravingLog {
 
 export interface AppState {
   profile: Profile | null
-  posts: Post[]
   journal: JournalEntry[]
   cravings: CravingLog[]
 }
