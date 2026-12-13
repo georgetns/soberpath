@@ -61,16 +61,20 @@ it's the AA way, and they may prefer to host a JSON feed for you.
 `src/lib/backend.ts` defines a small `Backend` interface (`getFeed`, `postToFeed`, `getChat`,
 `sendChat`, `getMeetings`). To go from device-local to a real shared community:
 
-1. Create a free [Supabase](https://supabase.com) project (tables: `profiles`, `posts`, `chat_messages`, `meetings`).
-2. Implement `SupabaseBackend` in `src/lib/backend.ts` following the `LocalBackend` shape.
-3. Drop in `SUPABASE_URL` / `SUPABASE_ANON_KEY` (public keys are safe to ship in a PWA).
-4. Anonymous auth: `supabase.auth.signInAnonymously()` — matches our no-email model.
+1. Create a free [Supabase](https://supabase.com) project and run `supabase/migrations/001_init.sql`
+   in the SQL editor (full guide: **[docs/deploy.md](docs/deploy.md)**).
+2. Drop in `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (public keys are safe to ship in a PWA).
+3. Anonymous auth: `supabase.auth.signInAnonymously()` — matches our no-email model.
 
 ## Deploying to the world
 
-`npm run build` produces a static `dist/` folder — host it anywhere:
-Vercel / Netlify / Cloudflare Pages / GitHub Pages (free tiers). Add a `.ro` domain for the
-Romanian identity and a `.com` for global reach.
+`npm run build` produces a static `dist/` folder. For the full launch guide —
+Supabase setup, SMTP for account emails, domain + DNS records, and hosting
+(Netlify/Vercel free tier or your own VPS) — see **[docs/deploy.md](docs/deploy.md)**.
+
+Database schema lives in numbered migrations under `supabase/migrations/` —
+never edit an applied migration, add a new numbered file instead
+(see `supabase/migrations/README.md`).
 
 ## ⚠️ Before you promote this publicly
 
