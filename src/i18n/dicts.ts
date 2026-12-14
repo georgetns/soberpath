@@ -1,6 +1,6 @@
 export const ro = {
   // App
-  'app.name': 'Drumul Abstinencii',
+  'app.name': 'Drumul Abstinentei',
   'app.tagline': 'Comunitatea sobrietății',
   'app.localMode': 'Mod local — totul rămâne pe telefonul tău. Niciun cont, niciun e-mail.',
 
