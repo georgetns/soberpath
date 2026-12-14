@@ -1,12 +1,10 @@
-import { useState } from 'react'
 import { useI18n } from '../../i18n'
-import { STEPS } from '../../data/steps'
 import { HELPLINES } from '../../data/helplines'
+import StepsList from '../StepsList'
 import type { TranslationKey } from '../../i18n'
 
 export default function Resources() {
-  const { t, lang } = useI18n()
-  const [openStep, setOpenStep] = useState<number | null>(null)
+  const { t } = useI18n()
 
   return (
     <div className="screen">
@@ -24,18 +22,7 @@ export default function Resources() {
         <div className="card-title">
           {t('res.steps')} <span className="dim small">—{t('res.stepsBody')}</span>
         </div>
-        <div className="steps-list">
-          {STEPS.map((s) => {
-            const full = lang === 'ro' ? s.ro : s.en
-            const open = openStep === s.n
-            return (
-              <button key={s.n} className={`step-item ${open ? 'open' : ''}`} onClick={() => setOpenStep(open ? null : s.n)}>
-                <span className="step-n">{s.n}</span>
-                <span className="step-text">{open ? full : full.slice(0, 90) + (full.length > 90 ? '…' : '')}</span>
-              </button>
-            )
-          })}
-        </div>
+        <StepsList />
       </div>
 
       <div className="card">

@@ -5,6 +5,7 @@ import { MILESTONES, milestoneFor, nextMilestone } from '../../data/milestones'
 import { MEDITATION_SOURCES, meditationFor, meditationSource } from '../../data/meditations'
 import { daysSince, todayIso } from '../../lib/time'
 import Celebration from './Celebration'
+import StepsModal from '../StepsModal'
 
 const CHECKIN_MOODS = ['😀', '🙂', '😐', '😔', '😢']
 
@@ -33,6 +34,7 @@ export default function Home({ onSos }: { onSos: () => void }) {
   const [sourceId, setSourceId] = useState(MEDITATION_SOURCES[0].id)
   const [showReflection, setShowReflection] = useState(false)
   const [celebDays, setCelebDays] = useState<number | null>(null)
+  const [stepsOpen, setStepsOpen] = useState(false)
 
   const src = meditationSource(sourceId)
   const med = useMemo(() => meditationFor(sourceId, new Date()), [sourceId])
@@ -217,6 +219,10 @@ export default function Home({ onSos }: { onSos: () => void }) {
               })}
             </div>
           </div>
+
+          <button className="btn ghost" onClick={() => setStepsOpen(true)}>
+            📖 {t('res.steps')}
+          </button>
         </div>
       </div>
 
@@ -229,6 +235,8 @@ export default function Home({ onSos }: { onSos: () => void }) {
       </div>
 
       {toast && <div className="toast">{toast}</div>}
+
+      {stepsOpen && <StepsModal onClose={() => setStepsOpen(false)} />}
 
       {celebDays !== null && (
         <Celebration

@@ -1610,3 +1610,8 @@ button {
 .ob-dots i.on {
   background: var(--accent);
 }
+
+.steps-modal {
+  max-height: 82dvh;
+  overflow-y: auto;
+}
