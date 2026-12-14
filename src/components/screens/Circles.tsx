@@ -86,6 +86,7 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
   // live updates: posts, reactions and members appear without refresh
   useEffect(() => {
     if (!openCircle || !supabase || !user) return
+    const sb = supabase
     const reloadPosts = async () => {
       try {
         setPosts(await listPosts(openCircle.id, user.id))
@@ -100,20 +101,22 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
         /* transient */
       }
     }
-    const channel = supabase
+    const channel = sb
       .channel(`circle-${openCircle.id}`)
       .on(
+        'postgres_changes',
         { event: '*', schema: 'public', table: 'circle_posts', filter: `circle_id=eq.${openCircle.id}` },
         () => void reloadPosts(),
       )
-      .on({ event: '*', schema: 'public', table: 'circle_reactions' }, () => void reloadPosts())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'circle_reactions' }, () => void reloadPosts())
       .on(
+        'postgres_changes',
         { event: '*', schema: 'public', table: 'circle_members', filter: `circle_id=eq.${openCircle.id}` },
         () => void reloadMembers(),
       )
       .subscribe()
     return () => {
-      void supabase.removeChannel(channel)
+      void sb.removeChannel(channel)
     }
   }, [openCircle, user])
 
