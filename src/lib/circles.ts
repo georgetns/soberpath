@@ -77,20 +77,32 @@ export async function createCircle(name: string): Promise<Circle> {
   const sb = requireSupabase()
   const { data: u } = await sb.auth.getUser()
   if (!u.user) throw new Error('not_signed_in')
-  const invite_code = generateInviteCode()
-  const { data, error } = await sb
-    .from('circles')
-    .insert({ name: name.trim(), invite_code, owner_id: u.user.id })
-    .select('*')
-    .single()
-  if (error) throw error
-  const circle = data as Circle
-  // the creator joins as owner
+
+  // We generate the id locally: the insert's RETURNING would be blocked by the
+  // "members read circle" policy (creator isn't a member yet at that instant).
+  const id = crypto.randomUUID()
+
+  // unique invite_code — retry on collision (rare, 30^12 space)
+  let inserted = false
+  for (let attempt = 0; attempt < 3 && !inserted; attempt++) {
+    const invite_code = generateInviteCode()
+    const { error } = await sb
+      .from('circles')
+      .insert({ id, name: name.trim(), invite_code, owner_id: u.user.id })
+    if (!error) inserted = true
+    else if (!String(error.message).includes('duplicate')) throw error
+  }
+  if (!inserted) throw new Error('invite_code_collision')
+
+  // the creator joins as owner — after this, the circle becomes readable
   const { error: e2 } = await sb
     .from('circle_members')
-    .insert({ circle_id: circle.id, user_id: u.user.id, role: 'owner' })
+    .insert({ circle_id: id, user_id: u.user.id, role: 'owner' })
   if (e2) throw e2
-  return { ...circle, member_count: 1, my_role: 'owner' }
+
+  const { data: c, error: e3 } = await sb.from('circles').select('*').eq('id', id).single()
+  if (e3) throw e3
+  return { ...(c as Circle), member_count: 1, my_role: 'owner' }
 }
 
 export async function joinByCode(code: string): Promise<Circle> {
