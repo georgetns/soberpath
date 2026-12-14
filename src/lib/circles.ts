@@ -16,7 +16,7 @@ export interface Circle {
   owner_id: string
   created_at: string
   member_count?: number
-  my_role?: 'owner' | 'member'
+  my_role?: 'owner' | 'member' | 'pending'
 }
 
 export interface CirclePost {
@@ -115,6 +115,8 @@ export async function joinByCode(code: string): Promise<Circle> {
     if (String(e1.message).includes('invalid_code')) throw new Error('invalid_code')
     throw e1
   }
+  const { data: u } = await sb.auth.getUser()
+  if (!u.user) throw new Error('not_signed_in')
   const { data, error: e2 } = await sb.from('circles').select('*').eq('id', circleId).single()
   if (e2) throw e2
   // pending members see the circle name but not through the member view — fetch own role directly

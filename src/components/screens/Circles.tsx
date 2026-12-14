@@ -213,11 +213,10 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
     )
   }
 
-  const isOwner = openCircle.my_role === 'owner'
-  const isPending = openCircle.my_role === 'pending'
-
   // ---------- circle detail ----------
   if (openCircle) {
+    const isOwner = openCircle.my_role === 'owner'
+    const isPending = openCircle.my_role === 'pending'
     return (
       <div className="screen">
         <div className="row-between">
