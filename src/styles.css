@@ -879,6 +879,16 @@ button {
   line-height: 1.2;
 }
 
+.time-star {
+  font-size: 12px;
+  vertical-align: super;
+  font-weight: 600;
+}
+
+.meeting-time-note {
+  overflow-wrap: anywhere;
+}
+
 .meeting-info {
   display: flex;
   flex-direction: column;
