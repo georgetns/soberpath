@@ -85,7 +85,7 @@ export default function Home({ onSos }: { onSos: () => void }) {
           </div>
           {current && (
             <div className="counter-badge">
-              {current.emoji} {current.days} {t('misc.days')}
+              {current.emoji} {current.days} {t(current.days === 1 ? 'misc.day' : 'misc.days')}
             </div>
           )}
         </div>
