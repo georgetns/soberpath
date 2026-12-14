@@ -21,7 +21,16 @@ import { scheduleEveningNotif, cancelEveningNotif } from './lib/notify'
 function Shell() {
   const { state, ready, setLang, updateProfile } = useStore()
   const auth = useAuth()
-  const [screen, setScreen] = useState<ScreenId>('home')
+  const [screen, setScreen] = useState<ScreenId>(() => {
+    // survive refresh: reopen the tab the user was on
+    try {
+      const saved = localStorage.getItem('aa-screen') as ScreenId | null
+      const valid: ScreenId[] = ['home', 'journal', 'circles', 'meetings', 'resources', 'profile']
+      return saved && valid.includes(saved) ? saved : 'home'
+    } catch {
+      return 'home'
+    }
+  })
   const [sosOpen, setSosOpen] = useState(false)
   const [themeOpen, setThemeOpen] = useState(false)
   const [authOnboarded, setAuthOnboarded] = useState(() => {
@@ -33,6 +42,15 @@ function Shell() {
   })
 
   const lang = state.profile?.lang ?? detectLang()
+
+  // remember the active tab across refreshes
+  useEffect(() => {
+    try {
+      localStorage.setItem('aa-screen', screen)
+    } catch {
+      /* ignore */
+    }
+  }, [screen])
 
   // keep the best-streak record up to date
   useEffect(() => {

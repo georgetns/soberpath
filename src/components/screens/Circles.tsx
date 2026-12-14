@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useAuth } from '../../lib/auth'
+import { supabase } from '../../lib/supabase'
 import {
   listMyCircles, createCircle, joinByCode, leaveCircle,
   listMembers, listPosts, postToCircle, reactToPost,
@@ -37,12 +38,25 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
     if (!user) return
     setLoading(true)
     try {
-      setCircles(await listMyCircles(user.id))
+      const list = await listMyCircles(user.id)
+      setCircles(list)
       setError(null)
+
+      // restore the circle the user was reading before a refresh
+      const savedId = sessionStorage.getItem('aa-open-circle')
+      if (savedId) {
+        const c = list.find((x) => x.id === savedId)
+        if (c) {
+          await open(c)
+          return
+        }
+        sessionStorage.removeItem('aa-open-circle')
+      }
     } catch {
       setError(t('circ.errorLoad'))
     }
     setLoading(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, t])
 
   useEffect(() => {
@@ -52,16 +66,56 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
   const open = async (c: Circle) => {
     if (!user) return
     setOpenCircle(c)
+    try {
+      sessionStorage.setItem('aa-open-circle', c.id)
+    } catch {
+      /* ignore */
+    }
     setLoading(true)
     try {
       const [p, m] = await Promise.all([listPosts(c.id, user.id), listMembers(c.id)])
       setPosts(p)
       setMembers(m)
+      setError(null)
     } catch {
       setError(t('circ.errorLoad'))
     }
     setLoading(false)
   }
+
+  // live updates: posts, reactions and members appear without refresh
+  useEffect(() => {
+    if (!openCircle || !supabase || !user) return
+    const reloadPosts = async () => {
+      try {
+        setPosts(await listPosts(openCircle.id, user.id))
+      } catch {
+        /* transient */
+      }
+    }
+    const reloadMembers = async () => {
+      try {
+        setMembers(await listMembers(openCircle.id))
+      } catch {
+        /* transient */
+      }
+    }
+    const channel = supabase
+      .channel(`circle-${openCircle.id}`)
+      .on(
+        { event: '*', schema: 'public', table: 'circle_posts', filter: `circle_id=eq.${openCircle.id}` },
+        () => void reloadPosts(),
+      )
+      .on({ event: '*', schema: 'public', table: 'circle_reactions' }, () => void reloadPosts())
+      .on(
+        { event: '*', schema: 'public', table: 'circle_members', filter: `circle_id=eq.${openCircle.id}` },
+        () => void reloadMembers(),
+      )
+      .subscribe()
+    return () => {
+      void supabase.removeChannel(channel)
+    }
+  }, [openCircle, user])
 
   const doCreate = async () => {
     if (!newName.trim()) return
@@ -103,6 +157,7 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
     }
     if (!window.confirm(t('circ.leaveConfirm'))) return
     await leaveCircle(openCircle.id)
+    sessionStorage.removeItem('aa-open-circle')
     setOpenCircle(null)
     setPosts([])
     setMembers([])
@@ -144,7 +199,7 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
     return (
       <div className="screen">
         <div className="row-between">
-          <button className="btn ghost" onClick={() => { setOpenCircle(null); setPosts([]); setMembers([]) }}>
+          <button className="btn ghost" onClick={() => { sessionStorage.removeItem('aa-open-circle'); setOpenCircle(null); setPosts([]); setMembers([]) }}>
             ←
           </button>
           <button className="link danger" onClick={() => void doLeave()}>
