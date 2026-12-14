@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// Alcoholycs Anonymous — mobile-first PWA
+// Sober Path — mobile-first PWA
 export default defineConfig({
   plugins: [
     react(),
@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg'],
       manifest: {
-        name: 'Alcoholycs Anonymous',
-        short_name: 'Alcoholycs',
+        name: 'Sober Path',
+        short_name: 'Sober Path',
         description:
           'Comunitatea sobrietății. Contor de zile, salvări de bani, întâlniri, grup și SOS. / The sobriety community. Days counter, money saved, meetings, group chat and SOS.',
         lang: 'ro',

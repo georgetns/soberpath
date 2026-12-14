@@ -1,6 +1,6 @@
 export const ro = {
   // App
-  'app.name': 'Alcoholycs Anonymous',
+  'app.name': 'Drumul Abstinencii',
   'app.tagline': 'Comunitatea sobrietății',
   'app.localMode': 'Mod local — totul rămâne pe telefonul tău. Niciun cont, niciun e-mail.',
 
@@ -109,7 +109,7 @@ export const ro = {
   'res.medicalBody':
     'Dacă bei mult și zilnic, nu opri brusc fără consult medical. Tremurături puternice, confuzie, convulsii sau halucinații = urgență. Sună 112.',
   'res.disclaimer':
-    'Alcoholycs Anonymous nu este afiliat Alcoolicilor Anonimi și nu oferă sfaturi medicale. Aplicația e un instrument de sprijin.',
+    'Sober Path nu este afiliat Alcoolicilor Anonimi și nu oferă sfaturi medicale. Aplicația e un instrument de sprijin.',
 
   // Profile
   'prof.title': 'Profil',
@@ -247,7 +247,7 @@ export const ro = {
 export type TranslationKey = keyof typeof ro
 
 export const en: Record<TranslationKey, string> = {
-  'app.name': 'Alcoholycs Anonymous',
+  'app.name': 'Sober Path',
   'app.tagline': 'The sobriety community',
   'app.localMode': 'Local mode — everything stays on your phone. No account, no email.',
 
@@ -350,7 +350,7 @@ export const en: Record<TranslationKey, string> = {
   'res.medicalBody':
     'If you drink heavily and daily, do not stop abruptly without medical advice. Strong tremors, confusion, seizures or hallucinations = emergency. Call 112 (or your local emergency number).',
   'res.disclaimer':
-    'Alcoholycs Anonymous is not affiliated with Alcoholics Anonymous and offers no medical advice. The app is a peer-support tool.',
+    'Sober Path is not affiliated with Alcoholics Anonymous and offers no medical advice. The app is a peer-support tool.',
 
   'prof.title': 'Profile',
   'prof.nickname': 'Nickname',

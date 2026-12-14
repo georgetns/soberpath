@@ -1,6 +1,6 @@
 import { openDB, type IDBPDatabase } from 'idb'
 
-const DB_NAME = 'alcoholycs'
+const DB_NAME = 'sober-path'
 const STORE = 'kv'
 
 let dbPromise: Promise<IDBPDatabase> | null = null

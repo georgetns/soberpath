@@ -7,7 +7,7 @@ prima dată. Tot ce costă bani e **domeniul** (~10 €/an) — restul se poate 
 
 ## Pasul 1 — Domeniul (cumperi primul)
 
-1. Alege și cumpără domeniul (ex. `alcoholycs.ro`):
+1. Alege și cumpără domeniul (ex. `soberpath.app`):
    - **Hostico.ro** / **Romarg** (registrare .ro, plătești în lei)
    - **Cloudflare Registrar** (preț minim, fără markup — recomandat dacă vrei DNS simplu)
    - **Namecheap** (internațional)
@@ -22,7 +22,7 @@ prima dată. Tot ce costă bani e **domeniul** (~10 €/an) — restul se poate 
 
 1. **Cont** pe [supabase.com](https://supabase.com) → **New project**.
 2. Setări:
-   - **Name:** `alcoholycs`
+   - **Name:** `soberpath`
    - **Database Password:** generează una și **păstreaz-o** (nu o folosim în aplicație, dar e a ta)
    - **Region:** `West EU (London)` sau oricare `eu-central/eu-west` — vrem latență mică pentru România
 3. Așteaptă ~2 minute până se provisionează.
@@ -46,8 +46,8 @@ prima dată. Tot ce costă bani e **domeniul** (~10 €/an) — restul se poate 
 ### 2c. URL-urile de autentificare
 
 **Authentication → URL Configuration:**
-- **Site URL:** `https://alcoholycs.ro` (adresa finală a aplicației — pui domeniul tău real)
-- **Redirect URLs:** adaugă `https://alcoholycs.ro/**` și `http://localhost:5173/**` (pentru dezvoltare)
+- **Site URL:** `https://soberpath.app` (adresa finală a aplicației — pui domeniul tău real)
+- **Redirect URLs:** adaugă `https://soberpath.app/**` și `http://localhost:5173/**` (pentru dezvoltare)
 
 ---
 
@@ -57,14 +57,14 @@ Fără SMTP, Supabase trimite mailurile de confirmare cu limita proprie (scăzut
 Setăm un furnizor propriu ca mailurile să ajungă în Inbox.
 
 1. **Cont pe [Brevo](https://www.brevo.com)** (fost Sendinblue) — planul gratuit: **300 mailuri/zi**.
-2. Brevo: **Senders → Add sender** — de ex. `noreply@alcoholycs.ro` (după ce domeniul e configurat, Brevo îți cere să-l verifyci).
+2. Brevo: **Senders → Add sender** — de ex. `noreply@soberpath.app` (după ce domeniul e configurat, Brevo îți cere să-l verifyci).
 3. Brevo: **SMTP & API → SMTP** — notează:
    - `HOST`: ex. `smtp-relay.brevo.com`
    - `PORT`: `587`
    - `LOGIN` / `SMTP key`
 4. **Supabase → Authentication → SMTP Settings → Enable Custom SMTP:**
    - Host, Port, Username, Password (de la Brevo)
-   - Sender email: `noreply@alcoholycs.ro`
+   - Sender email: `noreply@soberpath.app`
 
 ### 3a. Înregistrările DNS pentru mail (le configurezi la pasul 4)
 
@@ -72,9 +72,9 @@ Brevo îți arată exact valorile la **Senders → Domains → al domeniului tă
 
 | Tip | Nume | Valoare | Rol |
 |-----|------|---------|-----|
-| TXT | `alcoholycs.ro` | `v=spf1 include:spf.sendinblue.com ~all` | **SPF** — cine poate trimite |
+| TXT | `soberpath.app` | `v=spf1 include:spf.sendinblue.com ~all` | **SPF** — cine poate trimite |
 | CNAME | `mail._domainkey` | (valoarea din Brevo) | **DKIM** — semnătura mailurilor |
-| TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:contact@alcoholycs.ro` | **DMARC** — ce fac cu mailurile false |
+| TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:contact@soberpath.app` | **DMARC** — ce fac cu mailurile false |
 
 > Fără SPF+DKIM, mailurile de confirmare ajung în Spam. Nu sări peste ele.
 
@@ -97,7 +97,7 @@ Propagarea DNS: de la 10 minute la câteva ore.
 
 ## Pasul 5 — Google OAuth (opțional acum, recomandat)
 
-1. [console.cloud.google.com](https://console.cloud.google.com) → New Project (ex. `alcoholycs`).
+1. [console.cloud.google.com](https://console.cloud.google.com) → New Project (ex. `soberpath`).
 2. **APIs & Services → OAuth consent screen**:
    - User type: **External** → fill: app name „Alcoholycs", email de suport
    - Scopes: `email`, `profile`, `openid`
@@ -126,7 +126,7 @@ Aplicația e statică (`dist/`). Două variante — **ambele gratuite la începu
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
 5. Deploy → primești `alcoholycs.netlify.app` (etc.).
-6. **Custom domain:** Netlify → Domain settings → Add domain `alcoholycs.ro` → îți dă instrucțiunile exacte de DNS
+6. **Custom domain:** Netlify → Domain settings → Add domain `soberpath.app` → îți dă instrucțiunile exacte de DNS
    (de obicei un `CNAME` către `alcoholycs.netlify.app` sau `A` către IP-ul lor). HTTPS vine automat.
 
 ### Varianta B — VPS-ul tău (Caddy, ~15 minute)
@@ -140,7 +140,7 @@ apt install -y caddy
 `/etc/caddy/Caddyfile`:
 
 ```
-alcoholycs.ro {
+soberpath.app {
     root * /var/www/alcoholycs
     file_server
     try_files {path} /index.html   # nevoie pentru SPA

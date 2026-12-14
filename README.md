@@ -1,4 +1,4 @@
-# Alcoholycs Anonymous 🌙
+# Sober Path 🌙
 
 **Comunitatea sobrietății — mobile-first. România mai întâi, apoi toată lumea.**
 **The sobriety community — mobile-first. Romania first, then the whole world.**

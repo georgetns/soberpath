@@ -66,13 +66,13 @@ async function fire(lang: string): Promise<void> {
   try {
     const reg = await navigator.serviceWorker.getRegistration()
     if (reg) {
-      await reg.showNotification('Alcoholycs 🌙', {
+      await reg.showNotification('Sober Path 🌙', {
         body,
         icon: '/icons/icon-192.png',
         badge: '/icons/icon-192.png',
       })
     } else {
-      new Notification('Alcoholycs 🌙', { body, icon: '/icons/icon-192.png' })
+      new Notification('Sober Path 🌙', { body, icon: '/icons/icon-192.png' })
     }
   } catch {
     /* notification failures are never fatal */

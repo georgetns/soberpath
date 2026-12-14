@@ -9,7 +9,7 @@ Bună ziua,
 
 Numesc Mihai/Georgeta [**completează numele**] și construiesc, ca voluntar, o aplicație
 mobilă gratuită de sprijin pentru persoanele în recuperare din adicții, denumită
-**„Alcoholycs Anonymous"** (alcoholycs.ro — urmează să fie publicată).
+**„Sober Path"** (soberpath.app — urmează să fie publicată).
 
 Aplicația oferă:
 - contor de zile de abstinență, borne și un buton SOS pentru pofte (respirație 4-7-8,

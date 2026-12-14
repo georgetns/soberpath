@@ -82,7 +82,7 @@ async function buildCard(days: number): Promise<Blob | null> {
   ctx.fillText('zile sobru · days sober', W / 2, 470)
   ctx.fillStyle = text
   ctx.font = '800 44px system-ui, sans-serif'
-  ctx.fillText('🌙 Alcoholycs Anonymous', W / 2, 550)
+  ctx.fillText('🌙 Sober Path', W / 2, 550)
 
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
 }
@@ -94,7 +94,7 @@ export default function Celebration({ days, emoji, onClose }: { days: number; em
   const share = async () => {
     const blob = await buildCard(days)
     if (!blob) return
-    const file = new File([blob], `alcoholycs-${days}-zile.png`, { type: 'image/png' })
+    const file = new File([blob], `sober-path-${days}-zile.png`, { type: 'image/png' })
     try {
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({

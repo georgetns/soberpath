@@ -1,9 +1,9 @@
 {
-  "name": "alcoholycs-anonymous",
+  "name": "sober-path",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Alcoholycs Anonymous — sobriety community app, mobile-first PWA. Romania first, then the world.",
+  "description": "Sober Path (Drumul Abstinencii) — sobriety community app, mobile-first PWA. Romania first, then the world.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
