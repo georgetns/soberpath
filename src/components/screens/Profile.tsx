@@ -4,6 +4,7 @@ import { useStore } from '../../lib/store'
 import { isoToHuman } from '../../lib/time'
 import { ensurePermission, notificationsSupported } from '../../lib/notify'
 import AccountCard from '../AccountCard'
+import PreambleModal from '../PreambleModal'
 import type { ScreenId } from '../BottomNav'
 
 export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => void }) {
@@ -11,6 +12,7 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
   const { state, updateProfile, exportData, resetAll, backendKind } = useStore()
   const profile = state.profile
   const [saved, setSaved] = useState(false)
+  const [preambleOpen, setPreambleOpen] = useState(false)
 
   if (!profile) return null
 
@@ -76,6 +78,9 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
       <button className="btn ghost full" onClick={() => onNavigate('resources')}>
         📚 {t('prof.resources')}
       </button>
+      <button className="btn ghost full" onClick={() => setPreambleOpen(true)}>
+        📜 {t('prof.preamble')}
+      </button>
 
       <div className="card">
         <div className="card-title">{t('prof.cravings')}</div>
@@ -134,6 +139,8 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
       <button className="link danger" onClick={() => void confirmReset()}>
         {t('prof.resetAll')}
       </button>
+
+      {preambleOpen && <PreambleModal onClose={() => setPreambleOpen(false)} />}
 
       <p className="dim small disclaimer">{t('app.localMode')} · backend: {backendKind}</p>
     </div>

@@ -20,6 +20,7 @@ const FEATURE_SLIDES = [
       { emoji: '🚨', key: 'onb.feat2.a' },
       { emoji: '📍', key: 'onb.feat2.b' },
       { emoji: '🔒', key: 'onb.feat2.c' },
+      { emoji: '📖', key: 'onb.feat2.d' },
     ],
   },
 ] as const

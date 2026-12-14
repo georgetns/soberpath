@@ -37,6 +37,7 @@ export const ro = {
   'onb.feat2.b': 'Întâlniri AA în toată România, și online',
   'onb.feat2.c': 'Cercuri private doar cu oamenii pe care îi cunoști',
   'onb.feat.more': 'Mai mult',
+  'onb.feat2.d': 'Cei 12 pași și resurse de ajutor',
   'onb.cta.next': 'Continuă',
   'onb.cta.finish': 'Începe',
 
@@ -246,6 +247,7 @@ export const ro = {
   'journ.empty': 'Jurnalul e al tău. O intrare pe zi e suficient.',
   'journ.best': 'Cel mai lung șir',
   'prof.resources': 'Resurse: cei 12 pași, ajutor, avertisment medical',
+  'prof.preamble': 'Preambul Alcoolicilor Anonimi',
 }
 
 export type TranslationKey = keyof typeof ro
@@ -288,6 +290,7 @@ export const en: Record<TranslationKey, string> = {
   'onb.feat2.c': 'Private circles with just the people you know',
   'onb.feat.more': 'More',
   'onb.cta.next': 'Continue',
+  'onb.feat2.d': 'The 12 steps and support resources',
   'onb.cta.finish': 'Begin',
 
   'home.days': 'days sober',
@@ -486,4 +489,5 @@ export const en: Record<TranslationKey, string> = {
   'journ.empty': 'The journal is yours. One entry a day is enough.',
   'journ.best': 'Longest streak',
   'prof.resources': 'Resources: the 12 steps, help, medical warning',
+  'prof.preamble': 'The A.A. Preamble',
 }

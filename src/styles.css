@@ -1615,3 +1615,14 @@ button {
   max-height: 82dvh;
   overflow-y: auto;
 }
+
+.preamble-modal {
+  max-height: 82dvh;
+  overflow-y: auto;
+}
+
+.preamble-text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+}
