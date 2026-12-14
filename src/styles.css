@@ -1237,36 +1237,18 @@ button {
     bottom: 24px;
   }
 
-  /* Home: două coloane — ziua curentă stânga, sprijin & progres dreapta */
-  .home {
+  /* Home: două coloane independente — fără aliniere forțată de rânduri */
+  .home-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
     align-items: start;
   }
 
-  .home .counter-card,
-  .home .stats-grid,
-  .home .milestone-progress,
-  .home .checkin {
-    grid-column: 1;
-  }
-
-  .home .card.meditation {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .home .badge-grid {
-    grid-column: 2;
-  }
-
-  .home .action-row {
-    grid-column: 2;
-  }
-
-  .home .subtle-actions {
-    grid-column: 1 / -1;
+  .home-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .modal-overlay {
