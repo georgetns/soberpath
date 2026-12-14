@@ -41,22 +41,8 @@ create table if not exists public.circles (
   created_at timestamptz not null default now()
 );
 alter table public.circles enable row level security;
-drop policy if exists "owner creates circle" on public.circles;
-create policy "owner creates circle" on public.circles
-  for insert with check (auth.uid() = owner_id);
-drop policy if exists "members read circle" on public.circles;
-create policy "members read circle" on public.circles
-  for select using (
-    exists (select 1 from public.circle_members m
-            where m.circle_id = id and m.user_id = auth.uid())
-  );
-drop policy if exists "owner updates circle" on public.circles;
-create policy "owner updates circle" on public.circles
-  for update using (auth.uid() = owner_id);
-drop policy if exists "owner deletes circle" on public.circles;
-create policy "owner deletes circle" on public.circles
-  for delete using (auth.uid() = owner_id);
 
+-- circle_members must exist before the "members read circle" policy below
 create table if not exists public.circle_members (
   circle_id uuid not null references public.circles on delete cascade,
   user_id uuid not null references auth.users on delete cascade,
@@ -82,6 +68,23 @@ create policy "owner removes member" on public.circle_members
     or exists (select 1 from public.circles c
                where c.id = circle_id and c.owner_id = auth.uid())
   );
+
+-- circles policies (safe now: circle_members exists)
+drop policy if exists "owner creates circle" on public.circles;
+create policy "owner creates circle" on public.circles
+  for insert with check (auth.uid() = owner_id);
+drop policy if exists "members read circle" on public.circles;
+create policy "members read circle" on public.circles
+  for select using (
+    exists (select 1 from public.circle_members m
+            where m.circle_id = id and m.user_id = auth.uid())
+  );
+drop policy if exists "owner updates circle" on public.circles;
+create policy "owner updates circle" on public.circles
+  for update using (auth.uid() = owner_id);
+drop policy if exists "owner deletes circle" on public.circles;
+create policy "owner deletes circle" on public.circles
+  for delete using (auth.uid() = owner_id);
 
 create table if not exists public.circle_posts (
   id uuid primary key default gen_random_uuid(),
