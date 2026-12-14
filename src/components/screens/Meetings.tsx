@@ -72,11 +72,19 @@ export default function Meetings() {
 function MeetingCard({ m, dayName }: { m: Meeting; dayName: (d: number) => string }) {
   const { t, lang } = useI18n()
   const phones = phonesOf(m)
+  // some groups have no fixed hour — the source says "sunați persoana de contact"
+  const isFixedTime = /^\d{1,2}[:.]\d{2}$/.test(m.slot.time)
   return (
     <div className="meeting card">
       <div className="meeting-when">
         <div className="meeting-day">{dayName(m.slot.day)}</div>
-        <div className="meeting-time">{m.slot.time}</div>
+        {isFixedTime ? (
+          <div className="meeting-time">{m.slot.time}</div>
+        ) : (
+          <div className="meeting-time textual" title={m.slot.time}>
+            📞 sună
+          </div>
+        )}
       </div>
       <div className="meeting-info">
         <div className="meeting-name">
@@ -87,6 +95,7 @@ function MeetingCard({ m, dayName }: { m: Meeting; dayName: (d: number) => strin
             {m.city} · {m.address}
           </div>
         )}
+        {!isFixedTime && <div className="dim small">🕐 {m.slot.time}</div>}
         {m.note && <div className="dim small">ℹ️ {m.note}</div>}
         {m.online && m.link && (
           <div className="meeting-online">

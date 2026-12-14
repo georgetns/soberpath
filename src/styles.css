@@ -848,11 +848,13 @@ button {
   display: flex;
   gap: 14px;
   align-items: center;
+  min-width: 0;
 }
 
 .meeting-when {
   text-align: center;
   min-width: 76px;
+  max-width: 76px;
   background: var(--bg-soft);
   border-radius: 14px;
   padding: 10px 8px;
@@ -872,10 +874,17 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.meeting-time.textual {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
 .meeting-info {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .circle-card {
