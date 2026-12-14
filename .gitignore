@@ -4,4 +4,5 @@ dev-dist
 .env
 .env.local
 *.local
+!.env.production
 .DS_Store
