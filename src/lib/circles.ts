@@ -62,15 +62,18 @@ export async function listMyCircles(userId: string): Promise<Circle[]> {
   if (ids.length === 0) return []
   const { data: circles, error: e2 } = await sb
     .from('circles')
-    .select('*, circle_members(count)')
+    .select('*, circle_members(role)')
     .in('id', ids)
   if (e2) throw e2
   const roleById = new Map((memberships ?? []).map((m) => [m.circle_id, m.role]))
-  return (circles ?? []).map((c: Record<string, unknown>) => ({
-    ...c,
-    member_count: (c['circle_members'] as { count: number }[] | null)?.[0]?.count ?? 0,
-    my_role: roleById.get(c['id'] as string) as 'owner' | 'member',
-  })) as Circle[]
+  return (circles ?? []).map((c: Record<string, unknown>) => {
+    const roles = (c['circle_members'] as { role: string }[] | null) ?? []
+    return {
+      ...c,
+      member_count: roles.filter((r) => r.role !== 'pending').length,
+      my_role: roleById.get(c['id'] as string) as 'owner' | 'member' | 'pending',
+    }
+  }) as Circle[]
 }
 
 export async function createCircle(name: string): Promise<Circle> {
@@ -114,7 +117,13 @@ export async function joinByCode(code: string): Promise<Circle> {
   }
   const { data, error: e2 } = await sb.from('circles').select('*').eq('id', circleId).single()
   if (e2) throw e2
-  return data as Circle
+  // pending members see the circle name but not through the member view — fetch own role directly
+  const { data: mem } = await sb
+    .from('circle_members')
+    .select('role')
+    .match({ circle_id: circleId, user_id: u.user.id })
+    .maybeSingle()
+  return { ...(data as Circle), my_role: (mem?.role as Circle['my_role']) ?? 'pending' }
 }
 
 export async function leaveCircle(circleId: string): Promise<void> {
@@ -122,6 +131,23 @@ export async function leaveCircle(circleId: string): Promise<void> {
   const { data: u } = await sb.auth.getUser()
   if (!u.user) throw new Error('not_signed_in')
   const { error } = await sb.from('circle_members').delete().match({ circle_id: circleId, user_id: u.user.id })
+  if (error) throw error
+}
+
+/** Owner approves a pending member. */
+export async function approveMember(circleId: string, userId: string): Promise<void> {
+  const sb = requireSupabase()
+  const { error } = await sb
+    .from('circle_members')
+    .update({ role: 'member' })
+    .match({ circle_id: circleId, user_id: userId })
+  if (error) throw error
+}
+
+/** Owner removes (kicks) a member, or rejects a pending request. */
+export async function removeMember(circleId: string, userId: string): Promise<void> {
+  const sb = requireSupabase()
+  const { error } = await sb.from('circle_members').delete().match({ circle_id: circleId, user_id: userId })
   if (error) throw error
 }
 

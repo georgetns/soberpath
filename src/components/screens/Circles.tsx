@@ -4,6 +4,7 @@ import { useAuth } from '../../lib/auth'
 import { supabase } from '../../lib/supabase'
 import {
   listMyCircles, createCircle, joinByCode, leaveCircle,
+  approveMember, removeMember,
   listMembers, listPosts, postToCircle, reactToPost,
   type Circle, type CirclePost, type CircleMember,
 } from '../../lib/circles'
@@ -145,7 +146,7 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
       setJoinCode('')
       await refresh()
       await open(c)
-      flash(t('circ.joined'))
+      flash(c.my_role === 'pending' ? t('circ.pendingToast') : t('circ.joined'))
     } catch (e) {
       setError(String(e).includes('invalid_code') ? t('circ.invalidCode') : t('circ.errorSave'))
     }
@@ -165,6 +166,21 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
     setPosts([])
     setMembers([])
     await refresh()
+  }
+
+  const doApprove = async (m: CircleMember) => {
+    if (!openCircle) return
+    await approveMember(openCircle.id, m.user_id)
+    setMembers(await listMembers(openCircle.id))
+    flash(t('circ.approved'))
+  }
+
+  const doRemove = async (m: CircleMember) => {
+    if (!openCircle) return
+    if (!window.confirm(t('circ.removeConfirm'))) return
+    await removeMember(openCircle.id, m.user_id)
+    setMembers(await listMembers(openCircle.id))
+    flash(t('circ.removedToast'))
   }
 
   const doPost = async () => {
@@ -197,6 +213,9 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
     )
   }
 
+  const isOwner = openCircle.my_role === 'owner'
+  const isPending = openCircle.my_role === 'pending'
+
   // ---------- circle detail ----------
   if (openCircle) {
     return (
@@ -212,25 +231,47 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
 
         <div className="card">
           <div className="card-title">{openCircle.name}</div>
-          <div className="row-between">
-            <span className="dim small">
-              {t('circ.code')}: <strong>{openCircle.invite_code}</strong>
-            </span>
-            <button
-              className="link"
-              onClick={() => {
-                void navigator.clipboard.writeText(openCircle.invite_code)
-                flash(t('circ.copied'))
-              }}
-            >
-              📋 {t('circ.copy')}
-            </button>
-          </div>
-          <p className="dim small">{t('circ.codeHint')}</p>
+          {openCircle.my_role === 'pending' && <div className="notice">⏳ {t('circ.pendingNotice')}</div>}
+          {openCircle.my_role !== 'pending' && (
+            <>
+              <div className="row-between">
+                <span className="dim small">
+                  {t('circ.code')}: <strong>{openCircle.invite_code}</strong>
+                </span>
+                <button
+                  className="link"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(openCircle.invite_code)
+                    flash(t('circ.copied'))
+                  }}
+                >
+                  📋 {t('circ.copy')}
+                </button>
+              </div>
+              <p className="dim small">{t('circ.codeHint')}</p>
+            </>
+          )}
           <div className="member-row">
             {members.map((m) => (
               <span key={m.user_id} className={`member-chip ${m.role === 'owner' ? 'owner' : ''}`}>
                 {m.nickname}
+                {m.role === 'pending' && <span className="tag pending">⏳ {t('circ.pending')}</span>}
+                {m.role === 'owner' && <span className="tag">{t('circ.owner')}</span>}
+                {isOwner && m.role === 'pending' && (
+                  <>
+                    <button className="link" onClick={() => void doApprove(m)} title={t('circ.approve')}>
+                      ✓
+                    </button>
+                    <button className="link danger" onClick={() => void doRemove(m)} title={t('circ.reject')}>
+                      ✕
+                    </button>
+                  </>
+                )}
+                {isOwner && m.role === 'member' && m.user_id !== user.id && (
+                  <button className="link danger" onClick={() => void doRemove(m)} title={t('circ.remove')}>
+                    ✕
+                  </button>
+                )}
               </span>
             ))}
           </div>
@@ -247,7 +288,7 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
           />
           <div className="row-between">
             <span className="dim small">{draft.length}/500</span>
-            <button className="btn primary" disabled={!draft.trim() || loading} onClick={() => void doPost()}>
+            <button className="btn primary" disabled={!draft.trim() || loading || isPending} onClick={() => void doPost()}>
               {t('circ.post')}
             </button>
           </div>
@@ -307,7 +348,8 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
               <div className="meeting-info">
                 <div className="meeting-name">{c.name}</div>
                 <div className="dim small">
-                  {c.member_count} {t('circ.members')} · {c.my_role === 'owner' ? t('circ.owner') : t('circ.member')}
+                  {c.member_count} {t('circ.members')} ·{' '}
+                  {c.my_role === 'owner' ? t('circ.owner') : c.my_role === 'pending' ? `⏳ ${t('circ.pending')}` : t('circ.member')}
                 </div>
               </div>
               <span className="dim">›</span>

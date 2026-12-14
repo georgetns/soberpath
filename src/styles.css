@@ -1650,3 +1650,14 @@ button {
   line-height: 1.6;
   margin-bottom: 8px;
 }
+
+.member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.member-chip .tag.pending {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
