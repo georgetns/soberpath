@@ -30,7 +30,7 @@ alter table public.journal_entries enable row level security;
 drop policy if exists "own journal" on public.journal_entries;
 create policy "own journal" on public.journal_entries
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-create index if not exists on public.journal_entries (user_id, date desc);
+create index if not exists journal_entries_user_date_idx on public.journal_entries (user_id, date desc);
 
 -- ---------- private circles ----------
 create table if not exists public.circles (
@@ -107,7 +107,7 @@ create policy "members write posts" on public.circle_posts
 drop policy if exists "author deletes own post" on public.circle_posts;
 create policy "author deletes own post" on public.circle_posts
   for delete using (auth.uid() = author_id);
-create index if not exists on public.circle_posts (circle_id, created_at desc);
+create index if not exists circle_posts_circle_time_idx on public.circle_posts (circle_id, created_at desc);
 
 create table if not exists public.circle_reactions (
   post_id uuid not null references public.circle_posts on delete cascade,
