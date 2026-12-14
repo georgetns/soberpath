@@ -13,6 +13,7 @@ export default function AccountCard() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [checkEmail, setCheckEmail] = useState<string | null>(null) // email awaiting confirmation
   const [busy, setBusy] = useState(false)
 
   if (!auth.enabled) {
@@ -54,7 +55,8 @@ export default function AccountCard() {
     setBusy(false)
     if (err) {
       if (err === 'auth.checkEmail') {
-        setNotice(t('auth.checkEmail'))
+        // unmissable: dedicated screen telling them to open their inbox
+        setCheckEmail(email)
         setOpen(false)
         setEmail('')
         setPassword('')
@@ -73,8 +75,7 @@ export default function AccountCard() {
       <div className="card">
         <div className="card-title">{t('prof.account')}</div>
         <p className="dim small">{t('prof.accountWhy')}</p>
-        {notice && <div className="auth-notice">{notice}</div>}
-        <div className="action-row">
+        {notice && <div className="auth-notice">{notice}</div>}        <div className="action-row">
           <button className="btn primary grow" onClick={() => { setMode('signin'); setOpen(true); setError(null) }}>
             {t('auth.signIn')}
           </button>
@@ -121,6 +122,33 @@ export default function AccountCard() {
                 {t('misc.close')}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+      {checkEmail && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <h3>📬 {t('auth.checkEmailTitle')}</h3>
+            <p className="ob-body">{t('auth.checkEmailBody')}</p>
+            <div className="auth-email">{checkEmail}</div>
+            <button
+              className="btn primary full"
+              onClick={async () => {
+                await auth.resendConfirmation(checkEmail)
+              }}
+            >
+              {t('auth.resend')}
+            </button>
+            <button
+              className="btn ghost full"
+              onClick={() => {
+                setCheckEmail(null)
+                setMode('signin')
+                setOpen(true)
+              }}
+            >
+              {t('auth.iConfirmed')}
+            </button>
           </div>
         </div>
       )}
