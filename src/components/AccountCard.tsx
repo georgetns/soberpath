@@ -15,6 +15,19 @@ export default function AccountCard() {
   const [notice, setNotice] = useState<string | null>(null)
   const [checkEmail, setCheckEmail] = useState<string | null>(null) // email awaiting confirmation
   const [busy, setBusy] = useState(false)
+  const [resendIn, setResendIn] = useState(0)
+  const [forgotOpen, setForgotOpen] = useState(false)
+  const [forgotEmail, setForgotEmail] = useState('')
+  const [changeOpen, setChangeOpen] = useState(false)
+  const [newPw, setNewPw] = useState('')
+  const [pwChanged, setPwChanged] = useState(false)
+
+  // resend cooldown — no unlimited spamming
+  useEffect(() => {
+    if (resendIn <= 0) return
+    const id = window.setInterval(() => setResendIn((s) => s - 1), 1000)
+    return () => window.clearInterval(id)
+  }, [resendIn])
 
   if (!auth.enabled) {
     return (
@@ -40,7 +53,30 @@ export default function AccountCard() {
         <div className="card-title">{t('prof.account')}</div>
         <div className="dim small">{t('auth.signedInAs')}</div>
         <div className="auth-email">{auth.user.email}</div>
-        <button className="btn ghost full" onClick={() => void auth.signOut()}>
+
+        {changeOpen ? (
+          <>
+            <label className="field">
+              <span>{t('auth.newPw')}</span>
+              <input
+                className="input"
+                type="password"
+                autoComplete="new-password"
+                value={newPw}
+                onChange={(e) => setNewPw(e.target.value)}
+              />
+            </label>
+            <button className="btn primary full" disabled={newPw.length < 6 || busy} onClick={() => void doChangePw()}>
+              {t('misc.save')}
+            </button>
+            {pwChanged && <div className="auth-notice">{t('auth.pwChanged')}</div>}
+          </>
+        ) : (
+          <button className="btn ghost full" onClick={() => { setPwChanged(false); setChangeOpen(true) }}>
+            {t('auth.changePw')}
+          </button>
+        )}
+        <button className="btn danger full" style={{ marginTop: 8 }} onClick={() => void auth.signOut()}>
           {t('auth.signOut')}
         </button>
       </div>
@@ -110,6 +146,11 @@ export default function AccountCard() {
               />
             </label>
             {error && <div className="auth-error">{error}</div>}
+            {mode === 'signin' && (
+              <button className="link" style={{ margin: '10px 0' }} onClick={() => { setForgotEmail(email); setForgotOpen(true) }}>
+                {t('auth.forgot')}
+              </button>
+            )}
             <button className="btn primary full" disabled={busy || !email || !password} onClick={() => void submit()}>
               {busy ? '…' : mode === 'signin' ? t('auth.signIn') : t('auth.signUp')}
             </button>
@@ -125,6 +166,35 @@ export default function AccountCard() {
           </div>
         </div>
       )}
+      {forgotOpen && (
+        <div className="modal-overlay" onClick={() => setForgotOpen(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <h3>🔑 {t('auth.forgotTitle')}</h3>
+            <p className="ob-body">{t('auth.forgotBody')}</p>
+            <input
+              className="input"
+              type="email"
+              autoComplete="email"
+              value={forgotEmail}
+              onChange={(e) => setForgotEmail(e.target.value)}
+            />
+            <button
+              className="btn primary full"
+              disabled={!forgotEmail.includes('@') || busy}
+              onClick={async () => {
+                setBusy(true)
+                await auth.resetPassword(forgotEmail)
+                setBusy(false)
+                setForgotOpen(false)
+                setNotice(t('auth.forgotSent'))
+              }}
+            >
+              {t('auth.sendLink')}
+            </button>
+          </div>
+        </div>
+      )}
+
       {checkEmail && (
         <div className="modal-overlay">
           <div className="modal">
@@ -133,11 +203,13 @@ export default function AccountCard() {
             <div className="auth-email">{checkEmail}</div>
             <button
               className="btn primary full"
+              disabled={resendIn > 0}
               onClick={async () => {
                 await auth.resendConfirmation(checkEmail)
+                setResendIn(60)
               }}
             >
-              {t('auth.resend')}
+              {resendIn > 0 ? t('auth.resendIn', { n: resendIn }) : t('auth.resend')}
             </button>
             <button
               className="btn ghost full"

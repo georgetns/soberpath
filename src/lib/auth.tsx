@@ -18,6 +18,8 @@ interface AuthValue {
   signInWithGoogle: () => Promise<void>
   signOut: () => Promise<void>
   resendConfirmation: (email: string) => Promise<void>
+  resetPassword: (email: string) => Promise<void>
+  updatePassword: (password: string) => Promise<void>
 }
 
 const AuthContext = createContext<AuthValue | null>(null)
@@ -99,9 +101,19 @@ export function AuthProvider({ children, localNickname }: { children: ReactNode;
     await supabase.auth.resend({ type: 'signup', email })
   }, [])
 
+  const resetPassword = useCallback(async (email: string) => {
+    if (!supabase) return
+    await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin })
+  }, [])
+
+  const updatePassword = useCallback(async (password: string) => {
+    if (!supabase) return
+    await supabase.auth.updateUser({ password })
+  }, [])
+
   const value = useMemo<AuthValue>(
-    () => ({ enabled: isSupabaseEnabled, user, loading, signIn, signUp, signInWithGoogle, signOut, resendConfirmation }),
-    [user, loading, signIn, signUp, signInWithGoogle, signOut, resendConfirmation],
+    () => ({ enabled: isSupabaseEnabled, user, loading, signIn, signUp, signInWithGoogle, signOut, resendConfirmation, resetPassword, updatePassword }),
+    [user, loading, signIn, signUp, signInWithGoogle, signOut, resendConfirmation, resetPassword, updatePassword],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
