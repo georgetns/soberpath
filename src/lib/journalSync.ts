@@ -38,7 +38,7 @@ function fromRow(r: Record<string, unknown>): JournalEntry {
   }
 }
 
-function ready(): supabase is NonNullable<typeof supabase> {
+function ready(): boolean {
   return isSupabaseEnabled && supabase !== null && currentUserId !== null
 }
 
