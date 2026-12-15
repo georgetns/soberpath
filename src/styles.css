@@ -1661,3 +1661,29 @@ button {
   background: color-mix(in srgb, var(--accent) 15%, transparent);
   color: var(--accent);
 }
+
+/* ---------- Jurnal: chips & moods compacte pe ecrane înguste ---------- */
+@media (max-width: 480px) {
+  .choice-list.horizontal.wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .choice-list.horizontal.wrap .choice {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .mood-row {
+    gap: 5px;
+  }
+
+  .mood {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 1;
+    font-size: 19px;
+    padding: 0;
+  }
+}
