@@ -243,6 +243,11 @@ export default function Home({ onSos }: { onSos: () => void }) {
           days={celebDays}
           emoji={MILESTONES.find((m) => m.days === celebDays)?.emoji ?? '🏆'}
           onClose={() => setCelebDays(null)}
+          onSaved={() => {
+            setCelebDays(null)
+            setToast(t('celeb.saved'))
+            window.setTimeout(() => setToast(null), 2500)
+          }}
         />
       )}
 

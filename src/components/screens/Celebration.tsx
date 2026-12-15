@@ -87,7 +87,7 @@ async function buildCard(days: number): Promise<Blob | null> {
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
 }
 
-export default function Celebration({ days, emoji, onClose }: { days: number; emoji: string; onClose: () => void }) {
+export default function Celebration({ days, emoji, onClose, onSaved }: { days: number; emoji: string; onClose: () => void; onSaved: () => void }) {
   const { t, lang } = useI18n()
   const { addJournal } = useStore()
 
@@ -131,6 +131,7 @@ export default function Celebration({ days, emoji, onClose }: { days: number; em
             className="btn ghost"
             onClick={() => {
               addJournal('🎉', `${emoji} ${days} ${lang === 'ro' ? 'zile sobru' : 'days sober'}!`, 'free')
+              onSaved()
             }}
           >
             {t('celeb.saveJournal')}

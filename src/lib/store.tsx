@@ -11,6 +11,7 @@ import {
 import type { AppState, CravingLog, JournalEntry, Lang, Profile } from './types'
 import { kvGet, kvSet, kvClear } from './db'
 import { getBackend, randomId } from './backend'
+import { pushJournal, deleteJournalRemote } from './journalSync'
 
 const STATE_KEY = 'app-state-v1'
 
@@ -26,6 +27,7 @@ interface StoreValue {
   relapse: (isoDate: string) => void
   addJournal: (mood: string, text: string, type: JournalEntry['type']) => void
   deleteJournal: (id: string) => void
+  replaceJournal: (entries: JournalEntry[]) => void
   addCheckIn: (mood: string) => void
   markCelebrated: (days: number) => void
   logCraving: () => void
@@ -106,22 +108,27 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const addJournal = useCallback<StoreValue['addJournal']>((mood, text, type) => {
-    setState((s) => {
-      if (!text.trim()) return s
-      const entry: JournalEntry = {
-        id: randomId(),
-        date: new Date().toISOString().slice(0, 10),
-        mood,
-        type,
-        text: text.trim(),
-        createdAt: Date.now(),
-      }
-      return { ...s, journal: [entry, ...s.journal] }
-    })
+    if (!text.trim()) return
+    const entry: JournalEntry = {
+      id: randomId(),
+      date: new Date().toISOString().slice(0, 10),
+      mood,
+      type,
+      text: text.trim(),
+      createdAt: Date.now(),
+    }
+    setState((s) => ({ ...s, journal: [entry, ...s.journal] }))
+    // best-effort server sync (no-op without an account)
+    void pushJournal([entry])
+  }, [])
+
+  const replaceJournal = useCallback<StoreValue['replaceJournal']>((entries) => {
+    setState((s) => ({ ...s, journal: entries }))
   }, [])
 
   const deleteJournal = useCallback<StoreValue['deleteJournal']>((id) => {
     setState((s) => ({ ...s, journal: s.journal.filter((e) => e.id !== id) }))
+    void deleteJournalRemote(id)
   }, [])
 
   const addCheckIn = useCallback<StoreValue['addCheckIn']>((mood) => {
@@ -172,6 +179,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       relapse,
       addJournal,
       deleteJournal,
+      replaceJournal,
       addCheckIn,
       markCelebrated,
       logCraving,
@@ -188,6 +196,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       relapse,
       addJournal,
       deleteJournal,
+      replaceJournal,
       addCheckIn,
       markCelebrated,
       logCraving,

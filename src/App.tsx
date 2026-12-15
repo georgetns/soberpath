@@ -17,9 +17,10 @@ import Profile from './components/screens/Profile'
 import Sos from './components/screens/Sos'
 import { daysSince } from './lib/time'
 import { scheduleEveningNotif, cancelEveningNotif } from './lib/notify'
+import { setJournalSyncUser, syncJournal } from './lib/journalSync'
 
 function Shell() {
-  const { state, ready, setLang, updateProfile } = useStore()
+  const { state, ready, setLang, updateProfile, replaceJournal } = useStore()
   const auth = useAuth()
   const [screen, setScreen] = useState<ScreenId>(() => {
     // survive refresh: reopen the tab the user was on
@@ -60,6 +61,25 @@ function Shell() {
       updateProfile({ bestStreakDays: days })
     }
   }, [state.profile, updateProfile])
+
+  // journal ↔ server sync: merge on sign-in, live push on save (no-op logged out)
+  useEffect(() => {
+    if (!auth.user || !ready) {
+      setJournalSyncUser(null)
+      return
+    }
+    setJournalSyncUser(auth.user.id)
+    let alive = true
+    ;(async () => {
+      const merged = await syncJournal(state.journal)
+      if (merged && alive) replaceJournal(merged)
+    })()
+    return () => {
+      alive = false
+    }
+    // sync once per sign-in — saves after that push individually
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auth.user, ready])
 
   // evening journal reminder — rescheduled whenever settings or language change
   useEffect(() => {
