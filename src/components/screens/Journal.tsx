@@ -93,20 +93,21 @@ export default function Journal() {
         </div>
       </div>
 
-      <div className="choice-list horizontal wrap">
-        <button className={`choice ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>
-          {t('journ.filter.all')}
-        </button>
-        {TYPES.map((ty) => (
-          <button
-            key={ty.id}
-            className={`choice ${filter === ty.id ? 'active' : ''}`}
-            onClick={() => setFilter(ty.id)}
-          >
-            {ty.icon} {t(ty.labelKey)}
-          </button>
-        ))}
-      </div>
+      <label className="field">
+        <span>{t('journ.filter.title')}</span>
+        <select
+          className="input"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value as 'all' | JournalType)}
+        >
+          <option value="all">{t('journ.filter.all')}</option>
+          {TYPES.map((ty) => (
+            <option key={ty.id} value={ty.id}>
+              {ty.icon} {t(ty.labelKey)}
+            </option>
+          ))}
+        </select>
+      </label>
 
       {wave && (
         <div className="wave-overlay" aria-hidden>
