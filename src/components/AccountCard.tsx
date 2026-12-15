@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useI18n, type TranslationKey } from '../i18n'
 import { useAuth } from '../lib/auth'
 
@@ -28,6 +28,15 @@ export default function AccountCard() {
     const id = window.setInterval(() => setResendIn((s) => s - 1), 1000)
     return () => window.clearInterval(id)
   }, [resendIn])
+
+  const doChangePw = async () => {
+    setBusy(true)
+    await auth.updatePassword(newPw)
+    setBusy(false)
+    setNewPw('')
+    setChangeOpen(false)
+    setPwChanged(true)
+  }
 
   if (!auth.enabled) {
     return (
