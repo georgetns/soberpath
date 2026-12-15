@@ -153,6 +153,13 @@ export async function removeMember(circleId: string, userId: string): Promise<vo
   if (error) throw error
 }
 
+/** Owner moderates: delete any post in their circle. */
+export async function deletePost(postId: string): Promise<void> {
+  const sb = requireSupabase()
+  const { error } = await sb.from('circle_posts').delete().eq('id', postId)
+  if (error) throw error
+}
+
 export async function listMembers(circleId: string): Promise<CircleMember[]> {
   const sb = requireSupabase()
   const { data, error } = await sb

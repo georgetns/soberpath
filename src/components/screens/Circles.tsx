@@ -4,7 +4,7 @@ import { useAuth } from '../../lib/auth'
 import { supabase } from '../../lib/supabase'
 import {
   listMyCircles, createCircle, joinByCode, leaveCircle,
-  approveMember, removeMember,
+  approveMember, removeMember, deletePost,
   listMembers, listPosts, postToCircle, reactToPost,
   type Circle, type CirclePost, type CircleMember,
 } from '../../lib/circles'
@@ -196,6 +196,14 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
     setPosts(await listPosts(openCircle.id, user.id))
   }
 
+  const doDeletePost = async (p: CirclePost) => {
+    if (!openCircle) return
+    if (!window.confirm(t('circ.deletePostConfirm'))) return
+    await deletePost(p.id)
+    setPosts(await listPosts(openCircle.id, user.id))
+    flash(t('circ.deletedToast'))
+  }
+
   // ---------- gate: needs account ----------
   if (!auth.enabled || !user) {
     return (
@@ -305,6 +313,11 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
                 <div className="post-head">
                   <span className="avatar">{(p.author_nickname ?? 'A').slice(0, 2).toUpperCase()}</span>
                   <span className="post-author">{p.author_nickname}</span>
+                  {openCircle.my_role === 'owner' && (
+                    <button className="link danger" onClick={() => void doDeletePost(p)} title={t('circ.deletePost')}>
+                      🗑️
+                    </button>
+                  )}
                   <span className="dim small">{new Date(p.created_at).toLocaleDateString(lang === 'ro' ? 'ro-RO' : 'en-GB')}</span>
                 </div>
                 <p className="post-text">{p.body}</p>
