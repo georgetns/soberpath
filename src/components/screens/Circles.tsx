@@ -197,7 +197,7 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
   }
 
   const doDeletePost = async (p: CirclePost) => {
-    if (!openCircle) return
+    if (!openCircle || !user) return
     if (!window.confirm(t('circ.deletePostConfirm'))) return
     await deletePost(p.id)
     setPosts(await listPosts(openCircle.id, user.id))
