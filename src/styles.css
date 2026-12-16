@@ -1687,3 +1687,9 @@ button {
     padding: 0;
   }
 }
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

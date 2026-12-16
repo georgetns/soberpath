@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { AA_SITE, allMeetings, meetingCities, mapsQuery, phonesOf, type Meeting } from '../../data/meetings'
+import { CENTERS_SOURCE, mapsQuery as centerMaps, RECOVERY_CENTERS, type RecoveryCenter } from '../../data/recovery-centers'
 import { startOfToday } from '../../lib/time'
 
 const DAY_NAMES_RO = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă']
@@ -8,6 +9,7 @@ const DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'F
 
 export default function Meetings() {
   const { t, lang } = useI18n()
+  const [tab, setTab] = useState<'aa' | 'centers'>('aa')
   const [city, setCity] = useState('all')
   const [todayOnly, setTodayOnly] = useState(false)
   const [onlineOnly, setOnlineOnly] = useState(false)
@@ -29,42 +31,132 @@ export default function Meetings() {
   return (
     <div className="screen">
       <h2 className="screen-title">{t('meet.title')}</h2>
-      <div className="notice">
-        ⚠️ {t('meet.sourceNote')} · {meetings.length} {t('meet.countWeekly')} · {onlineCount} {t('meet.countOnline')}
-      </div>
 
-      <div className="filter-row">
-        <select className="input" value={city} onChange={(e) => setCity(e.target.value)}>
-          <option value="all">
-            {t('meet.city')}: {t('meet.all')}
-          </option>
-          {cities.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
-        <button className={`btn ghost ${todayOnly ? 'active' : ''}`} onClick={() => setTodayOnly((v) => !v)}>
-          {t('meet.today')}
+      <div className="choice-list horizontal">
+        <button className={`choice ${tab === 'aa' ? 'active' : ''}`} onClick={() => setTab('aa')}>
+          📍 {t('meet.tabAA')}
         </button>
-        <button className={`btn ghost ${onlineOnly ? 'active' : ''}`} onClick={() => setOnlineOnly((v) => !v)}>
-          💻 {t('meet.online')}
+        <button className={`choice ${tab === 'centers' ? 'active' : ''}`} onClick={() => setTab('centers')}>
+          🏥 {t('meet.tabCenters')}
         </button>
       </div>
 
-      {filtered.length === 0 ? (
-        <div className="empty">{t('meet.none')}</div>
+      {tab === 'aa' ? (
+        <>
+          <div className="notice">
+            ⚠️ {t('meet.sourceNote')} · {meetings.length} {t('meet.countWeekly')} · {onlineCount} {t('meet.countOnline')}
+          </div>
+
+          <div className="filter-row">
+            <select className="input" value={city} onChange={(e) => setCity(e.target.value)}>
+              <option value="all">
+                {t('meet.city')}: {t('meet.all')}
+              </option>
+              {cities.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            <button className={`btn ghost ${todayOnly ? 'active' : ''}`} onClick={() => setTodayOnly((v) => !v)}>
+              {t('meet.today')}
+            </button>
+            <button className={`btn ghost ${onlineOnly ? 'active' : ''}`} onClick={() => setOnlineOnly((v) => !v)}>
+              💻 {t('meet.online')}
+            </button>
+          </div>
+
+          {filtered.length === 0 ? (
+            <div className="empty">{t('meet.none')}</div>
+          ) : (
+            <div className="meeting-list">
+              {filtered.map((m) => (
+                <MeetingCard key={`${m.id}-${m.slot.day}-${m.slot.time}`} m={m} dayName={dayName} />
+              ))}
+            </div>
+          )}
+
+          <a className="btn ghost full" href={AA_SITE} target="_blank" rel="noreferrer">
+            {t('meet.aaSite')} ↗
+          </a>
+        </>
       ) : (
-        <div className="meeting-list">
-          {filtered.map((m) => (
-            <MeetingCard key={`${m.id}-${m.slot.day}-${m.slot.time}`} m={m} dayName={dayName} />
-          ))}
-        </div>
+        <CentersTab />
       )}
+    </div>
+  )
+}
 
-      <a className="btn ghost full" href={AA_SITE} target="_blank" rel="noreferrer">
-        {t('meet.aaSite')} ↗
+function CentersTab() {
+  const { t, lang } = useI18n()
+  const centers = useMemo(() => RECOVERY_CENTERS, [])
+
+  return (
+    <>
+      <div className="notice">
+        ℹ️ {t('cent.sourceNote')} · {centers.length} {lang === 'ro' ? 'centre' : 'centers'}
+      </div>
+
+      <div className="meeting-list">
+        {centers.map((c) => (
+          <CenterCard key={c.id} c={c} />
+        ))}
+      </div>
+
+      <a className="btn ghost full" href={CENTERS_SOURCE} target="_blank" rel="noreferrer">
+        {t('cent.sourceLink')} ↗
       </a>
+    </>
+  )
+}
+
+const KIND_LABEL: Record<RecoveryCenter['kind'], { ro: string; en: string }> = {
+  rezidential: { ro: 'Rezidențial', en: 'Residential' },
+  ambulatoriu: { ro: 'Ambulatoriu', en: 'Outpatient' },
+  postcura: { ro: 'Post-cură', en: 'Aftercare' },
+  preventie: { ro: 'Prevenție', en: 'Prevention' },
+}
+
+function CenterCard({ c }: { c: RecoveryCenter }) {
+  const { lang } = useI18n()
+  return (
+    <div className="meeting card">
+      <div className="meeting-info">
+        <div className="meeting-name">{c.name}</div>
+        <div className="tags-row">
+          <span className="tag">{KIND_LABEL[c.kind][lang]}</span>
+          <span className="tag">{c.audience}</span>
+        </div>
+        <div className="dim">
+          {c.city}
+          {c.address ? ` · ${c.address}` : ''}
+        </div>
+        <div className="dim small">{c.description}</div>
+        {c.phones.length > 0 && (
+          <div className="meeting-phones">
+            {c.phones.map((p) => (
+              <a key={p} className="link" href={`tel:${p.replace(/\s/g, '')}`}>
+                📞 {p}
+              </a>
+            ))}
+          </div>
+        )}
+        <div className="meeting-phones">
+          <a className="link" href={centerMaps(c)} target="_blank" rel="noreferrer">
+            🗺️ {t('meet.openMaps')}
+          </a>
+          {c.website && (
+            <a className="link" href={c.website} target="_blank" rel="noreferrer">
+              🌐 {t('cent.website')}
+            </a>
+          )}
+          {c.email && (
+            <a className="link" href={`mailto:${c.email}`}>
+              ✉️ {t('cent.email')}
+            </a>
+          )}
+        </div>
+      </div>
     </div>
   )
 }
