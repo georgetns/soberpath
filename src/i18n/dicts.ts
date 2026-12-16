@@ -276,7 +276,7 @@ export const ro = {
   'journ.empty': 'Jurnalul e al tău. O intrare pe zi e suficient.',
   'journ.best': 'Cel mai lung șir',
   'prof.resources': 'Resurse: cei 12 pași, ajutor, avertisment medical',
-  'prof.preamble': 'Preambul Alcoolicilor Anonimi',
+  'prof.preamble': 'Preambul Alcoolici Anonimi',
   'prof.privacy': 'Politică de confidențialitate',
 }
 
