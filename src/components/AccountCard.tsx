@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import PrivacyModal from './PrivacyModal'
 import { useI18n, type TranslationKey } from '../i18n'
 import { useAuth } from '../lib/auth'
 
@@ -21,6 +22,7 @@ export default function AccountCard() {
   const [changeOpen, setChangeOpen] = useState(false)
   const [newPw, setNewPw] = useState('')
   const [pwChanged, setPwChanged] = useState(false)
+  const [privacyOpen, setPrivacyOpen] = useState(false)
 
   // resend cooldown — no unlimited spamming
   useEffect(() => {
@@ -167,6 +169,14 @@ export default function AccountCard() {
             <button className="btn ghost full" disabled={busy} onClick={() => void auth.signInWithGoogle()}>
               {t('auth.google')}
             </button>
+            {mode === 'signup' && (
+              <p className="dim small" style={{ marginTop: 12 }}>
+                {t('auth.privacyNote')}{' '}
+                <button className="link" onClick={() => setPrivacyOpen(true)}>
+                  {t('prof.privacy')}
+                </button>
+              </p>
+            )}
             <div className="modal-actions">
               <button className="btn ghost" onClick={() => setOpen(false)}>
                 {t('misc.close')}

@@ -188,6 +188,7 @@ export const ro = {
   'auth.resendIn': 'Retrimite ({n}s)',
   'auth.resend': 'Retrimite linkul',
   'auth.iConfirmed': 'Am confirmat — mergi la autentificare',
+  'auth.privacyNote': 'Continuând, accepți',
   'auth.checkEmail': 'Am trimis un link de confirmare pe e-mail. Deschide-l, apoi autentifică-te.',
   'auth.error': 'Ceva nu a funcționat. Încearcă din nou.',
   'auth.errorInvalid': 'E-mail sau parolă greșită.',
@@ -276,6 +277,7 @@ export const ro = {
   'journ.best': 'Cel mai lung șir',
   'prof.resources': 'Resurse: cei 12 pași, ajutor, avertisment medical',
   'prof.preamble': 'Preambul Alcoolicilor Anonimi',
+  'prof.privacy': 'Politică de confidențialitate',
 }
 
 export type TranslationKey = keyof typeof ro
@@ -463,6 +465,7 @@ export const en: Record<TranslationKey, string> = {
   'auth.resendIn': 'Resend ({n}s)',
   'auth.resend': 'Resend the link',
   'auth.iConfirmed': 'I confirmed — take me to sign in',
+  'auth.privacyNote': 'By continuing you accept the',
   'circ.title': 'Private circles',
   'circ.explain': 'A circle is a small closed group — only for people you know: your AA group, family, close friends. Nobody outside can see what you write here.',
   'circ.needsAccount': 'Circles work with an account, so we can be sure only invited members get in.',
@@ -546,4 +549,5 @@ export const en: Record<TranslationKey, string> = {
   'journ.best': 'Longest streak',
   'prof.resources': 'Resources: the 12 steps, help, medical warning',
   'prof.preamble': 'The A.A. Preamble',
+  'prof.privacy': 'Privacy policy',
 }
