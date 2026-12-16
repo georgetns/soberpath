@@ -1,21 +1,18 @@
 import { useState } from 'react'
 import { useI18n } from '../i18n'
 import { useStore } from '../lib/store'
-import { useTheme } from '../lib/theme'
-import { THEMES } from '../data/themes'
 import { todayIso } from '../lib/time'
 
 /**
- * Shown once after a successful sign-in (auth.user && !flag): lets the user
- * pick a theme, confirm their nickname & sobriety date, and creates the local
- * profile if they signed in on a fresh device. Dormant until Supabase keys exist.
+ * Shown once after a successful sign-in (auth.user && !flag): confirm nickname
+ * and sobriety date, and create the local profile if the user signed in on a
+ * fresh device. Theme picking lives in the first-run onboarding + 🎨 header.
  */
 export default function AuthOnboarding({ onDone }: { onDone: () => void }) {
   const { t, lang } = useI18n()
   const { state, createProfile, updateProfile } = useStore()
-  const { theme, setTheme } = useTheme()
-  const [step, setStep] = useState<'welcome' | 'theme' | 'profile'>('welcome')
   const profile = state.profile
+  const [step, setStep] = useState<'welcome' | 'profile'>('welcome')
   const [nickname, setNickname] = useState(profile?.nickname ?? '')
   const [mode, setMode] = useState<'keep' | 'today' | 'earlier'>('today')
   const [date, setDate] = useState(profile?.sobrietyStart ?? todayIso())
@@ -43,34 +40,6 @@ export default function AuthOnboarding({ onDone }: { onDone: () => void }) {
           <div className="ob-logo">✅</div>
           <h1>{t('authonb.welcome.title')}</h1>
           <p className="ob-body">{t('authonb.welcome.body')}</p>
-          <button className="btn primary" onClick={() => setStep('theme')}>
-            {t('onb.cta.next')}
-          </button>
-        </>
-      )}
-
-      {step === 'theme' && (
-        <>
-          <h2>{t('authonb.themeTitle')}</h2>
-          <div className="theme-grid">
-            {THEMES.map((th) => (
-              <button
-                key={th.id}
-                className={`theme-swatch ${theme === th.id ? 'active' : ''}`}
-                onClick={() => setTheme(th.id)}
-              >
-                <span className="theme-dots">
-                  <i style={{ background: th.vars['--bg'] }} />
-                  <i style={{ background: th.vars['--card'] }} />
-                  <i style={{ background: th.vars['--accent'] }} />
-                </span>
-                <span className="theme-name">
-                  {th.emoji} {lang === 'ro' ? th.ro : th.en}
-                </span>
-                {theme === th.id && <span className="theme-check">✓</span>}
-              </button>
-            ))}
-          </div>
           <button className="btn primary" onClick={() => setStep('profile')}>
             {t('onb.cta.next')}
           </button>
@@ -112,7 +81,7 @@ export default function AuthOnboarding({ onDone }: { onDone: () => void }) {
       )}
 
       {step !== 'welcome' && (
-        <button className="ob-back" onClick={() => setStep(step === 'profile' ? 'theme' : 'welcome')}>
+        <button className="ob-back" onClick={() => setStep('welcome')}>
           ←
         </button>
       )}
