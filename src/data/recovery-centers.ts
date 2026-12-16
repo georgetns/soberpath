@@ -33,8 +33,8 @@ export const RECOVERY_CENTERS: RecoveryCenter[] = [
   {
     id: 'oxigen-bacau',
     name: 'Centrul Oxigen',
-    city: 'Bacău',
-    address: 'Str. Depoului 6',
+    city: 'Luncani, jud. Bacău',
+    address: '607317',
     phones: ['0749 775 819', '0755 855 397'],
     email: 'centruloxigen@yahoo.com',
     website: 'https://centruloxigen.ro',

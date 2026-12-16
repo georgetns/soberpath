@@ -113,10 +113,33 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'circle_members', filter: `circle_id=eq.${openCircle.id}` },
-        () => void reloadMembers(),
+        () => {
+          void reloadMembers()
+          void reloadPosts()
+        },
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'circle_members', filter: `user_id=eq.${user.id}` },
+        async () => {
+          // my own membership changed (e.g. owner approved me) → refresh role + unlock, no refresh needed
+          const { data: mem } = await sb
+            .from('circle_members')
+            .select('role')
+            .match({ circle_id: openCircle.id, user_id: user.id })
+            .maybeSingle()
+          if (mem?.role) {
+            setOpenCircle((c) => (c && c.id === openCircle.id ? { ...c, my_role: mem.role as Circle['my_role'] } : c))
+          }
+          await reloadPosts()
+          await reloadMembers()
+        },
       )
       .subscribe()
+    // safety net: converge deletions/edge cases within seconds even if a realtime event is missed
+    const poll = window.setInterval(() => void reloadPosts(), 10000)
     return () => {
+      window.clearInterval(poll)
       void sb.removeChannel(channel)
     }
   }, [openCircle, user])
@@ -318,7 +341,14 @@ export default function Circles({ onNavigate }: { onNavigate: (s: 'profile') => 
                       🗑️
                     </button>
                   )}
-                  <span className="dim small">{new Date(p.created_at).toLocaleDateString(lang === 'ro' ? 'ro-RO' : 'en-GB')}</span>
+                  <span className="dim small">
+                    {new Date(p.created_at).toLocaleString(lang === 'ro' ? 'ro-RO' : 'en-GB', {
+                      day: 'numeric',
+                      month: 'short',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </span>
                 </div>
                 <p className="post-text">{p.body}</p>
                 <button className={`react-btn ${p.reacted ? 'reacted' : ''}`} onClick={() => void doReact(p)}>
