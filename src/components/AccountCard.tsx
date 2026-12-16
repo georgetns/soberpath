@@ -214,6 +214,8 @@ export default function AccountCard() {
         </div>
       )}
 
+      {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
+
       {checkEmail && (
         <div className="modal-overlay">
           <div className="modal">
