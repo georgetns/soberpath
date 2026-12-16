@@ -6,6 +6,7 @@ import { MEDITATION_SOURCES, meditationFor, meditationSource } from '../../data/
 import { daysSince, todayIso } from '../../lib/time'
 import Celebration from './Celebration'
 import StepsModal from '../StepsModal'
+import PreambleModal from '../PreambleModal'
 
 const CHECKIN_MOODS = ['😀', '🙂', '😐', '😔', '😢']
 
@@ -35,6 +36,7 @@ export default function Home({ onSos }: { onSos: () => void }) {
   const [showReflection, setShowReflection] = useState(false)
   const [celebDays, setCelebDays] = useState<number | null>(null)
   const [stepsOpen, setStepsOpen] = useState(false)
+  const [preambleOpen, setPreambleOpen] = useState(false)
 
   const src = meditationSource(sourceId)
   const med = useMemo(() => meditationFor(sourceId, new Date()), [sourceId])
@@ -220,9 +222,14 @@ export default function Home({ onSos }: { onSos: () => void }) {
             </div>
           </div>
 
-          <button className="btn ghost" onClick={() => setStepsOpen(true)}>
-            📖 {t('res.steps')}
-          </button>
+          <div className="action-row">
+            <button className="btn ghost" onClick={() => setStepsOpen(true)}>
+              📖 {t('res.steps')}
+            </button>
+            <button className="btn ghost" onClick={() => setPreambleOpen(true)}>
+              📜 {t('prof.preamble')}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -237,6 +244,8 @@ export default function Home({ onSos }: { onSos: () => void }) {
       {toast && <div className="toast">{toast}</div>}
 
       {stepsOpen && <StepsModal onClose={() => setStepsOpen(false)} />}
+
+      {preambleOpen && <PreambleModal onClose={() => setPreambleOpen(false)} />}
 
       {celebDays !== null && (
         <Celebration
