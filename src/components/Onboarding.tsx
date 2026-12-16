@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useI18n } from '../i18n'
 import { useStore } from '../lib/store'
+import { useTheme } from '../lib/theme'
 import { todayIso } from '../lib/time'
+import ThemeGrid from './ThemeGrid'
 
-type Step = 'welcome' | 'features' | 'name' | 'start'
+type Step = 'welcome' | 'features' | 'name' | 'start' | 'theme'
 
 const FEATURE_SLIDES = [
   {
@@ -129,6 +131,17 @@ export default function Onboarding() {
               <input type="date" className="input" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />
             </label>
           )}
+          <button className="btn primary" onClick={() => setStep('theme')}>
+            {t('onb.cta.next')}
+          </button>
+        </>
+      )}
+
+      {step === 'theme' && (
+        <>
+          <h2>🎨 {t('theme.title')}</h2>
+          <p className="ob-body">{t('theme.hint')}</p>
+          <ThemeGrid />
           <button className="btn primary" onClick={finish}>
             {t('onb.cta.finish')}
           </button>
@@ -143,7 +156,7 @@ export default function Onboarding() {
               setSlide(slide - 1)
               return
             }
-            setStep(step === 'start' ? 'name' : step === 'name' ? 'features' : 'welcome')
+            setStep(step === 'start' ? 'name' : step === 'name' ? 'features' : step === 'theme' ? 'start' : 'welcome')
           }}
         >
           ←
