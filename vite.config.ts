@@ -13,7 +13,7 @@ export default defineConfig({
         name: 'Sober Path',
         short_name: 'Sober Path',
         description:
-          'Comunitatea sobrietății. Contor de zile, salvări de bani, întâlniri, grup și SOS. / The sobriety community. Days counter, money saved, meetings, group chat and SOS.',
+          'Comunitatea sobrietății. Contor de zile, meditația zilei, jurnal, cercuri private, întâlniri AA și SOS pentru pofte. / The sobriety community. Daily counter, meditation, journal, private circles, AA meetings and SOS.',
         lang: 'ro',
         display: 'standalone',
         orientation: 'portrait',
