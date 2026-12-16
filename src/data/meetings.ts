@@ -2,6 +2,7 @@
 //   node scripts/sync-aa-data.mjs
 // Source: alcooliciianonimi.ro/intalniri — verify before attending; groups may move.
 import groupsJson from './aa-meetings.json'
+import { MEETINGS_EXTRA } from './meetings-extra'
 
 export type Region = 'transilvania' | 'moldova' | 'muntenia'
 
@@ -44,14 +45,18 @@ interface RawGroup {
   founded?: string
 }
 
-export const AA_GROUPS: MeetingGroup[] = (groupsJson as unknown as RawGroup[]).map((g, gi) => ({
-  ...g,
-  region: g.region as Region,
-  id: `${g.city}-${g.name}-${gi}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-  slots: (g.schedule ?? [])
-    .flatMap((s) => s.days.map((d) => ({ day: DAY_CODE_TO_DOW[d] ?? 0, time: s.time })))
-    .sort((a, b) => a.day - b.day || a.time.localeCompare(b.time)),
-}))
+export const AA_GROUPS: MeetingGroup[] = [
+  ...(groupsJson as unknown as RawGroup[]).map((g, gi) => ({
+    ...g,
+    region: g.region as Region,
+    id: `${g.city}-${g.name}-${gi}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    slots: (g.schedule ?? [])
+      .flatMap((s) => s.days.map((d) => ({ day: DAY_CODE_TO_DOW[d] ?? 0, time: s.time })))
+      .sort((a, b) => a.day - b.day || a.time.localeCompare(b.time)),
+  })),
+  // întâlniri adăugate manual (supraviețuiesc sync-ului săptămânal)
+  ...MEETINGS_EXTRA,
+]
 
 // UI-facing flattened view: one entry per (group, slot)
 export interface Meeting extends MeetingGroup {
