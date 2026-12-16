@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useI18n } from '../i18n'
 import { useStore } from '../lib/store'
-import { useTheme } from '../lib/theme'
 import { todayIso } from '../lib/time'
 import ThemeGrid from './ThemeGrid'
 
