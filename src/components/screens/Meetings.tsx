@@ -118,7 +118,7 @@ const KIND_LABEL: Record<RecoveryCenter['kind'], { ro: string; en: string }> = {
 }
 
 function CenterCard({ c }: { c: RecoveryCenter }) {
-  const { lang } = useI18n()
+  const { t, lang } = useI18n()
   return (
     <div className="meeting card">
       <div className="meeting-info">
