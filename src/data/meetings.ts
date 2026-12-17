@@ -64,9 +64,14 @@ export interface Meeting extends MeetingGroup {
 }
 
 export function allMeetings(): Meeting[] {
+  // luni întâi: duminică (0) merge la final
+  const mondayFirst = (d: number) => (d + 6) % 7
   return AA_GROUPS
     .flatMap((g) => g.slots.map((slot) => ({ ...g, slot })))
-    .sort((a, b) => a.slot.day - b.slot.day || a.slot.time.localeCompare(b.slot.time))
+    .sort(
+      (a, b) =>
+        mondayFirst(a.slot.day) - mondayFirst(b.slot.day) || a.slot.time.localeCompare(b.slot.time),
+    )
 }
 
 export function meetingCities(groups: MeetingGroup[] = AA_GROUPS): string[] {
