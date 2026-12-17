@@ -1693,3 +1693,26 @@ button {
   flex-wrap: wrap;
   gap: 6px;
 }
+
+/* vote-up pe centre — full-width, uniform pe toate cardurile */
+.vote-btn {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--dim);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.vote-btn.voted {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 50%, transparent);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+}

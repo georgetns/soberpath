@@ -207,9 +207,6 @@ function CenterCard({
           {c.address ? ` · ${c.address}` : ''}
         </div>
         <div className="dim small">{c.description}</div>
-        <button className={`react-btn ${voted ? 'reacted' : ''}`} onClick={onToggle} title={t('cent.vote')}>
-          👍 {count} · {t('cent.vote')}
-        </button>
         {c.phones.length > 0 && (
           <div className="meeting-phones">
             {c.phones.map((p) => (
@@ -234,6 +231,9 @@ function CenterCard({
             </a>
           )}
         </div>
+        <button className={`vote-btn ${voted ? 'voted' : ''}`} onClick={onToggle} title={t('cent.vote')}>
+          👍 {count} · {t('cent.vote')}
+        </button>
       </div>
     </div>
   )
