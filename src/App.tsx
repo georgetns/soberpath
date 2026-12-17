@@ -141,7 +141,7 @@ function Shell() {
         {screen === 'home' && <Home onSos={() => setSosOpen(true)} />}
         {screen === 'journal' && <Journal />}
         {screen === 'circles' && <Circles onNavigate={setScreen} />}
-        {screen === 'meetings' && <Meetings />}
+        {screen === 'meetings' && <Meetings onNavigate={setScreen} />}
         {screen === 'resources' && <Resources />}
         {screen === 'profile' && <Profile onNavigate={setScreen} />}
       </main>

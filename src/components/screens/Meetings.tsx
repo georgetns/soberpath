@@ -1,13 +1,17 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
+import { supabase } from '../../lib/supabase'
+import { useAuth } from '../../lib/auth'
+import { fetchVotes, voteCenter, unvoteCenter } from '../../lib/votes'
 import { AA_SITE, allMeetings, meetingCities, mapsQuery, phonesOf, type Meeting } from '../../data/meetings'
 import { CENTERS_SOURCE, mapsQuery as centerMaps, RECOVERY_CENTERS, type RecoveryCenter } from '../../data/recovery-centers'
 import { startOfToday } from '../../lib/time'
+import type { ScreenId } from '../BottomNav'
 
 const DAY_NAMES_RO = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă']
 const DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
-export default function Meetings() {
+export default function Meetings({ onNavigate }: { onNavigate?: (s: ScreenId) => void }) {
   const { t, lang } = useI18n()
   const [tab, setTab] = useState<'aa' | 'centers'>('aa')
   const [city, setCity] = useState('all')
@@ -81,15 +85,69 @@ export default function Meetings() {
           </a>
         </>
       ) : (
-        <CentersTab />
+        <CentersTab onNavigate={onNavigate} />
       )}
     </div>
   )
 }
 
-function CentersTab() {
+function CentersTab({ onNavigate }: { onNavigate?: (s: ScreenId) => void }) {
   const { t, lang } = useI18n()
+  const auth = useAuth()
+  const user = auth.user
   const centers = useMemo(() => RECOVERY_CENTERS, [])
+  const [votes, setVotes] = useState<{ counts: Record<string, number>; mine: Set<string> }>({
+    counts: {},
+    mine: new Set(),
+  })
+
+  const refreshVotes = useCallback(async () => {
+    try {
+      setVotes(await fetchVotes(user?.id ?? null))
+    } catch {
+      /* transient */
+    }
+  }, [user])
+
+  useEffect(() => {
+    void refreshVotes()
+    if (!supabase) return
+    // voturile apar/se schimbă live la toți
+    const channel = supabase
+      .channel('center-votes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'center_votes' }, () => void refreshVotes())
+      .subscribe()
+    return () => {
+      void supabase.removeChannel(channel)
+    }
+  }, [refreshVotes])
+
+  const toggleVote = async (c: RecoveryCenter) => {
+    if (!user) {
+      onNavigate?.('profile')
+      return
+    }
+    const voted = votes.mine.has(c.id)
+    // optimist
+    setVotes((v) => {
+      const counts = { ...v.counts }
+      const mine = new Set(v.mine)
+      if (voted) {
+        counts[c.id] = Math.max(0, (counts[c.id] ?? 1) - 1)
+        mine.delete(c.id)
+      } else {
+        counts[c.id] = (counts[c.id] ?? 0) + 1
+        mine.add(c.id)
+      }
+      return { counts, mine }
+    })
+    try {
+      if (voted) await unvoteCenter(c.id, user.id)
+      else await voteCenter(c.id, user.id)
+    } catch {
+      await refreshVotes()
+    }
+  }
 
   return (
     <>
@@ -99,7 +157,13 @@ function CentersTab() {
 
       <div className="meeting-list">
         {centers.map((c) => (
-          <CenterCard key={c.id} c={c} />
+          <CenterCard
+            key={c.id}
+            c={c}
+            count={votes.counts[c.id] ?? 0}
+            voted={votes.mine.has(c.id)}
+            onToggle={() => void toggleVote(c)}
+          />
         ))}
       </div>
 
@@ -117,7 +181,17 @@ const KIND_LABEL: Record<RecoveryCenter['kind'], { ro: string; en: string }> = {
   preventie: { ro: 'Prevenție', en: 'Prevention' },
 }
 
-function CenterCard({ c }: { c: RecoveryCenter }) {
+function CenterCard({
+  c,
+  count,
+  voted,
+  onToggle,
+}: {
+  c: RecoveryCenter
+  count: number
+  voted: boolean
+  onToggle: () => void
+}) {
   const { t, lang } = useI18n()
   return (
     <div className="meeting card">
@@ -132,6 +206,9 @@ function CenterCard({ c }: { c: RecoveryCenter }) {
           {c.address ? ` · ${c.address}` : ''}
         </div>
         <div className="dim small">{c.description}</div>
+        <button className={`react-btn ${voted ? 'reacted' : ''}`} onClick={onToggle} title={t('cent.vote')}>
+          👍 {count} · {t('cent.vote')}
+        </button>
         {c.phones.length > 0 && (
           <div className="meeting-phones">
             {c.phones.map((p) => (
