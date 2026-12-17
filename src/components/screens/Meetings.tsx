@@ -111,14 +111,15 @@ function CentersTab({ onNavigate }: { onNavigate?: (s: ScreenId) => void }) {
 
   useEffect(() => {
     void refreshVotes()
-    if (!supabase) return
+    const sb = supabase
+    if (!sb) return
     // voturile apar/se schimbă live la toți
-    const channel = supabase
+    const channel = sb
       .channel('center-votes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'center_votes' }, () => void refreshVotes())
       .subscribe()
     return () => {
-      void supabase.removeChannel(channel)
+      void sb.removeChannel(channel)
     }
   }, [refreshVotes])
 
