@@ -5,7 +5,7 @@
 export const PRIVACY_UPDATED = '16 decembrie 2026'
 
 export const PRIVACY_RO: string[] = [
-  'Aplicația Sober Path („Drumul Abstinentei”) este un instrument de sprijin pentru sobrietate. Operatorul tău de date este: George T., contact: contact@soberpath.app.',
+  'Aplicația Sober Path („Drumul Abstinenței”) este un instrument de sprijin pentru sobrietate. Operatorul tău de date este: George T., contact: contact@soberpath.app.',
   'Ce date colectăm: (1) la crearea contului — adresa ta de e-mail și o parolă (stocată criptat de sistemul de autentificare, noi nu o vedem niciodată în clar) și pseudonimul ales; (2) dacă ai cont — intrările din jurnal, data sobrietății, check-in-urile și centrele/cercurile la care participi; (3) fără cont — absolut totul rămâne exclusiv pe dispozitivul tău.',
   'Scopul: păstrarea jurnalului tău și funcționarea cercurilor private. Nu folosim datele tale pentru publicitate, nu instalăm cookie-uri de tracking, nu facem analytics, nu vindem și nu împărtășim datele tale cu terți.',
   'Unde se stochează: pe serverele Supabase din Uniunea Europeană, criptate în tranzit și la stocare. Fiecare utilizator vede doar propriile date — protecția e asigurată prin reguli de securitate la nivel de rând (RLS).',
