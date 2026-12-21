@@ -279,6 +279,13 @@ export const ro = {
   'prof.resources': 'Resurse: cei 12 pași, ajutor, avertisment medical',
   'prof.preamble': 'Preambul Alcoolici Anonimi',
   'prof.privacy': 'Politică de confidențialitate',
+  'prof.report': 'Raportează o problemă',
+  'report.title': 'Raportează o problemă',
+  'report.body': 'Ce nu a funcționat? Ce ai vrea să fie mai bine? Răspundem personal.',
+  'report.placeholder': 'Descrie problema sau sugestia ta…',
+  'report.email': 'E-mailul tău (opțional — ca să putem răspunde)',
+  'report.send': 'Trimite',
+  'report.error': 'Trimiterea a eșuat — încearcă din nou.',
 }
 
 export type TranslationKey = keyof typeof ro
@@ -552,4 +559,11 @@ export const en: Record<TranslationKey, string> = {
   'prof.resources': 'Resources: the 12 steps, help, medical warning',
   'prof.preamble': 'The A.A. Preamble',
   'prof.privacy': 'Privacy policy',
+  'prof.report': 'Report a problem',
+  'report.title': 'Report a problem',
+  'report.body': 'What didn’t work? What could be better? We answer personally.',
+  'report.placeholder': 'Describe the problem or your suggestion…',
+  'report.email': 'Your email (optional — so we can reply)',
+  'report.send': 'Send',
+  'report.error': 'Sending failed — try again.',
 }

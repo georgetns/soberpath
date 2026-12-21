@@ -6,6 +6,7 @@ import { ensurePermission, notificationsSupported } from '../../lib/notify'
 import AccountCard from '../AccountCard'
 import PreambleModal from '../PreambleModal'
 import PrivacyModal from '../PrivacyModal'
+import BugReportModal from '../BugReportModal'
 import type { ScreenId } from '../BottomNav'
 
 export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => void }) {
@@ -15,6 +16,7 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
   const [saved, setSaved] = useState(false)
   const [preambleOpen, setPreambleOpen] = useState(false)
   const [privacyOpen, setPrivacyOpen] = useState(false)
+  const [reportOpen, setReportOpen] = useState(false)
 
   if (!profile) return null
 
@@ -86,6 +88,9 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
       <button className="btn ghost full" onClick={() => setPrivacyOpen(true)}>
         🔒 {t('prof.privacy')}
       </button>
+      <button className="btn ghost full" onClick={() => setReportOpen(true)}>
+        🐛 {t('prof.report')}
+      </button>
 
       <div className="card">
         <div className="card-title">{t('prof.cravings')}</div>
@@ -148,6 +153,8 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
       {preambleOpen && <PreambleModal onClose={() => setPreambleOpen(false)} />}
 
       {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
+
+      {reportOpen && <BugReportModal onClose={() => setReportOpen(false)} />}
 
       <p className="dim small disclaimer">{t('app.localMode')} · backend: {backendKind}</p>
     </div>
