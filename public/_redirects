@@ -1,0 +1,14 @@
+# căile scanate de roboți după secrete → 404 real (nu shell-ul aplicației)
+/.env 404
+/.env.local 404
+/.env.production 404
+/.settings.php.swp 404
+/env.json 404
+/config.json 404
+/config.js 404
+/firebase-config.json 404
+/runtime-config.json 404
+/asset-manifest.json 404
+/sober-path-export.json 404
+/api/* 404
+/rest/* 404
