@@ -11,16 +11,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://soberpath.app/articole/inventarul-de-seara.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://soberpath.app/articole/90-de-zile-sobru.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://soberpath.app/articole/pofta-de-alcool.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
