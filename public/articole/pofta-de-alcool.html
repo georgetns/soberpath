@@ -37,6 +37,7 @@
     .cta p{color:#8ba0c4;font-size:14px;margin:6px 0 0}
     details{border:1px solid #e2e6ee;border-radius:10px;padding:12px 16px;margin-bottom:10px}
     summary{font-weight:700;cursor:pointer}
+    .share-btn{display:block;width:100%;max-width:420px;margin:20px auto 0;padding:12px 16px;border-radius:999px;border:1px solid #d97706;background:transparent;color:#d97706;font-weight:700;font-size:15px;cursor:pointer}
     .disc{color:#8a94a6;font-size:12px;margin-top:30px}
   </style>
 </head>
@@ -80,6 +81,23 @@
       <p>Buton SOS cu metodele tale, lista ta de motive și programul complet al întâlnirilor AA din România — la un tap distanță.</p>
       <a href="https://soberpath.app">Deschide aplicația</a>
     </div>
+    <button class="share-btn" id="shareBtn" type="button">📤 Trimite articolul</button>
+    <script>
+      (function () {
+        var btn = document.getElementById('shareBtn')
+        var reset = function () { btn.textContent = '📤 Trimite articolul' }
+        btn.addEventListener('click', function () {
+          var data = { title: document.title, text: 'Sober Path — Drumul Abstinenței 🌙', url: location.origin + location.pathname }
+          if (navigator.share) { navigator.share(data).catch(function () {}) }
+          else if (navigator.clipboard) {
+            navigator.clipboard.writeText(location.href).then(function () {
+              btn.textContent = '✅ Link copiat'
+              setTimeout(reset, 2200)
+            })
+          }
+        })
+      })()
+    </script>
     <p class="disc">Acest articol nu oferă sfaturi medicale. În urgență, sună 112.</p>
   </div>
 </body>

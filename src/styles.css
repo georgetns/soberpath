@@ -1768,3 +1768,16 @@ button {
   border-left: 3px solid var(--accent);
   padding-left: 8px;
 }
+
+.article-card-wrap {
+  padding: 0;
+}
+
+.article-card-wrap .article-card {
+  display: block;
+  padding: 16px 16px 8px;
+}
+
+.article-card-wrap .article-actions {
+  padding: 0 16px 12px;
+}
