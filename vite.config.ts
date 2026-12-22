@@ -28,9 +28,20 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        navigateFallback: '/index.html',
-        runtimeCaching: [],
+        // nu pre-cache-ăm index.html: navigațiile merg NETWORK-FIRST (mai jos),
+        // ca browserul să primească mereu indexul curent — fără ecrane negre după deploy
+        globPatterns: ['**/*.{js,css,svg,png,ico,woff2,webmanifest}', '**/articole/*.html'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'navigations',
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 16 },
+            },
+          },
+        ],
       },
     }),
   ],
