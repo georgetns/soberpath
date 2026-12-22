@@ -9,11 +9,11 @@ const PHASES = [
 ] as const
 
 const GROUND_STEPS = [
-  { n: 5, thing: { ro: 'vezi în jurul tău', en: 'can see around you' } },
-  { n: 4, thing: { ro: 'poți atinge', en: 'can touch' } },
-  { n: 3, thing: { ro: 'poți auzi', en: 'can hear' } },
-  { n: 2, thing: { ro: 'mirosuri simți', en: 'smells you sense' } },
-  { n: 1, thing: { ro: 'lucru bun spui despre tine', en: 'good thing you say about yourself' } },
+  { n: 5, ro: 'lucruri pe care le vezi în jurul tău', en: 'things you can see around you' },
+  { n: 4, ro: 'sunete pe care le auzi', en: 'sounds you can hear' },
+  { n: 3, ro: 'lucruri pe care le poți atinge', en: 'things you can touch' },
+  { n: 2, ro: 'mirosuri pe care le simți', en: 'smells you can sense' },
+  { n: 1, ro: 'lucru bun despre tine', en: 'good thing about yourself' },
 ]
 
 export default function Sos({ onClose }: { onClose: () => void }) {
@@ -134,7 +134,7 @@ export default function Sos({ onClose }: { onClose: () => void }) {
         {groundIdx < GROUND_STEPS.length ? (
           <>
             <div className="ground-step">
-              {t('sos.groundStep', { n: GROUND_STEPS[groundIdx].n, thing: GROUND_STEPS[groundIdx].thing[lang] })}
+              {GROUND_STEPS[groundIdx].n} {lang === 'ro' ? GROUND_STEPS[groundIdx].ro : GROUND_STEPS[groundIdx].en}
             </div>
             <button className="btn primary full" onClick={() => setGroundIdx((g) => g + 1)}>
               ✓
@@ -167,6 +167,21 @@ export default function Sos({ onClose }: { onClose: () => void }) {
             +
           </button>
         </div>
+      </div>
+
+      <div className="card">
+        <div className="card-title">👥 {t('sos.people')}</div>
+        {(profile?.emergencyContacts ?? []).length > 0 ? (
+          <div className="reason-list">
+            {(profile?.emergencyContacts ?? []).map((c, i) => (
+              <a key={i} className="btn ghost full" href={`tel:${c.phone.replace(/\s/g, '')}`}>
+                📞 {c.name} — {c.phone}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className="dim small">{t('sos.peopleEmpty')}</p>
+        )}
       </div>
 
       <div className="action-row">

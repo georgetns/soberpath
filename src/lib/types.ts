@@ -12,6 +12,7 @@ export interface Profile {
   celebrated?: number[] // milestone days already celebrated
   notifEnabled?: boolean // gentle evening journal reminder
   notifTime?: string // "21:00"
+  emergencyContacts?: { name: string; phone: string }[] // people to call in hard moments
 }
 
 export interface CheckIn {

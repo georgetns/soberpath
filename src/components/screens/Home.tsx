@@ -48,7 +48,14 @@ export default function Home({ onSos, onNavigate }: { onSos: () => void; onNavig
   const counting = profile.sobrietyStart !== null
   const days = counting ? daysSince(profile.sobrietyStart!) : 0
   const best = Math.max(profile.bestStreakDays, days)
-  const next = nextMilestone(days)
+  const next = useMemo(() => {
+    const maxM = MILESTONES[MILESTONES.length - 1].days // 1000
+    if (counting && days >= maxM) {
+      // peste 1000: următoarea bornă dinamică, la fiecare +250 de zile — niciodată „încă -X”
+      return { emoji: '🚀', days: maxM + 250 * (Math.floor((days - maxM) / 250) + 1) }
+    }
+    return nextMilestone(days)
+  }, [counting, days])
   const current = milestoneFor(days)
   const progress = counting ? Math.min(100, Math.round((days / next.days) * 100)) : 0
 

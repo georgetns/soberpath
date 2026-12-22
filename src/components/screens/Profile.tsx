@@ -24,6 +24,8 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
   const [imported, setImported] = useState(false)
   const [alreadyInstalled, setAlreadyInstalled] = useState(false)
   const [showAndroidManual, setShowAndroidManual] = useState(false)
+  const [cName, setCName] = useState('')
+  const [cPhone, setCPhone] = useState('')
 
   // dacă PWA-ul e deja instalat pe telefon (Android), ascundem cardul — promptul nu mai există
   useEffect(() => {
@@ -146,6 +148,58 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
           </div>
         </div>
       )}
+
+      <div className="card">
+        <div className="card-title">👥 {t('prof.contacts')}</div>
+        <p className="dim small">{t('prof.contactsBody')}</p>
+        {(profile.emergencyContacts ?? []).map((c, i) => (
+          <div key={i} className="row-between" style={{ marginBottom: 6 }}>
+            <span className="small">👤 {c.name} · {c.phone}</span>
+            <button
+              className="link danger"
+              onClick={() =>
+                updateProfile({
+                  emergencyContacts: (profile.emergencyContacts ?? []).filter((_, j) => j !== i),
+                })
+              }
+            >
+              ✕
+            </button>
+          </div>
+        ))}
+        <div className="field-row">
+          <input
+            className="input grow"
+            placeholder={t('prof.contactName')}
+            maxLength={30}
+            value={cName}
+            onChange={(e) => setCName(e.target.value)}
+          />
+          <input
+            className="input grow"
+            type="tel"
+            placeholder={t('prof.contactPhone')}
+            value={cPhone}
+            onChange={(e) => setCPhone(e.target.value)}
+          />
+        </div>
+        <button
+          className="btn ghost full"
+          disabled={!cName.trim() || !cPhone.trim()}
+          onClick={() => {
+            updateProfile({
+              emergencyContacts: [
+                ...(profile.emergencyContacts ?? []),
+                { name: cName.trim(), phone: cPhone.trim() },
+              ],
+            })
+            setCName('')
+            setCPhone('')
+          }}
+        >
+          {t('prof.contactAdd')}
+        </button>
+      </div>
 
       <div className="card">
         <div className="card-title">{t('prof.cravings')}</div>
