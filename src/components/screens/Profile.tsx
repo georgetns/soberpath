@@ -7,6 +7,7 @@ import AccountCard from '../AccountCard'
 import PreambleModal from '../PreambleModal'
 import PrivacyModal from '../PrivacyModal'
 import BugReportModal from '../BugReportModal'
+import { triggerInstall, isStandalone } from '../../lib/install'
 import type { ScreenId } from '../BottomNav'
 
 export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => void }) {
@@ -93,6 +94,31 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
           🐛 {t('prof.report')}
         </button>
       </div>
+
+      {!isStandalone() && (
+        <div className="card">
+          <div className="card-title">📲 {t('install.title')}</div>
+          <button
+            className="btn primary full"
+            onClick={async () => {
+              const outcome = await triggerInstall()
+              if (outcome === 'unavailable') window.alert(t('install.androidFallback'))
+            }}
+          >
+            {t('install.android')}
+          </button>
+          <p className="dim small">Android / Chrome: {t('install.androidFallback')}</p>
+          <div className="dim small">
+            <strong>iOS / iPhone:</strong>
+            <br />
+            1. {t('install.ios1')}
+            <br />
+            2. {t('install.ios2')}
+            <br />
+            3. {t('install.ios3')}
+          </div>
+        </div>
+      )}
 
       <div className="card">
         <div className="card-title">{t('prof.cravings')}</div>
