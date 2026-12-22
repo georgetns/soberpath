@@ -79,18 +79,20 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
         {saved && <div className="dim small">✅ {t('prof.saved')}</div>}
       </div>
 
-      <button className="btn ghost full" onClick={() => onNavigate('resources')}>
-        📚 {t('prof.resources')}
-      </button>
-      <button className="btn ghost full" onClick={() => setPreambleOpen(true)}>
-        📜 {t('prof.preamble')}
-      </button>
-      <button className="btn ghost full" onClick={() => setPrivacyOpen(true)}>
-        🔒 {t('prof.privacy')}
-      </button>
-      <button className="btn ghost full" onClick={() => setReportOpen(true)}>
-        🐛 {t('prof.report')}
-      </button>
+      <div className="profile-actions-grid">
+        <button className="btn ghost full" onClick={() => onNavigate('resources')}>
+          📚 {t('prof.resources')}
+        </button>
+        <button className="btn ghost full" onClick={() => setPreambleOpen(true)}>
+          📜 {t('prof.preamble')}
+        </button>
+        <button className="btn ghost full" onClick={() => setPrivacyOpen(true)}>
+          🔒 {t('prof.privacy')}
+        </button>
+        <button className="btn ghost full" onClick={() => setReportOpen(true)}>
+          🐛 {t('prof.report')}
+        </button>
+      </div>
 
       <div className="card">
         <div className="card-title">{t('prof.cravings')}</div>

@@ -1716,3 +1716,15 @@ button {
   border-color: color-mix(in srgb, var(--green) 50%, transparent);
   background: color-mix(in srgb, var(--green) 12%, transparent);
 }
+
+/* profil: 2x2 acțiuni (resurse, preambul, politică, raport) */
+.profile-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.profile-actions-grid .btn {
+  padding: 14px 10px;
+  font-size: 14px;
+}
