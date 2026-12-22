@@ -1728,3 +1728,33 @@ button {
   padding: 14px 10px;
   font-size: 14px;
 }
+
+/* articole: culori standard (alb/negru) indiferent de tema aleasă — mereu lizibil */
+.articles-modal .article-card,
+.articles-modal .article-card:visited,
+.articles-modal .article-card:active {
+  color: #1c2740;
+  text-decoration: none;
+  display: block;
+  background: #ffffff;
+  border: 1px solid #e2e6ee;
+}
+
+.articles-modal .article-card:hover {
+  border-color: #d97706;
+}
+
+.articles-modal .article-title {
+  color: #1c2740;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.articles-modal .article-card p {
+  color: #5c6b87;
+  text-decoration: none;
+}
+
+.articles-modal .article-card .link {
+  color: #d97706;
+}

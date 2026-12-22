@@ -7,6 +7,7 @@ import AccountCard from '../AccountCard'
 import PreambleModal from '../PreambleModal'
 import PrivacyModal from '../PrivacyModal'
 import BugReportModal from '../BugReportModal'
+import ArticlesModal from '../ArticlesModal'
 import { triggerInstall, isStandalone } from '../../lib/install'
 import type { ScreenId } from '../BottomNav'
 
@@ -18,6 +19,7 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
   const [preambleOpen, setPreambleOpen] = useState(false)
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const [reportOpen, setReportOpen] = useState(false)
+  const [articlesOpen, setArticlesOpen] = useState(false)
 
   if (!profile) return null
 
@@ -94,6 +96,10 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
           🐛 {t('prof.report')}
         </button>
       </div>
+
+      <button className="btn ghost full" onClick={() => setArticlesOpen(true)}>
+        📰 {t('prof.articles')}
+      </button>
 
       {!isStandalone() && (
         <div className="card">
@@ -183,6 +189,8 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
       {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
 
       {reportOpen && <BugReportModal onClose={() => setReportOpen(false)} />}
+
+      {articlesOpen && <ArticlesModal onClose={() => setArticlesOpen(false)} />}
 
       <p className="dim small disclaimer">{t('app.localMode')} · backend: {backendKind}</p>
     </div>

@@ -7,6 +7,7 @@ import { ThemeProvider } from './lib/theme'
 import Onboarding from './components/Onboarding'
 import AuthOnboarding from './components/AuthOnboarding'
 import ThemePicker from './components/ThemePicker'
+import ArticlesModal from './components/ArticlesModal'
 import BottomNav, { type ScreenId } from './components/BottomNav'
 import Home from './components/screens/Home'
 import Journal from './components/screens/Journal'
@@ -34,6 +35,7 @@ function Shell() {
   })
   const [sosOpen, setSosOpen] = useState(false)
   const [themeOpen, setThemeOpen] = useState(false)
+  const [articlesOpen, setArticlesOpen] = useState(false)
   const [authOnboarded, setAuthOnboarded] = useState(() => {
     try {
       return localStorage.getItem('aa-auth-onboarded') === '1'
@@ -123,6 +125,14 @@ function Shell() {
         <span className="header-title">{state.profile.nickname}</span>
         <button
           className="header-icon"
+          onClick={() => setArticlesOpen(true)}
+          title="Articole"
+          aria-label="Articole"
+        >
+          📰
+        </button>
+        <button
+          className="header-icon"
           onClick={() => setThemeOpen(true)}
           aria-label="theme"
         >
@@ -155,6 +165,8 @@ function Shell() {
       {sosOpen && <Sos onClose={() => setSosOpen(false)} />}
 
       {themeOpen && <ThemePicker onClose={() => setThemeOpen(false)} />}
+
+      {articlesOpen && <ArticlesModal onClose={() => setArticlesOpen(false)} />}
     </div>
   )
 }
