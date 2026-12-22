@@ -14,7 +14,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: 'pofta-de-alcool',
     title: 'Ce fac când mi-e poftă de alcool — 7 metode care funcționează',
-    intro: 'Pofta durează de obicei 20–30 de minute. Șapte metode simple ca să o treci — inclusiv respirația 4-7-8.',
+    intro: 'Pofta durează de obicei 15–30 de minute. 7 metode testate în timp: amintește-ți consecințele, roagă-te, acceptă că trece, schimbă-ți gândul, sună pe cineva, mergi la o întâlnire.',
   },
   {
     slug: 'alcoolici-anonimi-romania',
