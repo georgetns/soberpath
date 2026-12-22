@@ -23,4 +23,4 @@ export const ARTICLES: ArticleMeta[] = [
   },
 ]
 
-export const articleUrl = (slug: string): string => `/articole/${slug}.html`
+export const articleUrl = (slug: string): string => `/articole/${slug}`
