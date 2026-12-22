@@ -15,6 +15,15 @@ captureInstallPrompt()
 
 registerSW({ immediate: true })
 
+// când un SW nou preia controlul (după deploy), reîncarcă o dată —
+// previne ecranele negre cauzate de resurse vechi șterse de pe server
+let refreshing = false
+navigator.serviceWorker.addEventListener('controllerchange', () => {
+  if (refreshing) return
+  refreshing = true
+  window.location.reload()
+})
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
