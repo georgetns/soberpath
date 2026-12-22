@@ -148,7 +148,7 @@ function Shell() {
       </header>
 
       <main className="app-main">
-        {screen === 'home' && <Home onSos={() => setSosOpen(true)} />}
+        {screen === 'home' && <Home onSos={() => setSosOpen(true)} onNavigate={setScreen} />}
         {screen === 'journal' && <Journal />}
         {screen === 'circles' && <Circles onNavigate={setScreen} />}
         {screen === 'meetings' && <Meetings onNavigate={setScreen} />}

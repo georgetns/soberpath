@@ -1758,3 +1758,7 @@ button {
 .articles-modal .article-card .link {
   color: #d97706;
 }
+
+.backup-nudge {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}

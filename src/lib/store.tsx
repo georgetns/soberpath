@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { AppState, CravingLog, JournalEntry, Lang, Profile } from './types'
+import type { AppState, CheckIn, CravingLog, JournalEntry, Lang, Profile } from './types'
 import { kvGet, kvSet, kvClear } from './db'
 import { getBackend, randomId } from './backend'
 import { pushJournal, deleteJournalRemote } from './journalSync'
@@ -16,6 +16,18 @@ import { pushJournal, deleteJournalRemote } from './journalSync'
 const STATE_KEY = 'app-state-v1'
 
 const EMPTY_STATE: AppState = { profile: null, journal: [], checkins: [], cravings: [] }
+
+function mergeById<T extends { id: string }>(a: T[], b: T[]): T[] {
+  const m = new Map<string, T>()
+  for (const x of [...a, ...b]) m.set(x.id, x)
+  return [...m.values()]
+}
+
+function mergeByDate(a: CheckIn[], b: CheckIn[]): CheckIn[] {
+  const m = new Map<string, CheckIn>()
+  for (const x of [...a, ...b]) m.set(x.date, x)
+  return [...m.values()]
+}
 
 interface StoreValue {
   state: AppState
@@ -28,6 +40,7 @@ interface StoreValue {
   addJournal: (mood: string, text: string, type: JournalEntry['type']) => void
   deleteJournal: (id: string) => void
   replaceJournal: (entries: JournalEntry[]) => void
+  importData: (raw: string) => Promise<void>
   addCheckIn: (mood: string) => void
   markCelebrated: (days: number) => void
   logCraving: () => void
@@ -126,6 +139,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, journal: entries }))
   }, [])
 
+  // import din fișierul JSON de export — fuziune union pe id/data, cel mai nou câștigă
+  const importData = useCallback<StoreValue['importData']>(async (raw) => {
+    const data = JSON.parse(raw) as Partial<AppState>
+    if (!data || !Array.isArray(data.journal)) throw new Error('bad_format')
+    let toSync: JournalEntry[] = []
+    setState((s) => {
+      const journal = mergeById(s.journal, (data.journal as JournalEntry[]) ?? [])
+      toSync = journal
+      const checkins = mergeByDate(s.checkins, (data.checkins as CheckIn[]) ?? [])
+      const cravings = mergeById(s.cravings, (data.cravings as CravingLog[]) ?? [])
+      const profile = s.profile ?? (data.profile ? { ...data.profile } : null)
+      return { ...s, journal, checkins, cravings, profile }
+    })
+    // dacă utilizatorul are cont, încarcă și pe server (fire-and-forget)
+    void pushJournal(toSync)
+  }, [])
+
   const deleteJournal = useCallback<StoreValue['deleteJournal']>((id) => {
     setState((s) => ({ ...s, journal: s.journal.filter((e) => e.id !== id) }))
     void deleteJournalRemote(id)
@@ -180,6 +210,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addJournal,
       deleteJournal,
       replaceJournal,
+      importData,
       addCheckIn,
       markCelebrated,
       logCraving,
@@ -197,6 +228,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addJournal,
       deleteJournal,
       replaceJournal,
+      importData,
       addCheckIn,
       markCelebrated,
       logCraving,

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
+import { useAuth } from '../../lib/auth'
 import { MILESTONES, milestoneFor, nextMilestone } from '../../data/milestones'
 import { MEDITATION_SOURCES, meditationFor, meditationSource } from '../../data/meditations'
 import { daysSince, todayIso } from '../../lib/time'
@@ -25,9 +26,10 @@ function checkInStreak(checkins: { date: string }[]): number {
   return n
 }
 
-export default function Home({ onSos }: { onSos: () => void }) {
+export default function Home({ onSos, onNavigate }: { onSos: () => void; onNavigate?: (s: 'profile') => void }) {
   const { t, lang } = useI18n()
   const { state, relapse, logCraving, addCheckIn, markCelebrated } = useStore()
+  const auth = useAuth()
   const profile = state.profile
   const [relapseOpen, setRelapseOpen] = useState(false)
   const [relapseDate, setRelapseDate] = useState(todayIso())
@@ -82,13 +84,20 @@ export default function Home({ onSos }: { onSos: () => void }) {
   }
 
   const multiSource = MEDITATION_SOURCES.filter((s) => s.items.length > 0).length > 1
+  const [nudgeHidden, setNudgeHidden] = useState(() => {
+    try {
+      return localStorage.getItem('aa-nudge-hidden') === '1'
+    } catch {
+      return false
+    }
+  })
+  const showNudge = auth.enabled && !auth.user && state.journal.length > 0 && !nudgeHidden
 
   return (
     <div className="screen home">
       <div className="home-grid">
         <div className="home-col">
-          {counting ? (
-            <div className="counter-card">
+          {counting ? (            <div className="counter-card">
               <div className="counter-days">{days}</div>
               <div className="counter-label">
                 {days === 1 ? (lang === 'ro' ? 'zi sobru' : 'day sober') : t('home.days')}
@@ -103,6 +112,33 @@ export default function Home({ onSos }: { onSos: () => void }) {
             <div className="counter-card muted">
               <div className="counter-label big">{t('home.notCounting')}</div>
               <p className="ob-body">{t('home.notCountingBody')}</p>
+            </div>
+          )}
+
+          {showNudge && (
+            <div className="card backup-nudge">
+              <div className="row-between">
+                <div className="card-title" style={{ margin: 0 }}>
+                  💾 {t('nudge.title')}
+                </div>
+                <button
+                  className="link"
+                  onClick={() => {
+                    try {
+                      localStorage.setItem('aa-nudge-hidden', '1')
+                    } catch {
+                      /* ignore */
+                    }
+                    setNudgeHidden(true)
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+              <p className="dim small">{t('nudge.body')}</p>
+              <button className="btn primary full" onClick={() => onNavigate?.('profile')}>
+                {t('nudge.cta')}
+              </button>
             </div>
           )}
 

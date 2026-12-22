@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { isoToHuman } from '../../lib/time'
@@ -13,13 +13,25 @@ import type { ScreenId } from '../BottomNav'
 
 export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => void }) {
   const { t, lang, setLang } = useI18n()
-  const { state, updateProfile, exportData, resetAll, backendKind } = useStore()
+  const { state, updateProfile, exportData, importData, resetAll, backendKind } = useStore()
   const profile = state.profile
   const [saved, setSaved] = useState(false)
   const [preambleOpen, setPreambleOpen] = useState(false)
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const [reportOpen, setReportOpen] = useState(false)
   const [articlesOpen, setArticlesOpen] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [imported, setImported] = useState(false)
+
+  const doImport = async (f: File) => {
+    try {
+      await importData(await f.text())
+      setImported(true)
+      window.setTimeout(() => setImported(false), 4000)
+    } catch {
+      window.alert(t('prof.importError'))
+    }
+  }
 
   if (!profile) return null
 
@@ -179,7 +191,22 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
         <button className="btn ghost grow" onClick={exportData}>
           ⬇️ {t('prof.export')}
         </button>
+        <button className="btn ghost grow" onClick={() => fileRef.current?.click()}>
+          ⬆️ {t('prof.import')}
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            if (f) void doImport(f)
+            e.target.value = ''
+          }}
+        />
       </div>
+      {imported && <div className="auth-notice">{t('prof.imported')}</div>}
       <button className="link danger" onClick={() => void confirmReset()}>
         {t('prof.resetAll')}
       </button>
