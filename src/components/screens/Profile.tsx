@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useI18n } from '../../i18n'
 import { useStore } from '../../lib/store'
 import { isoToHuman } from '../../lib/time'
@@ -8,7 +8,7 @@ import PreambleModal from '../PreambleModal'
 import PrivacyModal from '../PrivacyModal'
 import BugReportModal from '../BugReportModal'
 import ArticlesModal from '../ArticlesModal'
-import { triggerInstall, isStandalone } from '../../lib/install'
+import { triggerInstall, isStandalone, isAppInstalled } from '../../lib/install'
 import type { ScreenId } from '../BottomNav'
 
 export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => void }) {
@@ -22,6 +22,18 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
   const [articlesOpen, setArticlesOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const [imported, setImported] = useState(false)
+  const [alreadyInstalled, setAlreadyInstalled] = useState(false)
+  const [showAndroidManual, setShowAndroidManual] = useState(false)
+
+  // dacă PWA-ul e deja instalat pe telefon (Android), ascundem cardul — promptul nu mai există
+  useEffect(() => {
+    void isAppInstalled().then(setAlreadyInstalled)
+  }, [])
+
+  const doAndroidInstall = async () => {
+    const outcome = await triggerInstall()
+    if (outcome === 'unavailable') setShowAndroidManual(true)
+  }
 
   const doImport = async (f: File) => {
     try {
@@ -113,18 +125,15 @@ export default function Profile({ onNavigate }: { onNavigate: (s: ScreenId) => v
         📰 {t('prof.articles')}
       </button>
 
-      {!isStandalone() && (
+      {!isStandalone() && !alreadyInstalled && (
         <div className="card">
           <div className="card-title">📲 {t('install.title')}</div>
-          <button
-            className="btn primary full"
-            onClick={async () => {
-              const outcome = await triggerInstall()
-              if (outcome === 'unavailable') window.alert(t('install.androidFallback'))
-            }}
-          >
+          <button className="btn primary full" onClick={() => void doAndroidInstall()}>
             {t('install.android')}
           </button>
+          <p className={`dim small ${showAndroidManual ? 'install-fallback-hot' : ''}`}>
+            Android / Chrome: {t('install.androidFallback')}
+          </p>
           <p className="dim small">Android / Chrome: {t('install.androidFallback')}</p>
           <div className="dim small">
             <strong>iOS / iPhone:</strong>

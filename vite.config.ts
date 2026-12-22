@@ -10,6 +10,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg'],
       manifest: {
+        id: '/',
         name: 'Sober Path',
         short_name: 'Sober Path',
         description:

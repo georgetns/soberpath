@@ -36,3 +36,16 @@ export function isStandalone(): boolean {
     (navigator as unknown as { standalone?: boolean }).standalone === true
   )
 }
+
+/** PWA-ul este deja instalat pe acest dispozitiv? (Android/Chrome) */
+export async function isAppInstalled(): Promise<boolean> {
+  const g = (navigator as unknown as { getInstalledRelatedApps?: () => Promise<unknown[]> })
+    .getInstalledRelatedApps
+  if (!g) return false
+  try {
+    const related = await g.call(navigator)
+    return related.length > 0
+  } catch {
+    return false
+  }
+}

@@ -1762,3 +1762,9 @@ button {
 .backup-nudge {
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
+
+.install-fallback-hot {
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding-left: 8px;
+}
