@@ -63,16 +63,17 @@ export default function Home({ onSos, onNavigate }: { onSos: () => void; onNavig
   const todayCheck = state.checkins.find((c) => c.date === today)
   const streak = checkInStreak(state.checkins)
 
-  // celebrate any newly reached milestone — even if the app wasn't opened on the exact day
+  // celebrate any newly reached milestone — even if the app wasn't opened on that day.
+  // ALL missed milestones are marked at once (otherwise each refresh would
+  // re-celebrate the next-lower one); only the highest one gets the party.
   useEffect(() => {
     if (!counting) return
     const missed = MILESTONES.filter(
       (m) => m.days <= days && !(profile.celebrated ?? []).includes(m.days),
     )
-    const latest = missed.at(-1) // the highest one newly reached
-    if (latest) {
-      markCelebrated(latest.days)
-      setCelebDays(latest.days)
+    if (missed.length > 0) {
+      markCelebrated(missed.map((m) => m.days))
+      setCelebDays(missed[missed.length - 1].days)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [days])

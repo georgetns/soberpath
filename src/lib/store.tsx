@@ -42,7 +42,7 @@ interface StoreValue {
   replaceJournal: (entries: JournalEntry[]) => void
   importData: (raw: string) => Promise<void>
   addCheckIn: (mood: string) => void
-  markCelebrated: (days: number) => void
+  markCelebrated: (days: number[]) => void
   logCraving: () => void
   exportData: () => void
   resetAll: () => Promise<void>
@@ -172,9 +172,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const markCelebrated = useCallback<StoreValue['markCelebrated']>((days) => {
     setState((s) => {
       if (!s.profile) return s
-      const done = s.profile.celebrated ?? []
-      if (done.includes(days)) return s
-      return { ...s, profile: { ...s.profile, celebrated: [...done, days] } }
+      const done = new Set(s.profile.celebrated ?? [])
+      for (const d of days) done.add(d)
+      return { ...s, profile: { ...s.profile, celebrated: [...done] } }
     })
   }, [])
 
